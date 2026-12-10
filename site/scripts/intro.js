@@ -58,7 +58,7 @@
     if (done) return; done = true;
     overlay.style.transition = 'opacity ' + fade + 's ease';
     overlay.style.opacity = '0';
-    setTimeout(() => { cancelAnimationFrame(raf); cleanup(); overlay.remove(); pageRestore(); unblock();
+    setTimeout(() => { cancelAnimationFrame(raf); try { cleanup(); } catch (e) {} overlay.remove(); pageRestore(); unblock();
       window.VFX_INTRO_PENDING = false;                 // even when skipped before the 3D was ready: the site's own blocks mount now
       dispatchEvent(new Event('scroll')); dispatchEvent(new Event('resize')); }, fade * 1000 + 30);
   }
@@ -72,16 +72,24 @@
     'examples/js/postprocessing/RenderPass.js', 'examples/js/postprocessing/ShaderPass.js',
     'examples/js/postprocessing/UnrealBloomPass.js', 'examples/js/lights/RectAreaLightUniformsLib.js', 'examples/js/geometries/RoundedBoxGeometry.js', 'examples/js/geometries/DecalGeometry.js'];
   const load = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
-  const ready = deps.reduce((p, d) => p.then(() => (d === 'build/three.min.js' && window.THREE) || (d.includes('GLTFLoader') && window.THREE && THREE.GLTFLoader) ? null : load(T + d)), Promise.resolve());
+  const have = d => (d === 'build/three.min.js' && window.THREE) || (d.includes('GLTFLoader') && window.THREE && THREE.GLTFLoader);
+  // there is no loading screen any more: everything the scene needs is asked for at once and before the page's own
+  // pictures (the scripts still run one after the other below), the desk included, so that the scene is ready as soon as possible
+  deps.forEach(d => { if (have(d)) return; const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.fetchPriority = 'high'; l.href = T + d; document.head.appendChild(l); });
+  let deskData = fetch(ROOT + 'models/desk.glb', { priority: 'high' }).then(r => { if (!r.ok) throw new Error('desk.glb ' + r.status); return r.arrayBuffer(); });
+  deskData.catch(() => {});
+  const ready = deps.reduce((p, d) => p.then(() => have(d) ? null : load(T + d)), Promise.resolve());
 
-  // never keep a visitor waiting: if the scene is not ready in 3 s, go straight to the site
-  const timeout = setTimeout(finish, 3000);
+  // never keep a visitor waiting too long: if the scene is not ready in 12 s, go straight to the site (until then the
+  // screen stays black, with its Skip button)
+  const timeout = setTimeout(finish, 12000);
   ready.then(build).catch(finish);
 
   function build() {
     if (done) return;
     THREE.RectAreaLightUniformsLib.init();
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    cleanup = () => { renderer.dispose(); renderer.forceContextLoss(); };   // if the intro ends before its scene is ready (start() replaces it)
     renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     renderer.setSize(VW(), VH(), false);
@@ -391,7 +399,9 @@
     let holeMat = null;                      // what the mouse can point at: left screen, centre screen, right screen
     const origSide = [];   // original bezels, side screens and TV: hidden when the side monitors move in
     const screens = [];
-    new THREE.GLTFLoader().load(ROOT + 'models/desk.glb', gltf => {
+    const desk0 = deskData; deskData = null;   // (fetched at the start, with the scripts)
+    desk0.then(buf => new THREE.GLTFLoader().parse(buf, ROOT + 'models/', gltf => {
+      if (done) return;   // too late: the visitor is already on the site
       const desk = gltf.scene;
       scene.add(desk);
       desk.updateMatrixWorld(true);
@@ -534,7 +544,7 @@
       });
       clearTimeout(timeout);
       start();
-    }, undefined, finish);
+    }, finish)).catch(finish);
 
     // ---------- camera ----------
     const C = () => centre ? centre.centre : new THREE.Vector3(0, 12.53, .22);

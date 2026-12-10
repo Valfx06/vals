@@ -1,11 +1,14 @@
 // Aperçu du site sur cet ordinateur, avec les mêmes règles que Vercel (vercel.json) :
 //   /about → site/about.html · /about.html → /about · /work/portfolio/grenoble → site/work/portfolio/grenoble.html
-//   /etsy.json et /etsy-img → les fonctions de api/ · toute autre adresse → site/404.html
+//   /etsy.json et /etsy-img → les fonctions de api/ · /vendor/npm/… (anciennes adresses) → /vendor/…
+//   toute autre adresse → site/404.html
 // Lancer depuis le dossier du portfolio :  node outils/apercu.js   puis ouvrir http://localhost:8790
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), SITE = path.join(ROOT, 'site');
 const port = +(process.argv[2] || 8790);
 const API = { '/etsy.json': 'etsy', '/etsy-img': 'etsy-img' };
+// the old addresses of the 3D and scroll libraries, for a page left open since the previous version (as in vercel.json)
+const OLD = [[/^\/vendor\/npm\/three@0\.128\.0\//, '/vendor/three/'], [/^\/vendor\/npm\/lenis@1\.1\.13\/dist\/lenis\.min\.js$/, '/vendor/lenis.min.js']];
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
@@ -30,6 +33,7 @@ function send(req, res, f, status = 200) {
 http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   let p; try { p = decodeURIComponent(u.pathname); } catch (e) { p = u.pathname; }
+  for (const [re, to] of OLD) p = p.replace(re, to);
   if (API[p]) { const fn = path.join(ROOT, 'api', API[p] + '.js'); delete require.cache[fn]; return require(fn)(req, res); }
   if (p.endsWith('.html')) { res.writeHead(308, { Location: p.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/' }); return res.end(); }
   if (p.length > 1 && p.endsWith('/')) { res.writeHead(308, { Location: p.slice(0, -1) + u.search }); return res.end(); }

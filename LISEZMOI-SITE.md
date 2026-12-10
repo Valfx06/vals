@@ -61,6 +61,8 @@ Sur Vercel, **ne change aucun réglage** : tout est dans `vercel.json`.
 - **Installation et construction** : aucune.
 - **Dossier publié** : `site`.
 
+**Mémoire des navigateurs** : les pages et les scripts sont revérifiés à chaque visite, donc une modification se voit tout de suite. Les images, vidéos, modèles 3D et logos (`assets`, `videos`, `models`, `logos`, `players`, `medias`, `vendor`) sont gardés 24 heures par les navigateurs, pour aller plus vite. Si tu remplaces l'un de ces fichiers en gardant son nom, un visiteur déjà passé peut voir l'ancien pendant 24 heures. Pour un changement visible tout de suite, donne un nouveau nom au fichier, et change aussi ce nom dans la page qui l'affiche.
+
 **Pour valfx.fr** : va dans *Settings → Domains* et suis les instructions de Vercel pour le DNS. Ne le fais que quand tu es prêt : aujourd'hui, valfx.fr pointe encore sur Cloudflare, avec l'ancienne version du site.
 
 ## Tester
@@ -91,6 +93,9 @@ Compare deux versions du site, image par image, sur ordinateur, tablette et tél
 ## À savoir
 
 - **Téléphones et tablettes** : sur un écran tactile, les scènes 3D (le booster et la planète) préparent leurs images à la taille que l'écran peut afficher, puis les libèrent dès qu'elles sont chargées. Le rendu est le même, mais la page utilise environ quatre fois moins de mémoire. C'est ce qui évite le message de Safari « Un problème récurrent est survenu ». Sur ordinateur, rien ne change.
+- **L'intro 3D** n'a plus d'écran de chargement avec le logo. Elle demande ses fichiers dès l'arrivée (scripts 3D et bureau `models/desk.glb`) et attend sa scène jusqu'à 12 secondes, sur fond noir, avec le bouton « Skip intro ». Si la scène n'est pas prête à temps, le visiteur arrive directement sur l'accueil.
+- **Les `?v=20261210` après certains scripts** (`booster.js`, `intro.js`, `nav.js`, `site3d.js`, `tail.js`) obligent les navigateurs à prendre la nouvelle version. L'ancienne mise en ligne leur disait de garder les scripts 24 heures, et un navigateur qui l'avait visitée mélangeait les nouvelles pages avec les anciens scripts : le site paraissait vide. Désormais, les scripts sont revérifiés à chaque visite. Tu n'as donc pas besoin de changer ce numéro quand tu modifies un script.
+- **Les adresses `/vendor/npm/…`** de l'ancienne version renvoient vers `/vendor/three/…` et `/vendor/lenis.min.js` (règles dans `vercel.json`). C'est un simple filet de sécurité pour un vieil onglet resté ouvert.
 - **Les archives** sont à côté de ce dossier, dans `../_archives-site-valfx/` : les fichiers que le site n'utilise pas, les JPEG d'origine (avant allègement) et les anciens outils Cloudflare. Elles ne vont jamais sur GitHub. Leur fichier `LISEZMOI.md` explique leur contenu.
 - **Les dossiers en `.nosync`** ne sont pas envoyés sur iCloud, c'est volontaire. Si `outils/node_modules.nosync` disparaît, réinstalle les outils avec `cd outils && npm install`.
 - **Le formulaire de contact** passe par Web3Forms. La boutique Etsy est lue depuis son flux public, par les fonctions du dossier `api/`.

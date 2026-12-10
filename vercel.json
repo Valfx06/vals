@@ -14,6 +14,14 @@
     {
       "source": "/etsy-img",
       "destination": "/api/etsy-img"
+    },
+    {
+      "source": "/vendor/npm/three@0.128.0/:path*",
+      "destination": "/vendor/three/:path*"
+    },
+    {
+      "source": "/vendor/npm/lenis@1.1.13/dist/lenis.min.js",
+      "destination": "/vendor/lenis.min.js"
     }
   ],
   "headers": [
