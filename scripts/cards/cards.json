@@ -1,0 +1,56 @@
+[
+ {
+  "key": "rbleipzig",
+  "title": "Matchday Design",
+  "client": "RB Leipzig",
+  "type": "Social media",
+  "href": "/work/portfolio/rbleipzig",
+  "soon": false,
+  "edition": "BUNDESLIGA EDITION"
+ },
+ {
+  "key": "panam",
+  "title": "Kings League Season",
+  "client": "Panam All Starz",
+  "type": "Season campaign",
+  "href": "/work/portfolio/panamallstarz",
+  "soon": false,
+  "edition": "KINGS LEAGUE EDITION"
+ },
+ {
+  "key": "grenoble",
+  "title": "Grenoble Foot 38",
+  "client": "Grenoble Foot 38",
+  "type": "Club",
+  "href": "/work/portfolio/grenoble",
+  "soon": false,
+  "edition": "CLUB EDITION"
+ },
+ {
+  "key": "michou",
+  "title": "Michou × Lego",
+  "client": "Michou × Lego",
+  "type": "Event",
+  "href": "/work/portfolio/michoulego",
+  "soon": false,
+  "edition": "CREATOR EDITION"
+ },
+ {
+  "key": "palms",
+  "title": "Sports Campaign",
+  "client": "Palms Bet",
+  "type": "Campaign",
+  "href": "/work/portfolio/palmsbet",
+  "soon": false,
+  "edition": "CAMPAIGN EDITION"
+ },
+ {
+  "key": "matchday",
+  "title": "Matchday Visuals",
+  "client": "Matchday",
+  "type": "Athletes",
+  "href": "/work/portfolio/matchdayvisuals",
+  "soon": false,
+  "edition": "PLAYERS EDITION"
+ }
+]

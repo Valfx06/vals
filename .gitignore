@@ -1,0 +1,14 @@
+# Outils installés et copies construites : ils se recréent tout seuls (npm install, node _site/build.js)
+node_modules
+*.nosync
+.vercel
+
+# macOS et l'app Claude
+.DS_Store
+.claude
+
+# Jamais en ligne : ce qui ne sert plus
+/_archives
+
+# Fichiers temporaires de wrangler (Cloudflare)
+.wrangler

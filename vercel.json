@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "_site/sortie.nosync/public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/etsy.json", "destination": "/api/etsy" },
+    { "source": "/etsy-img", "destination": "/api/etsy-img" },
+    { "source": "/:a/:d(assets|videos|models|logos|players|scripts|medias)/:path*", "destination": "/:d/:path*" },
+    { "source": "/:a/:b/:d(assets|videos|models|logos|players|scripts|medias)/:path*", "destination": "/:d/:path*" },
+    { "source": "/:a/:b/:c/:d(assets|videos|models|logos|players|scripts|medias)/:path*", "destination": "/:d/:path*" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
+    { "source": "/:d(assets|videos|models|logos|players|scripts|medias)/:path*", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ]
+}

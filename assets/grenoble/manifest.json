@@ -1,0 +1,1447 @@
+{
+ "halloween": {
+  "matchday": [
+   {
+    "f": "halloween/matchday/matchday.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "composition": [
+   {
+    "f": "halloween/composition/akpa-akpro.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/allain.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/bechikh.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/bernadou.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/bonnet.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/borne.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/cerri.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/corboz.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/djitte.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/dressel.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/fofana.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/hoogewerf.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/kouassi.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/lele-diba.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/limouri.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/macon.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/magnin.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/mouazan.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/mouton.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/niakate.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/olliero.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/pelon.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/vidal.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/xantippe.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/composition/zahui.jpg",
+    "w": 1600,
+    "h": 900
+   }
+  ],
+  "screens": [
+   {
+    "f": "halloween/screens/38e.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/affiche-du-match.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/animations-parvis-18h15.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/bienvenue-au-stade-des-alpes.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/boutique.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/bubble-foot.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/canon-a-t-shirts.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/changement.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/clubs-locaux.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/composition-des-equipes.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/faites-du-bruit-pour-arthi.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/mi-temps.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/playlist-akpa-akpro.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/prochain-match-feminines.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/prochain-match.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/rendez-vous-au-corner-des-alpes.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/rendez-vous-aux-buvettes.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/screens/rendez-vous-sur-le-parvis-ouest.jpg",
+    "w": 1600,
+    "h": 900
+   }
+  ],
+  "buts": [
+   {
+    "f": "halloween/buts/akpa-akpro.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/allain.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/bechikh-but.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/bernadou.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/bonnet.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/cerri.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/corboz.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/djitte.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/dressel-but.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/fofana.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/hoogewerf.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/kouassi.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/lele-diba.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/limouri.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/macon.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/magnin.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/mouazan.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/mouton.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/niakate.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/olliero.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/pelon.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/vidal.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/xantippe.jpg",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "f": "halloween/buts/zahui.jpg",
+    "w": 1600,
+    "h": 900
+   }
+  ],
+  "stade": [
+   {
+    "f": "halloween/stade/img-2884.jpg",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "f": "halloween/stade/img-2885.jpg",
+    "w": 1066,
+    "h": 1600
+   }
+  ]
+ },
+ "gta": {
+  "": [
+   {
+    "f": "gta/palmier.png",
+    "w": 896,
+    "h": 1400
+   }
+  ],
+  "coup-d-envoi": [
+   {
+    "f": "gta/coup-d-envoi/fin-du-match-et-mi-temps-post-2.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/coup-d-envoi/fin-du-match-et-mi-temps-post-3.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/coup-d-envoi/story-mi-temps-5.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/coup-d-envoi/story-mi-temps-6.jpg",
+    "w": 900,
+    "h": 1600
+   }
+  ],
+  "matchday": [
+   {
+    "f": "gta/matchday/matchday-final.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "buts-story": [
+   {
+    "f": "gta/buts-story/bechikh-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/bernadou-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/corboz-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/fofana-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/jg-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/kouassi-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/limouri-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/macon-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/magnin-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/mouazan-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/moussa-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/nesta-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/niakate-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/owen-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/pelon-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/samba-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-story/ugo-story.jpg",
+    "w": 900,
+    "h": 1600
+   }
+  ],
+  "score": [
+   {
+    "f": "gta/score/7.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/score/fin-du-match-et-mi-temps-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/score/story-mi-temps-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "gta/score/story-mi-temps-2.jpg",
+    "w": 900,
+    "h": 1600
+   }
+  ],
+  "compo": [
+   {
+    "f": "gta/compo/compo-post.mp4",
+    "v": 1
+   },
+   {
+    "f": "gta/compo/story.mp4",
+    "v": 1
+   }
+  ],
+  "buts-post": [
+   {
+    "f": "gta/buts-post/bechikh-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/bernadou-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/corboz-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/fofana-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/jg-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/kouassi-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/limouri-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/macon-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/magnin-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/mouazan-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/moussa-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/nesta-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/niakate-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/owen-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/pelon-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/samba-post.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "gta/buts-post/ugo-post.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "groupe": [
+   {
+    "f": "gta/groupe/groupe-gta.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ]
+ },
+ "third": {
+  "coup-d-envoi": [
+   {
+    "f": "third/coup-d-envoi/coup-d-envoi-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/coup-d-envoi/coup-d-envoi.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/coup-d-envoi/seconde-mi-temps.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "matchday": [
+   {
+    "f": "third/matchday/j10.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/matchday/jour-de-match.mp4",
+    "v": 1
+   },
+   {
+    "f": "third/matchday/matchday.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "buts-story": [
+   {
+    "f": "third/buts-story/akpa-akpro-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/allain-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/allegret-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/bechikh-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/bernadou-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/bonnet-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/but.mp4",
+    "v": 1
+   },
+   {
+    "f": "third/buts-story/cerri-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/corboz-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/da-silva-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/djitte-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/fofana-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/hoogewerf-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/kouassi-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/lallias-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/leite-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/lele-diba-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/limouri-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/macon-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/magnin-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/martinez-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/mouazan-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/mouton-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/mx-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/n-gatta-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/niakate-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/olliero-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/pelon-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/vidal-1.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-story/zahui-1.jpg",
+    "w": 900,
+    "h": 1600
+   }
+  ],
+  "score": [
+   {
+    "f": "third/score/score-2.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/score/score-4.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/score/score-story-2.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/score/score-story-4.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/score/score-story.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "third/score/score.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "prochain-match": [
+   {
+    "f": "third/prochain-match/prochain-match-j9.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/prochain-match/prochain-match.mp4",
+    "v": 1
+   }
+  ],
+  "compo": [
+   {
+    "f": "third/compo/xi-1-2.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/compo/xi-1.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/compo/xi.mp4",
+    "v": 1
+   }
+  ],
+  "buts-post": [
+   {
+    "f": "third/buts-post/akpa-akpro.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/allain.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/allegret.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/bechikh.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/bernadou.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/bonnet.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/cerri.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/corboz.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/da-silva.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/djitte.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/fofana.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/hoogewerf.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/kouassi.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/lallias.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/leite.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/lele-diba.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/limouri.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/macon.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/magnin.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/martinez.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/mouazan.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/mouton.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/mx.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/n-gatta.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/niakate.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/olliero.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/pelon.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/vidal.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "third/buts-post/zahui.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ]
+ },
+ "dom": {
+  "coup-d-envoi": [
+   {
+    "f": "dom/coup-d-envoi/post-coup-d-envoi-2.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/coup-d-envoi/post-coup-d-envoi-3.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/coup-d-envoi/post-coup-d-envoi.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/coup-d-envoi/story-coup-d-envoi-2.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/coup-d-envoi/story-coup-d-envoi-3.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/coup-d-envoi/story-coup-d-envoi.jpg",
+    "w": 900,
+    "h": 1600
+   }
+  ],
+  "mi-temps": [
+   {
+    "f": "dom/mi-temps/post-mi-temps-3.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/mi-temps/post-mi-temps-4.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/mi-temps/post-mi-temps.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/mi-temps/story-mi-temps-2.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/mi-temps/story-mi-temps-3.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/mi-temps/story-mi-temps-4.jpg",
+    "w": 900,
+    "h": 1600
+   }
+  ],
+  "resultats": [
+   {
+    "f": "dom/resultats/post-resultat-3.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/resultats/post-resultat.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "matchday": [
+   {
+    "f": "dom/matchday/img-2085.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/matchday/j7.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/matchday/jdm-vs-eag.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "buts-story": [
+   {
+    "f": "dom/buts-story/akpa-akpro.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/bernadou.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/bonnet.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/cerri.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/corboz.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/djitte.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/fofana.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/hoogewerf.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/lallias.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/lele-diba.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/limouri.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/magnin.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/mouazan.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/mx.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/niakate.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/vidal.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/zahui.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-story/ze.jpg",
+    "w": 900,
+    "h": 1600
+   }
+  ],
+  "calendrier": [
+   {
+    "f": "dom/calendrier/m3.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/calendrier/novembre.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "prochain-match": [
+   {
+    "f": "dom/prochain-match/j11.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/prochain-match/j12.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/prochain-match/j7.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/prochain-match/prochain-match-vs-sochaux.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "compo": [
+   {
+    "f": "dom/compo/compo.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/compo/xi-2.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/compo/xi-3.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "buts-post": [
+   {
+    "f": "dom/buts-post/akpa-akpro.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/bernadou.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/bonnet.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/cerri.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/corboz.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/djitte.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/fofana.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/hoogewerf.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/lallias.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/lele-diba.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/limouri.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/magnin.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/mouazan.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/mx.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/niakate.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/vidal.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/zahui.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/buts-post/ze.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "groupe": [
+   {
+    "f": "dom/groupe/animation-dijon.mp4",
+    "v": 1
+   },
+   {
+    "f": "dom/groupe/animation-mvp-1.mp4",
+    "v": 1
+   },
+   {
+    "f": "dom/groupe/animation-reims.mp4",
+    "v": 1
+   },
+   {
+    "f": "dom/groupe/groupe-post-boulogne.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/groupe/groupe-post-dijon.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/groupe/groupe-post-reims.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/groupe/img-1353.jpg",
+    "w": 1280,
+    "h": 1600
+   }
+  ],
+  "seconde-mi-temps": [
+   {
+    "f": "dom/seconde-mi-temps/post-coup-d-envoi.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/seconde-mi-temps/post-seconde-mi-temps-2.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/seconde-mi-temps/post-seconde-mi-temps.jpg",
+    "w": 1280,
+    "h": 1600
+   },
+   {
+    "f": "dom/seconde-mi-temps/story-coup-d-envoi.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/seconde-mi-temps/story-seconde-mi-temps-2.jpg",
+    "w": 900,
+    "h": 1600
+   },
+   {
+    "f": "dom/seconde-mi-temps/story-seconde-mi-temps.jpg",
+    "w": 900,
+    "h": 1600
+   }
+  ]
+ },
+ "photos": {
+  "flocage": [
+   {
+    "f": "photos/flocage/dsc05495.jpg",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "f": "photos/flocage/dsc05630.jpg",
+    "w": 1067,
+    "h": 1600
+   },
+   {
+    "f": "photos/flocage/dsc05929.jpg",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "f": "photos/flocage/dsc06166.jpg",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "f": "photos/flocage/dsc06686.jpg",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "f": "photos/flocage/img-2886.jpg",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "f": "photos/flocage/img-2887.jpg",
+    "w": 1066,
+    "h": 1600
+   },
+   {
+    "f": "photos/flocage/img-2890.jpg",
+    "w": 1209,
+    "h": 1600
+   }
+  ]
+ }
+}

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michou × Lego – VAL FX</title>
+<script src="/scripts/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BDO+Grotesk:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"BDO Grotesk Variable";src:url("/medias/fichiers/FcybOZJ2ipUdK2dQmwN3gFVAvuk.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+  /* Michou × Lego: the red of Cocotte's team against the blue of Michou's, on black */
+  :root{--pad:24px;--gap:12px;--r:5px;
+    --nuit:#000;--rouge:#e3262f;--bleu:#1f5fe0;--ciel:#4fa3ff;--jaune:#ffcf1f;
+    --fg:#fff;--muted:rgba(255,255,255,.55);--line:rgba(255,255,255,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html.lenis,html.lenis body{height:auto} .lenis.lenis-smooth{scroll-behavior:auto!important}
+  html{background:var(--nuit);overflow-x:clip}
+  body{font-family:"BDO Grotesk Variable","BDO Grotesk",sans-serif;letter-spacing:-.5px;background:var(--nuit);color:#fff;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:auto;border-radius:var(--r)}
+  img,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+  a{color:inherit}
+  .grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-size:220px 220px;animation:grain .9s steps(4) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+  /* ---------- opening: the name behind, the poster in front, red on the left, blue on the right ---------- */
+  .hero{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;color:#fff;background:radial-gradient(62% 72% at 14% 118%,rgba(227,38,47,.95) 0%,rgba(150,18,28,.45) 38%,rgba(0,0,0,0) 72%),radial-gradient(62% 72% at 86% 118%,rgba(31,95,224,1) 0%,rgba(16,55,160,.5) 38%,rgba(0,0,0,0) 72%),#000;perspective:1400px}
+  .h-word{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);margin:0;text-align:center;font-weight:900;text-transform:uppercase;
+    font-size:12.6vw;line-height:.8;letter-spacing:-.065em;white-space:nowrap;color:#fff;pointer-events:none;will-change:transform}
+  .h-word .ch{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+  .hero.in .h-word .ch{transform:none;opacity:1}
+  .h-word .ch:nth-child(7){padding:0 .1em;font-weight:500;opacity:.9}
+  .h-fan{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform;z-index:2}
+  .h-card{position:absolute;left:0;top:0;width:clamp(150px,15.5vw,270px);aspect-ratio:4/5;margin:0;transform-style:preserve-3d;cursor:pointer;will-change:transform}
+  .h-card .in{position:absolute;inset:0;border-radius:8px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+  .h-card img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:filter .5s ease}
+  .h-card .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 65%);background-size:250% 100%;background-position:var(--sh,120%) 0;mix-blend-mode:soft-light;pointer-events:none}
+  .h-card figcaption{position:absolute;left:0;right:0;top:calc(100% + 12px);font-size:12px;letter-spacing:-.02em;text-align:center;white-space:nowrap;opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  .h-card figcaption b{font-weight:500} .h-card figcaption span{opacity:.55}
+  .h-fan.hovering .h-card:not(.on) img{filter:brightness(.45) grayscale(.6)}
+  .h-card.on figcaption{opacity:1;transform:none}
+  .h-top{position:absolute;left:var(--pad);right:var(--pad);top:96px;display:flex;justify-content:space-between;align-items:center;font-size:12px;z-index:3;opacity:0;transition:opacity .8s .5s ease}
+  .h-top .cl{display:flex;align-items:center;gap:10px} .h-top .pm{display:block;width:24px;height:24px;border-radius:50%;overflow:hidden} .h-top .pm img{width:100%;height:100%;object-fit:cover;border-radius:0}
+  .h-top i{font-style:normal;opacity:.5}
+  .h-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:grid;grid-template-columns:repeat(6,1fr) auto;gap:var(--pad);align-items:end;z-index:3;opacity:0;transition:opacity .8s .7s ease}
+  .hero.in .h-top,.hero.in .h-foot{opacity:1}
+  .h-foot button{all:unset;cursor:pointer;display:block;border-top:1px solid rgba(255,255,255,.22);padding-top:10px;font-size:12px;line-height:1.35;position:relative}
+  .h-foot button::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:#fff;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .h-foot button:hover::before{width:100%}
+  .h-foot button b{display:block;font-size:clamp(15px,1.35vw,20px);font-weight:500;letter-spacing:-.03em}
+  .h-foot button i{font-style:normal;opacity:.5}
+  .h-foot .sc{grid-column:7;font-size:12px;display:flex;align-items:center;gap:10px;opacity:.7}
+  .h-foot .sc em{display:block;width:1px;height:34px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+  .h-foot .sc em::after{content:"";position:absolute;left:0;top:0;width:1px;height:45%;background:#fff;animation:sc 1.6s cubic-bezier(.7,0,.3,1) infinite}
+  @keyframes sc{0%{transform:translateY(-100%)}100%{transform:translateY(230%)}}
+  @media (max-width:809px){
+    .h-word{font-size:12.8vw;top:33%} .h-fan{top:58%} .h-card{width:min(32vw,240px)}
+    .h-top{top:84px;flex-wrap:wrap;gap:6px 14px} .h-top .yr{display:none}
+    .h-foot{grid-template-columns:repeat(3,1fr);row-gap:14px} .h-foot .sc{display:none}
+  }
+
+  /* ---------- full screen viewer ---------- */
+  .lb{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;touch-action:none}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:min(92vw,1400px);max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:6px;transform:scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .25s}
+  .lb.on img{transform:none}
+  .lb button{all:unset;cursor:pointer;position:absolute;color:#fff;font:500 13px "BDO Grotesk",sans-serif}
+  .lb .x{top:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:18px}
+  .lb .pv,.lb .nx{top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:18px;transition:background .3s}
+  .lb .pv:hover,.lb .nx:hover,.lb .x:hover{background:rgba(255,255,255,.18)}
+  .lb .pv{left:24px} .lb .nx{right:24px}
+  .lb .ct{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font:500 12px "BDO Grotesk",sans-serif}
+  .zoomable{cursor:zoom-in}
+
+  /* ---------- chapters on the right edge ---------- */
+  .rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px;mix-blend-mode:difference;opacity:0;transition:opacity .5s;pointer-events:none}
+  .rail.on{opacity:1;pointer-events:auto}
+  .rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;color:#fff;font:500 11px "BDO Grotesk",sans-serif}
+  .rail button span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+  .rail button i{display:block;width:16px;height:2px;background:#fff;opacity:.35;transition:width .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .rail:hover button span,.rail button.on span{opacity:1;transform:none}
+  .rail button.on i{width:34px;opacity:1}
+  @media (max-width:809px){ .rail{display:none} }
+
+  /* ---------- the page ---------- */
+  .sheet{position:relative;z-index:2;padding:0 var(--pad) 140px;background:var(--nuit)}
+  .sheet{display:flow-root} #sheet{padding-bottom:0}
+  #sheet::before{content:"";position:absolute;left:0;right:0;top:-1px;height:340px;background:var(--nuit);transform-origin:0 100%;transform:translateY(calc(var(--k,0) * -220px)) skewY(calc(var(--k,0) * -7deg));z-index:-1}
+  .chapter{margin-top:160px;display:grid;grid-template-columns:1fr 3fr;gap:var(--pad);align-items:end;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .chapter .num{font-size:12px}
+  .chapter h2{font-size:clamp(34px,5vw,70px);font-weight:400;letter-spacing:-2.5px;line-height:1}
+  .chapter h2 small{display:block;font-size:12px;letter-spacing:-.5px;color:var(--muted);margin-bottom:12px}
+  .note{display:grid;grid-template-columns:1fr 1fr 2fr;gap:var(--pad);margin:56px 0 32px;font-size:16px;line-height:1.3}
+  .note .label{font-size:12px;line-height:1.35}
+  .note p{color:var(--muted);max-width:460px}
+  .note p b{color:var(--fg);font-weight:500}
+  .w{opacity:.15;transition:opacity .35s} .w.on{opacity:1}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .how{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:500;color:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+  .how i{font-style:normal;font-size:12px;opacity:.7}
+
+  /* the opening sentence and the first title stay pinned while the ball travels */
+  .intro{font-size:clamp(34px,5vw,70px);font-weight:400;line-height:1.05;letter-spacing:-2.5px;max-width:1150px}
+  .slow > *{will-change:transform}
+  .stage .pin{padding-top:48px}
+  .stage .chapter{margin-top:120px}
+  .chapter h2 .t{vertical-align:middle}
+  .ball-slot{display:inline-block;vertical-align:middle;width:1.15em;height:1.15em;margin-left:.3em}
+  .flyer{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform}
+  /* the brief, one discreet band (unused) */
+  .idb{display:grid;grid-template-columns:1fr 1.15fr;gap:calc(var(--pad) * 2);padding-top:64px;align-items:end}
+  .idb-t{font-size:clamp(22px,2.3vw,34px);letter-spacing:-1px;line-height:1.1;max-width:560px}
+  .idb-f{display:grid;grid-template-columns:repeat(2,1fr);gap:14px var(--pad);margin-top:28px;font-size:12px;line-height:1.4}
+  .idb-f dt{color:var(--muted)} .idb-f dd{margin:0}
+  .idb-ev{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .idb-ev div{border-top:1px solid var(--line);padding-top:10px;font-size:11px;line-height:1.35;color:var(--muted)}
+  .idb-ev b{display:block;color:#fff;font-weight:500;font-size:clamp(15px,1.3vw,19px);letter-spacing:-.4px;margin-bottom:4px}
+  .idb-ev div.on b{color:var(--ciel)}
+  .idb-c{display:flex;gap:6px;margin-top:18px}
+  .idb-c div{flex:var(--f) 1 0;min-width:0;font-size:11px;line-height:1.3}
+  .idb-c i{display:block;height:54px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);margin-bottom:8px}
+  .idb-c b{display:block;font-weight:500} .idb-c span{color:var(--muted)}
+  @media (max-width:809px){ .idb{grid-template-columns:1fr;gap:32px;padding-top:40px} .idb-ev{grid-template-columns:1fr 1fr;row-gap:14px} .idb-c i{height:42px} }
+
+  /* ================= 01 · the poster, built step by step as you scroll ================= */
+  .build{position:relative;height:620vh;z-index:2;background:var(--nuit)}
+  .build .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:calc(var(--pad) * 2);align-items:center;padding:84px var(--pad) 28px}
+  .bd-stage{position:relative;width:min(100%,calc((100vh - 150px) * 16 / 9));aspect-ratio:16/9;perspective:1600px;justify-self:center}
+  .bd-poster{position:absolute;inset:0;overflow:hidden;border-radius:8px;will-change:transform;cursor:zoom-in;box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+  .bd-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;will-change:opacity}
+  .bd-steps{list-style:none;border-top:1px solid var(--line);align-self:center}
+  .bd-steps li{display:grid;grid-template-columns:34px 1fr;column-gap:10px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--muted);transition:color .3s,padding .4s;position:relative}
+  .bd-steps li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:calc(var(--f,0) * 100%);background:#fff}
+  .bd-steps li i{grid-row:span 2;font-style:normal;font-size:12px;line-height:1.6}
+  .bd-steps li b{font-weight:500;font-size:clamp(16px,1.35vw,20px);letter-spacing:-.4px}
+  .bd-steps li span{font-size:12px;margin-top:3px;line-height:1.35}
+  .bd-steps li.on,.bd-steps li:hover{color:#fff} .bd-steps li.on{padding-left:8px}
+  .bd-side{position:absolute;left:var(--pad);bottom:28px;text-align:left;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .bd-side .big{font-size:clamp(48px,5.6vw,100px);font-weight:900;letter-spacing:-.06em;line-height:.8;color:#fff;font-variant-numeric:tabular-nums}
+  .bd-side .big small{font-size:.32em;color:var(--muted);letter-spacing:-.03em}
+  @media (max-width:1000px){
+    .build{height:520vh}
+    .build .pin{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px;padding:76px var(--pad) 18px}
+    .bd-stage{width:100%;order:1} .bd-side{display:none}
+    .bd-steps{display:flex;flex-wrap:wrap;border:0;gap:6px;order:2;justify-content:center}
+    .bd-steps li{display:block;border:1px solid var(--line);border-radius:999px;padding:7px 12px} .bd-steps li.on{padding-left:12px;background:#fff;color:#000}
+    .bd-steps li i,.bd-steps li span{display:none} .bd-steps li b{font-size:12px} .bd-steps li::after{display:none}
+  }
+
+  /* ================= 02 · one poster, every format ================= */
+  .fmt{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:calc(var(--gap) * 3);align-items:center}
+  .fm-box{position:relative;height:min(74vh,720px);display:grid;place-items:center}
+  .fm-frame{position:relative;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);transition:width .9s cubic-bezier(.7,0,.2,1),height .9s cubic-bezier(.7,0,.2,1);cursor:zoom-in}
+  .fm-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;opacity:0;transform:scale(1.06);transition:opacity .6s ease .25s,transform 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+  .fm-frame img.on{opacity:1;transform:none}
+  .fm-frame .dim{position:absolute;right:12px;bottom:12px;font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:2;pointer-events:none}
+  .fm-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .fm-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--muted);transition:color .3s,padding .4s;position:relative}
+  .fm-list button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:calc(var(--f,0) * 100%);background:linear-gradient(90deg,var(--rouge),var(--bleu))}
+  .fm-list button i{display:block;justify-self:start;border:1.5px solid currentColor;border-radius:3px;width:calc(var(--w) * 1px);height:calc(var(--h) * 1px)}
+  .fm-list button b{font-weight:500;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.5px}
+  .fm-list button span{font-size:12px}
+  .fm-list button.on,.fm-list button:hover{color:#fff} .fm-list button.on{padding-left:10px}
+  @media (max-width:1000px){ .fmt{grid-template-columns:1fr;gap:18px} .fm-box{height:min(70vh,110vw)} }
+
+  /* ================= 03 · the announcement: the reel, then the post ================= */
+  .ann{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:calc(var(--gap) * 3);align-items:start}
+  .an-it{display:flex;flex-direction:column;gap:16px}
+  .an-v{position:relative;border-radius:10px;overflow:hidden;background:#0b0b0d;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+  .an-v{display:block;text-decoration:none;color:#fff}
+  .an-v .crop{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden}
+  .an-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+  .an-v:hover img{transform:scale(1.03);filter:brightness(.8)}
+  .an-v .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);font-size:13px;font-weight:500;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .an-v:hover .play{transform:translate(-50%,-50%) scale(1.06)}
+  .an-v .play i{width:40px;height:40px;border-radius:50%;background:#fff;position:relative}
+  .an-v .play i::after{content:"";position:absolute;left:16px;top:13px;border-left:12px solid #000;border-top:7px solid transparent;border-bottom:7px solid transparent}
+  .an-v .play b{font-weight:500}
+  .an-p{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;cursor:zoom-in;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+  .an-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)} .an-p:hover img{transform:scale(1.03)}
+  .an-m{display:grid;grid-template-columns:auto 1fr auto;gap:4px 18px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;font-size:12px}
+  .an-m b{font-weight:500;font-size:clamp(16px,1.4vw,20px);letter-spacing:-.4px}
+  .an-m span{color:var(--muted)} .an-m em{font-style:normal;grid-column:1 / -1;color:var(--muted);max-width:520px;line-height:1.35}
+  .an-m a{text-decoration:none;font-weight:500;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px;transition:border-color .3s} .an-m a:hover{border-color:#fff}
+  .an-n{display:flex;gap:28px;margin-top:4px}
+  .an-n div{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em} .an-n b{display:block;color:#fff;font-size:clamp(26px,2.6vw,40px);font-weight:900;letter-spacing:-.05em;text-transform:none;line-height:1;margin-bottom:4px}
+  @media (max-width:900px){ .ann{grid-template-columns:1fr;gap:56px} }
+
+  /* ================= the other projects, as the collection's cards ================= */
+  .next{position:relative;z-index:2;background:#000;color:#fff;padding:0 var(--pad) 8vh;overflow:hidden}
+  .next .nx-head{position:absolute;left:var(--pad);right:var(--pad);top:13vh;z-index:3;pointer-events:none;align-items:center} .next .nx-head .how{pointer-events:auto}
+  .next .nx-head h2{font-size:clamp(44px,6.4vw,116px);display:flex;gap:.22em;justify-content:center} .next .nx-head h2 span{display:inline-block}
+  .nx-head{display:grid;grid-template-columns:1fr 2fr 1fr;gap:var(--pad);align-items:end;margin-bottom:10vh}
+  .nx-head .eye{font-size:12px;color:rgba(255,255,255,.55)}
+  .nx-head h2{font-weight:900;text-transform:uppercase;letter-spacing:-.06em;line-height:.84}
+  .nx-head h2 span{display:block;overflow:hidden;padding-bottom:.04em} .nx-head h2 span i{display:block;font-style:normal;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+  .next.in .nx-head h2 span i{transform:none}
+  .nx-head .how{justify-self:end;border-color:rgba(255,255,255,.25);color:#fff}
+  .nx-fan{position:relative;height:100vh;min-height:640px;perspective:1500px;z-index:2}
+  .nx-stage{position:absolute;left:50%;top:57%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+  .nx-it{position:absolute;left:0;top:0;width:clamp(170px,17vw,290px);cursor:pointer;transform-style:preserve-3d;will-change:transform}
+  .nx-c{position:relative;aspect-ratio:720/1008;border-radius:5.2%/3.7%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .45s;box-shadow:0 40px 80px -24px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.08);will-change:transform}
+  .nx-fan.hovering .nx-it:not(.on) .nx-c{filter:brightness(.4) grayscale(.5)}
+  .nx-all{display:flex;justify-content:center;margin-top:-2vh;position:relative;z-index:3}
+  .nx-all a{font-size:12px;font-weight:500;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:12px 20px;transition:background .3s,color .3s}
+  .nx-all a:hover{background:#fff;color:#000}
+  .nx-c img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:inherit}
+  .nx-c .h{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;mix-blend-mode:screen;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.05) 46%,rgba(255,255,255,.16) 49.6%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.16) 50.4%,rgba(255,255,255,.05) 54%,rgba(255,255,255,0) 60%);background-size:300% 300%;background-position:var(--hx,50%) var(--hy,50%)}
+  .nx-c .g{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.1),rgba(255,255,255,0) 38%)}
+  .nx-it:hover .nx-c .h,.nx-it:hover .nx-c .g{opacity:1}
+  .nx-meta{position:absolute;left:0;right:0;top:calc(100% + 16px);text-align:center;opacity:.55;transition:opacity .35s} .nx-it.on .nx-meta{opacity:1}
+  .nx-meta b{display:block;font-weight:900;text-transform:uppercase;font-size:clamp(15px,1.25vw,20px);letter-spacing:-.045em;line-height:.95;white-space:nowrap}
+  .nx-meta span{display:block;margin-top:6px;font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+  .nx-fly{position:fixed;z-index:2147483600;pointer-events:none;transform-style:preserve-3d}
+  .nx-fly .f,.nx-fly .b{position:absolute;inset:0;border-radius:5.2%/3.7%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .nx-fly .f img{height:100%;object-fit:cover;border-radius:0} .nx-fly .b{background:#000;transform:rotateY(180deg);box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+  @media (max-width:809px){ .nx-it{width:30vw} .nx-fan{height:90vh;min-height:560px} .next .nx-head{top:10vh} .next .nx-head h2{font-size:min(44px,10.6vw);flex-wrap:wrap} .nx-head{grid-template-columns:1fr} .nx-head .how{justify-self:start} .nx-it .nx-meta{display:none} }
+
+  @media (max-width:809px){
+    .chapter{grid-template-columns:1fr;margin-top:110px}
+    .note{grid-template-columns:1fr;gap:10px;margin-top:40px}
+    .spacer{display:none}
+  }
+
+  /* ================= as on the RB Leipzig page: a plain black opening, then the page on white, no grain ================= */
+  :root{--nuit:#fff;--ink:#000;--fg:#000;--muted:rgba(0,0,0,.5);--line:rgba(0,0,0,.1)}
+  html,body{background:#000} .grain{display:none}
+  .hero{background:#000;color:#fff}
+  .h-card .in{box-shadow:0 40px 80px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+  .sheet,.build{background:#fff;color:var(--ink)}
+  .bd-poster,.fm-frame,.an-v,.an-p{box-shadow:0 40px 90px -40px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06)}
+  .fm-frame{background:#f2f2f2}
+  .bd-steps li::after{background:var(--ink)}
+  .bd-steps li.on,.bd-steps li:hover,.fm-list button.on,.fm-list button:hover{color:var(--ink)}
+  .fm-list button::after{background:var(--ink)}
+  .bd-side .big{color:var(--ink)}
+  .an-m a{border-bottom-color:rgba(0,0,0,.3)} .an-m a:hover{border-color:var(--ink)}
+  .an-n b{color:var(--ink)}
+  .how{color:var(--ink)}
+  @media (max-width:1000px){ .bd-steps li.on{background:var(--ink);color:#fff} }
+</style>
+<script>try{var v=JSON.parse(sessionStorage.getItem('vfx-white')||'null');if(v&&Date.now()-v.t<8000){var w=document.createElement('div');w.id='vfx-white';w.dataset.to=v.to;w.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#000;pointer-events:none';document.documentElement.appendChild(w);setTimeout(function(){if(w.isConnected){w.style.transition='opacity .4s';w.style.opacity='0';setTimeout(function(){w.remove()},450);try{sessionStorage.removeItem('vfx-white')}catch(e){}}},5000)}}catch(e){}</script></head>
+<body>
+<div class="grain" id="grain"></div>
+
+<header class="hero" id="hero">
+  <h1 class="h-word" id="hWord" aria-label="Michou × Lego">MICHOU×LEGO</h1>
+  <div class="h-fan" id="fan">
+    <figure class="h-card" data-src="/assets/michou/final.jpg"><div class="in"><img src="/assets/michou/final.jpg" alt="Cocotte" style="object-position:22% 50%"></div><figcaption><b>Cocotte</b> <span data-fr="· Les rouges">· The reds</span></figcaption></figure>
+    <figure class="h-card" data-src="/assets/michou/post.jpg"><div class="in"><img src="/assets/michou/post.jpg" alt="Michou vs Cocotte"></div><figcaption><b data-fr="L’affiche">The poster</b> <span data-fr="· 12 juin, 19h">· 12 June, 7pm</span></figcaption></figure>
+    <figure class="h-card" data-src="/assets/michou/final.jpg"><div class="in"><img src="/assets/michou/final.jpg" alt="Michou" style="object-position:78% 50%"></div><figcaption><b>Michou</b> <span data-fr="· Les bleus">· The blues</span></figcaption></figure>
+  </div>
+  <div class="h-top"><span class="cl"><span class="pm"><img src="/logos/clients/michou.jpg" alt=""></span>Michou × LEGO <i>× VAL FX</i></span><span data-fr="Affiche d’événement · Live YouTube">Event poster · YouTube live</span><span class="yr">2026</span></div>
+  <div class="h-foot" id="hIndex">
+    <button type="button" data-go="ch1"><i>(01)</i><b data-fr="L’affiche">The poster</b></button>
+    <button type="button" data-go="ch2"><i>(02)</i><b data-fr="Les formats">The formats</b></button>
+    <button type="button" data-go="ch3"><i>(03)</i><b data-fr="L’annonce">The announcement</b></button>
+    <span class="sc"><em></em><span data-fr="Défiler">Scroll</span></span>
+  </div>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters">
+  <button type="button" data-go="ch1"><span data-fr="L’affiche">The poster</span><i></i></button>
+  <button type="button" data-go="ch2"><span data-fr="Les formats">The formats</span><i></i></button>
+  <button type="button" data-go="ch3"><span data-fr="L’annonce">The announcement</span><i></i></button>
+</nav>
+<div class="lb" id="lb" aria-hidden="true"><img alt=""><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><button class="nx" type="button" aria-label="Next">→</button><span class="ct"></span></div>
+
+<main class="sheet" id="sheet">
+  <!-- pinned while the LEGO brick travels to its title -->
+  <div class="stage slow" id="stage" data-l="1500" data-f="0.35" data-start="0.72">
+    <div class="pin">
+      <h2 class="intro split" data-fr="L’affiche du match Michou contre Cocotte, présenté par LEGO et diffusé en direct sur YouTube®.">The poster for the Michou vs Cocotte match, presented by LEGO and streamed live on YouTube®.</h2>
+      <section class="chapter" id="ch1">
+        <div class="num">(01)</div>
+        <h2><small data-fr="L’affiche du match">The match poster</small><span class="t">Michou vs Cocotte</span><span class="ball-slot" id="ballSlot"></span></h2>
+      </section>
+    </div>
+  </div>
+  <div class="note">
+    <div class="label" data-fr="La construction">How it was built</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>Six étapes, des joueurs détourés à l’affiche finale.</b> Faites défiler pour la construire, ou choisissez une étape.">Six steps, from the cut-out players to the final poster. <b>Scroll to build it, or pick a step.</b></p>
+  </div>
+</main>
+
+<!-- the poster builds itself as you scroll -->
+<section class="build" id="build">
+  <div class="pin">
+    <ol class="bd-steps" id="bdSteps">
+      <li data-k="0"><i>01</i><b data-fr="Les joueurs">The players</b><span data-fr="Cocotte et Michou détourés, leurs joueurs en action">Cocotte and Michou cut out, their players in action</span></li>
+      <li data-k="1"><i>02</i><b data-fr="Le duel">The face-off</b><span data-fr="Rouge contre bleu, le VS en briques">Red against blue, the VS made of bricks</span></li>
+      <li data-k="2"><i>03</i><b data-fr="Les infos">The details</b><span data-fr="Les équipes, la date, le live YouTube">The teams, the date, the YouTube live</span></li>
+      <li data-k="3"><i>04</i><b data-fr="L’univers LEGO">The LEGO world</b><span data-fr="Le logo, les briques tout autour">The logo, bricks all around</span></li>
+      <li data-k="4"><i>05</i><b data-fr="La lumière">The light</b><span data-fr="Les couleurs et le contraste poussés">Colours and contrast pushed</span></li>
+      <li data-k="5"><i>06</i><b data-fr="L’affiche finale">The final poster</b><span data-fr="La mise en page resserrée, le grain">A tighter layout, the grain</span></li>
+    </ol>
+    <div class="bd-stage" id="bdStage">
+      <div class="bd-poster" id="bdPoster">
+        <img class="l0" src="/assets/michou/s1.jpg" alt="Michou vs Cocotte, the players" draggable="false">
+        <img class="ly" src="/assets/michou/s2.jpg" alt="" draggable="false">
+        <img class="ly" src="/assets/michou/s3.jpg" alt="" draggable="false">
+        <img class="ly" src="/assets/michou/s4.jpg" alt="" draggable="false">
+        <img class="ly" src="/assets/michou/s5.jpg" alt="" draggable="false">
+        <img class="ly" src="/assets/michou/final.jpg" alt="" draggable="false">
+      </div>
+    </div>
+    <div class="bd-side"><div class="big" id="bdNum">01<small>/06</small></div><span data-fr="Étape de l’affiche">Poster step</span></div>
+  </div>
+</section>
+
+<main class="sheet s2" id="sheet2">
+  <section class="chapter" id="ch2">
+    <div class="num">(02)</div>
+    <h2><small data-fr="Déclinaisons">Variations</small><span data-fr="Une affiche, deux formats">One poster, two formats</span></h2>
+  </section>
+  <div class="note">
+    <div class="label" data-fr="Les formats">The formats</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>La même affiche, recomposée pour chaque écran :</b> le paysage 16:9 et le post Instagram en 4:5.">The same poster, recomposed for every screen: <b>the 16:9 landscape and the 4:5 Instagram post.</b></p>
+  </div>
+  <div class="fmt reveal" id="fmt">
+    <div class="fm-box" id="fmBox">
+      <div class="fm-frame" id="fmFrame">
+        <img class="on" src="/assets/michou/final.jpg" alt="Michou vs Cocotte, landscape" draggable="false">
+        <img src="/assets/michou/post.jpg" alt="Michou vs Cocotte, post" draggable="false">
+        <span class="dim" id="fmDim">1920 × 1080</span>
+      </div>
+    </div>
+    <div class="fm-list" id="fmList">
+      <button type="button" class="on" data-k="0" data-w="1920" data-h="1080" style="--w:32;--h:18"><i></i><b data-fr="Paysage">Landscape</b><span>16:9</span></button>
+      <button type="button" data-k="1" data-w="2000" data-h="2500" style="--w:20;--h:25"><i></i><b data-fr="Post">Post</b><span>4:5</span></button>
+    </div>
+  </div>
+
+  <section class="chapter" id="ch3">
+    <div class="num">(03)</div>
+    <h2><small data-fr="Sur Instagram">On Instagram</small><span data-fr="L’annonce">The announcement</span></h2>
+  </section>
+  <div class="note">
+    <div class="label" data-fr="La sortie">The release</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>D’abord le reel d’annonce, en collab avec LEGO France,</b> puis l’affiche en post sur le compte de Michou.">First the announcement reel, in collab with LEGO France, <b>then the poster as a post on Michou’s account.</b></p>
+  </div>
+  <div class="ann reveal" id="ann">
+    <div class="an-it">
+      <a class="an-v" href="https://www.instagram.com/reel/DZNslM2sfeH/" target="_blank" rel="noopener" aria-label="Watch the reel on Instagram"><div class="crop"><img src="/assets/michou/final.jpg" alt="Michou × LEGO, the announcement reel" draggable="false"><span class="play"><i></i><b data-fr="Voir le reel">Watch the reel</b></span></div></a>
+      <div class="an-m"><b data-fr="Le reel">The reel</b><span data-fr="5 juin · @michou × @legofrance_official">5 June · @michou × @legofrance_official</span><a href="https://www.instagram.com/reel/DZNslM2sfeH/" target="_blank" rel="noopener" data-fr="Voir sur Instagram ↗">View on Instagram ↗</a></div>
+      <div class="an-n"><div><b>63,4 k</b><span data-fr="j’aime">likes</span></div></div>
+    </div>
+    <div class="an-it">
+      <div class="an-p" data-src="/assets/michou/post.jpg"><img src="/assets/michou/post.jpg" alt="Michou vs Cocotte, the post" draggable="false"></div>
+      <div class="an-m"><b data-fr="Le post">The post</b><span data-fr="8 juin · @michouoff">8 June · @michouoff</span><a href="https://www.instagram.com/p/DZVSCwEMCxS/" target="_blank" rel="noopener" data-fr="Voir sur Instagram ↗">View on Instagram ↗</a></div>
+      <div class="an-n"><div><b>30,2 k</b><span data-fr="j’aime">likes</span></div></div>
+    </div>
+  </div>
+</main>
+
+
+<section class="next" id="next">
+  <div class="nx-head">
+    <span class="eye" data-fr="(Autres projets)">(More projects)</span>
+    <h2><span><i data-fr="Projet">Up</i></span><span><i style="--d:.12s" data-fr="suivant">next</i></span></h2>
+    <div class="how"><i>☞</i><span data-fr="Choisissez une carte">Pick a card</span></div>
+  </div>
+  <div class="nx-fan" id="nxGrid"></div>
+  <div class="nx-all"><a href="/work/portfolio" data-fr="Tous les projets ↗">All projects ↗</a></div>
+</section>
+<div id="main"><footer hidden></footer></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="/scripts/michou.js"></script>
+<script src="/scripts/nav.js"></script><script src="/scripts/footer.js"></script><script src="/scripts/cursor.js"></script>
+<script>addEventListener('load',function(){var w=document.getElementById('vfx-white');if(!w)return;setTimeout(function(){w.style.transition='opacity .45s cubic-bezier(.4,0,.2,1)';w.style.opacity='0';setTimeout(function(){w.remove()},500);try{sessionStorage.removeItem('vfx-white')}catch(e){}},60)})</script></body>
+</html>

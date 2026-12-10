@@ -1,0 +1,15 @@
+{
+  "name": "valfx-site",
+  "private": true,
+  "description": "Le site valfx.fr (voir LISEZMOI-SITE.md)",
+  "scripts": {
+    "build": "node _site/build.js --vercel",
+    "dev": "node _site/serve.js"
+  },
+  "dependencies": {
+    "sharp": "^0.35.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
