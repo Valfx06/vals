@@ -10,4 +10,4 @@ if curl -s -o /dev/null http://localhost:8790/; then
 fi
 (sleep 1; open http://localhost:8790/) &
 echo "Site lancé sur http://localhost:8790 — fermer cette fenêtre pour l'arrêter."
-exec "$NODE" _site/serve.js 8790
+exec "$NODE" outils/apercu.js 8790

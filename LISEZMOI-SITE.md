@@ -1,31 +1,42 @@
 # Le site valfx.fr
 
-Tout le site est dans ce dossier, rangé **exactement comme ses adresses**. Framer n'est plus utilisé.
+Ce dossier contient tout le site. Framer n'est plus utilisé, et il n'y a **rien à construire** : le dossier `site/` est exactement ce qui est en ligne.
 
 ## Où est quoi
 
-| Fichier / dossier | Adresse sur le site | Contenu |
+| Dossier / fichier | Rôle |
+|---|---|
+| `site/` | **Le site lui-même** (655 fichiers), rangé comme ses adresses. Seul ce dossier est publié. |
+| `api/` | Les deux petites fonctions Vercel de la boutique Etsy, affichée pendant l'intro. |
+| `vercel.json` | Les réglages Vercel : pas de construction, dossier publié `site/`, règles des adresses. |
+| `outils/` | L'aperçu local et les tests. Jamais en ligne. |
+| `Ouvrir le site.command` | Double-clic : le site s'ouvre sur ton ordinateur. |
+| `.gitignore` | Écarte de GitHub ce qui ne doit pas y aller : outils installés, fichiers macOS. |
+
+### Dans `site/`
+
+| Fichier / dossier | Adresse | Contenu |
 |---|---|---|
-| `index.html` | `/` | L'accueil |
+| `index.html` | `/` | L'accueil, avec l'intro 3D |
 | `about.html` | `/about` | À propos |
 | `contact.html` | `/contact` | Contact |
 | `404.html` | toute autre adresse | Page introuvable |
 | `work/portfolio.html` | `/work/portfolio` | La liste des projets |
-| `work/portfolio/rbleipzig.html` | `/work/portfolio/rbleipzig` | Les 6 pages projets ; ici, RB Leipzig |
+| `work/portfolio/rbleipzig.html` | `/work/portfolio/rbleipzig` | RB Leipzig |
 | `work/portfolio/panamallstarz.html` | `/work/portfolio/panamallstarz` | Panam All Starz |
 | `work/portfolio/grenoble.html` | `/work/portfolio/grenoble` | Grenoble Foot 38 |
 | `work/portfolio/michoulego.html` | `/work/portfolio/michoulego` | Michou × Lego |
 | `work/portfolio/palmsbet.html` | `/work/portfolio/palmsbet` | Palms Bet |
 | `work/portfolio/matchdayvisuals.html` | `/work/portfolio/matchdayvisuals` | Matchday Visuals |
 | `scripts/` | `/scripts/…` | Tous les scripts : intro 3D, menu, langues FR/EN (`lang.js`), booster, mur, carte, contact, pied de page… |
-| `assets/`, `videos/`, `models/`, `logos/`, `players/` | | Images, vidéos, modèles 3D |
-| `medias/` | | Images et polices récupérées de Framer, en plusieurs tailles |
-| `favicon.ico`, `robots.txt`, `sitemap.xml` | | Fichiers du site |
-| `vercel.json`, `api/`, `package.json`, `.gitignore` | | Réglages pour GitHub et Vercel |
-| `_site/` | jamais en ligne | Les outils : aperçu local, mise en ligne, tests |
-| `_archives/` | jamais en ligne | Ce qui ne sert plus. Rien n'a été supprimé : voir `_archives/LISEZMOI.md`. |
+| `assets/`, `videos/`, `models/`, `logos/`, `players/` | | Les visuels, vidéos et modèles 3D des pages |
+| `medias/` | | Les images et polices venues de Framer, en plusieurs tailles |
+| `vendor/` | | Les librairies 3D (three.js) et le défilement fluide (Lenis) |
+| `favicon.ico`, `robots.txt`, `sitemap.xml` | | Les fichiers habituels d'un site |
 
-**Ajouter une page** : il suffit de créer le fichier `.html` à l'endroit de son adresse. Par exemple, `work/portfolio/nouveau.html` sera affiché à l'adresse `/work/portfolio/nouveau`.
+**Seuls les fichiers réellement affichés sont gardés.** Par exemple, la galerie Grenoble ne contient que les visuels que la page montre. Tout le reste a été rangé dans les archives : rien n'est supprimé (voir plus bas).
+
+**Ajouter une page** : crée le fichier `.html` à l'endroit de son adresse. Par exemple, `site/work/portfolio/nouveau.html` sera affiché à l'adresse `/work/portfolio/nouveau`.
 
 ## Voir le site sur ton ordinateur
 
@@ -36,89 +47,50 @@ Tout le site est dans ce dossier, rangé **exactement comme ses adresses**. Fram
 Ou, dans le Terminal, depuis ce dossier :
 
 ```bash
-node _site/serve.js
+node outils/apercu.js
 ```
 
-Ouvre ensuite http://localhost:8790. Si tu modifies un fichier, recharge simplement la page.
+Il suit les mêmes règles d'adresses que Vercel. Si tu modifies un fichier, recharge simplement la page.
 
-## Mettre en ligne avec GitHub + Vercel
+## Mettre en ligne (GitHub + Vercel)
 
-Le dossier est prêt : envoie-le **entier** sur ton dépôt GitHub. Le fichier `.gitignore` écarte tout seul ce qui ne doit pas partir : les outils installés, les copies construites, `_archives/` et les fichiers macOS.
+Le dépôt est https://github.com/Valfx06/vals. Chaque envoi sur GitHub remet le site Vercel à jour tout seul, en quelques secondes : il n'y a rien à construire.
 
-Ensuite, sur Vercel :
-1. **Add New → Project**, puis choisis le dépôt.
-2. **Ne change aucun réglage** : tout est déjà dans `vercel.json`. Framework : Other ; construction : `npm run build` ; dossier publié : `_site/sortie.nosync/public`.
-3. **Deploy.** La construction dure quelques minutes. Elle allège les images, met les librairies 3D sur le site et ajoute l'écran de chargement noir.
-4. **Pour valfx.fr** : *Settings → Domains*, puis suis les instructions de Vercel pour le DNS. Ne le fais que quand tu es prêt : aujourd'hui, valfx.fr pointe sur Cloudflare.
+Sur Vercel, **ne change aucun réglage** : tout est dans `vercel.json`.
+- **Framework** : Other.
+- **Installation et construction** : aucune.
+- **Dossier publié** : `site`.
 
-Ensuite, chaque envoi sur GitHub remet le site à jour tout seul.
-
-Fichiers propres à Vercel :
-- `vercel.json` : les règles des adresses ;
-- `api/etsy.js` et `api/etsy-img.js` : la boutique Etsy de l'intro ;
-- `package.json` : l'outil qui allège les images.
-
-**Pour tester la version Vercel sur ton ordinateur avant d'envoyer** :
-
-```bash
-npm run build
-```
-
-puis :
-
-```bash
-node _site/tests/vercel-local.js
-```
-
-et ouvre http://localhost:8796.
-
-## Mettre en ligne sur Cloudflare Pages (l'hébergement actuel)
-
-1. **D'abord sur l'adresse de test**, https://test.valfx.pages.dev :
-
-```bash
-node _site/build.js --branch test
-```
-
-2. **Puis sur valfx.fr** :
-
-```bash
-node _site/build.js --deploy
-```
-
-La construction prend environ 1 minute. Elle ne modifie jamais tes fichiers : elle travaille sur une copie, dans `_site/sortie.nosync/`.
-
-Cette copie est optimisée automatiquement :
-- les JPEG sont allégés, sans perte visible ;
-- les librairies 3D sont copiées sur le site ;
-- l'écran noir VAL FX s'affiche pendant le chargement de la première page de la visite ;
-- les vidéos de plus de 25 Mo sont découpées en morceaux.
-
-Après une mise en ligne, si une ancienne version s'affiche encore, va dans le tableau de bord Cloudflare : *valfx.fr → Caching → Configuration → Purge Everything*.
+**Pour valfx.fr** : va dans *Settings → Domains* et suis les instructions de Vercel pour le DNS. Ne le fais que quand tu es prêt : aujourd'hui, valfx.fr pointe encore sur Cloudflare, avec l'ancienne version du site.
 
 ## Tester
 
-```bash
-node _site/tests/navigation.js http://localhost:8790
-```
-Parcourt toutes les pages et liste les erreurs et les fichiers manquants.
+Les tests ont besoin des outils installés dans `outils/` (une seule fois) :
 
 ```bash
-node _site/tests/fluidite.js http://localhost:8790/ 1440
+cd outils && npm install
+```
+
+Ensuite, avec l'aperçu lancé, depuis le dossier `outils` :
+
+```bash
+node tests/navigation.js http://localhost:8790
+```
+Parcourt toutes les pages, puis liste les erreurs et les fichiers manquants. Ajoute `393` à la fin pour le format téléphone.
+
+```bash
+node tests/fluidite.js http://localhost:8790/ 1440
 ```
 Mesure le poids de la page et sa fluidité.
 
 ```bash
-A=https://valfx.fr B=http://localhost:8790 node _site/tests/comparaison.js
+A=https://vals-tawny-pi.vercel.app B=http://localhost:8790 node tests/comparaison.js
 ```
-Compare deux versions du site, image par image.
+Compare deux versions du site, image par image, sur ordinateur, tablette et téléphone. Les images des différences sont rangées dans `outils/tests/comparaison.nosync/`.
 
 ## À savoir
 
-- **Les dossiers en `.nosync`** ne sont pas envoyés sur iCloud, c'est volontaire. Si `_site/node_modules.nosync` disparaît, réinstalle les outils avec :
-
-```bash
-cd _site && npm install
-```
-
-- **Le formulaire de contact** passe par Web3Forms. La boutique Etsy est lue depuis son flux public.
+- **Téléphones et tablettes** : sur un écran tactile, les scènes 3D (le booster et la planète) préparent leurs images à la taille que l'écran peut afficher, puis les libèrent dès qu'elles sont chargées. Le rendu est le même, mais la page utilise environ quatre fois moins de mémoire. C'est ce qui évite le message de Safari « Un problème récurrent est survenu ». Sur ordinateur, rien ne change.
+- **Les archives** sont à côté de ce dossier, dans `../_archives-site-valfx/` : les fichiers que le site n'utilise pas, les JPEG d'origine (avant allègement) et les anciens outils Cloudflare. Elles ne vont jamais sur GitHub. Leur fichier `LISEZMOI.md` explique leur contenu.
+- **Les dossiers en `.nosync`** ne sont pas envoyés sur iCloud, c'est volontaire. Si `outils/node_modules.nosync` disparaît, réinstalle les outils avec `cd outils && npm install`.
+- **Le formulaire de contact** passe par Web3Forms. La boutique Etsy est lue depuis son flux public, par les fonctions du dossier `api/`.

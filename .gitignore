@@ -1,4 +1,4 @@
-# Outils installés et copies construites : ils se recréent tout seuls (npm install, node _site/build.js)
+# Outils installés (npm install dans outils/) et fichiers produits par les tests
 node_modules
 *.nosync
 .vercel
@@ -6,9 +6,3 @@ node_modules
 # macOS et l'app Claude
 .DS_Store
 .claude
-
-# Jamais en ligne : ce qui ne sert plus
-/_archives
-
-# Fichiers temporaires de wrangler (Cloudflare)
-.wrangler

@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grenoble Foot 38 – VAL FX</title>
+<script src="/scripts/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BDO+Grotesk:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"BDO Grotesk Variable";src:url("/medias/fichiers/FcybOZJ2ipUdK2dQmwN3gFVAvuk.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+  /* Grenoble Foot 38: royal and navy, the page on white; the GTA chapter on black */
+  :root{--pad:24px;--gap:12px;--r:5px;
+    --nuit:#000;--rouge:#e3262f;--bleu:#1f5fe0;--ciel:#4fa3ff;--jaune:#ffcf1f;
+    --fg:#fff;--muted:rgba(255,255,255,.55);--line:rgba(255,255,255,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html.lenis,html.lenis body{height:auto} .lenis.lenis-smooth{scroll-behavior:auto!important}
+  html{background:var(--nuit);overflow-x:clip}
+  body{font-family:"BDO Grotesk Variable","BDO Grotesk",sans-serif;letter-spacing:-.5px;background:var(--nuit);color:#fff;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:auto;border-radius:var(--r)}
+  img,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+  a{color:inherit}
+  .grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-size:220px 220px;animation:grain .9s steps(4) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+  /* ---------- opening: the name behind, the poster in front, red on the left, blue on the right ---------- */
+  .hero{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;color:#fff;background:radial-gradient(62% 72% at 14% 118%,rgba(227,38,47,.95) 0%,rgba(150,18,28,.45) 38%,rgba(0,0,0,0) 72%),radial-gradient(62% 72% at 86% 118%,rgba(31,95,224,1) 0%,rgba(16,55,160,.5) 38%,rgba(0,0,0,0) 72%),#000;perspective:1400px}
+  .h-word{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);margin:0;text-align:center;font-weight:900;text-transform:uppercase;
+    font-size:12.6vw;line-height:.8;letter-spacing:-.065em;white-space:nowrap;color:#fff;pointer-events:none;will-change:transform}
+  .h-word .ch{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+  .hero.in .h-word .ch{transform:none;opacity:1}
+  .h-fan{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform;z-index:2}
+  .h-card{position:absolute;left:0;top:0;width:clamp(150px,15.5vw,270px);aspect-ratio:4/5;margin:0;transform-style:preserve-3d;cursor:pointer;will-change:transform}
+  .h-card .in{position:absolute;inset:0;border-radius:8px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+  .h-card img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:filter .5s ease}
+  .h-card .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 65%);background-size:250% 100%;background-position:var(--sh,120%) 0;mix-blend-mode:soft-light;pointer-events:none}
+  .h-card figcaption{position:absolute;left:0;right:0;top:calc(100% + 12px);font-size:12px;letter-spacing:-.02em;text-align:center;white-space:nowrap;opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  .h-card figcaption b{font-weight:500} .h-card figcaption span{opacity:.55}
+  .h-fan.hovering .h-card:not(.on) img{filter:brightness(.45) grayscale(.6)}
+  .h-card.on figcaption{opacity:1;transform:none}
+  .h-top{position:absolute;left:var(--pad);right:var(--pad);top:96px;display:flex;justify-content:space-between;align-items:center;font-size:12px;z-index:3;opacity:0;transition:opacity .8s .5s ease}
+  .h-top .cl{display:flex;align-items:center;gap:10px} .h-top .pm{display:block;width:24px;height:24px;border-radius:50%;overflow:hidden} .h-top .pm img{width:100%;height:100%;object-fit:cover;border-radius:0}
+  .h-top i{font-style:normal;opacity:.5}
+  .h-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:grid;grid-template-columns:repeat(6,1fr) auto;gap:var(--pad);align-items:end;z-index:3;opacity:0;transition:opacity .8s .7s ease}
+  .hero.in .h-top,.hero.in .h-foot{opacity:1}
+  .h-foot button{all:unset;cursor:pointer;display:block;border-top:1px solid rgba(255,255,255,.22);padding-top:10px;font-size:12px;line-height:1.35;position:relative}
+  .h-foot button::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:#fff;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .h-foot button:hover::before{width:100%}
+  .h-foot button b{display:block;font-size:clamp(15px,1.35vw,20px);font-weight:500;letter-spacing:-.03em}
+  .h-foot button i{font-style:normal;opacity:.5}
+  .h-foot .sc{grid-column:7;font-size:12px;display:flex;align-items:center;gap:10px;opacity:.7}
+  .h-foot .sc em{display:block;width:1px;height:34px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+  .h-foot .sc em::after{content:"";position:absolute;left:0;top:0;width:1px;height:45%;background:#fff;animation:sc 1.6s cubic-bezier(.7,0,.3,1) infinite}
+  @keyframes sc{0%{transform:translateY(-100%)}100%{transform:translateY(230%)}}
+  @media (max-width:809px){
+    .h-word{font-size:12.8vw;top:33%} .h-fan{top:58%} .h-card{width:min(32vw,240px)}
+    .h-top{top:84px;flex-wrap:wrap;gap:6px 14px} .h-top .yr{display:none}
+    .h-foot{grid-template-columns:repeat(3,1fr);row-gap:14px} .h-foot .sc{display:none}
+  }
+
+  /* ---------- full screen viewer ---------- */
+  .lb{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;touch-action:none}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:min(92vw,1400px);max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:6px;transform:scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .25s}
+  .lb.on img{transform:none}
+  .lb button{all:unset;cursor:pointer;position:absolute;color:#fff;font:500 13px "BDO Grotesk",sans-serif}
+  .lb .x{top:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:18px}
+  .lb .pv,.lb .nx{top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:18px;transition:background .3s}
+  .lb .pv:hover,.lb .nx:hover,.lb .x:hover{background:rgba(255,255,255,.18)}
+  .lb .pv{left:24px} .lb .nx{right:24px}
+  .lb .ct{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font:500 12px "BDO Grotesk",sans-serif}
+  .zoomable{cursor:zoom-in}
+
+  /* ---------- chapters on the right edge ---------- */
+  .rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px;mix-blend-mode:difference;opacity:0;transition:opacity .5s;pointer-events:none}
+  .rail.on{opacity:1;pointer-events:auto}
+  .rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;color:#fff;font:500 11px "BDO Grotesk",sans-serif}
+  .rail button span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+  .rail button i{display:block;width:16px;height:2px;background:#fff;opacity:.35;transition:width .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .rail:hover button span,.rail button.on span{opacity:1;transform:none}
+  .rail button.on i{width:34px;opacity:1}
+  @media (max-width:809px){ .rail{display:none} }
+
+  /* ---------- the page ---------- */
+  .sheet{position:relative;z-index:2;padding:0 var(--pad) 140px;background:var(--nuit)}
+  .sheet{display:flow-root} #sheet{padding-bottom:0}
+  #sheet::before{content:"";position:absolute;left:0;right:0;top:-1px;height:340px;background:var(--nuit);transform-origin:0 100%;transform:translateY(calc(var(--k,0) * -220px)) skewY(calc(var(--k,0) * -7deg));z-index:-1}
+  .chapter{margin-top:160px;display:grid;grid-template-columns:1fr 3fr;gap:var(--pad);align-items:end;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .chapter .num{font-size:12px}
+  .chapter h2{font-size:clamp(34px,5vw,70px);font-weight:400;letter-spacing:-2.5px;line-height:1}
+  .chapter h2 small{display:block;font-size:12px;letter-spacing:-.5px;color:var(--muted);margin-bottom:12px}
+  .note{display:grid;grid-template-columns:1fr 1fr 2fr;gap:var(--pad);margin:56px 0 32px;font-size:16px;line-height:1.3}
+  .note .label{font-size:12px;line-height:1.35}
+  .note p{color:var(--muted);max-width:460px}
+  .note p b{color:var(--fg);font-weight:500}
+  .w{opacity:.15;transition:opacity .35s} .w.on{opacity:1}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .how{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:500;color:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+  .how i{font-style:normal;font-size:12px;opacity:.7}
+
+  /* the opening sentence and the first title stay pinned while the ball travels */
+  .intro{font-size:clamp(34px,5vw,70px);font-weight:400;line-height:1.05;letter-spacing:-2.5px;max-width:1150px}
+  .slow > *{will-change:transform}
+  .stage .pin{padding-top:48px}
+  .stage .chapter{margin-top:120px}
+  .chapter h2 .t{vertical-align:middle}
+  .ball-slot{display:inline-block;vertical-align:middle;width:1.15em;height:1.15em;margin-left:.3em}
+  .flyer{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform}
+  /* the brief, one discreet band (unused) */
+  .idb{display:grid;grid-template-columns:1fr 1.15fr;gap:calc(var(--pad) * 2);padding-top:64px;align-items:end}
+  .idb-t{font-size:clamp(22px,2.3vw,34px);letter-spacing:-1px;line-height:1.1;max-width:560px}
+  .idb-f{display:grid;grid-template-columns:repeat(2,1fr);gap:14px var(--pad);margin-top:28px;font-size:12px;line-height:1.4}
+  .idb-f dt{color:var(--muted)} .idb-f dd{margin:0}
+  .idb-ev{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .idb-ev div{border-top:1px solid var(--line);padding-top:10px;font-size:11px;line-height:1.35;color:var(--muted)}
+  .idb-ev b{display:block;color:#fff;font-weight:500;font-size:clamp(15px,1.3vw,19px);letter-spacing:-.4px;margin-bottom:4px}
+  .idb-ev div.on b{color:var(--ciel)}
+  .idb-c{display:flex;gap:6px;margin-top:18px}
+  .idb-c div{flex:var(--f) 1 0;min-width:0;font-size:11px;line-height:1.3}
+  .idb-c i{display:block;height:54px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);margin-bottom:8px}
+  .idb-c b{display:block;font-weight:500} .idb-c span{color:var(--muted)}
+  @media (max-width:809px){ .idb{grid-template-columns:1fr;gap:32px;padding-top:40px} .idb-ev{grid-template-columns:1fr 1fr;row-gap:14px} .idb-c i{height:42px} }
+
+  /* ================= 01 · the poster, built step by step as you scroll ================= */
+  .build{position:relative;height:620vh;z-index:2;background:var(--nuit)}
+  .build .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:calc(var(--pad) * 2);align-items:center;padding:84px var(--pad) 28px}
+  .bd-stage{position:relative;width:min(100%,calc((100vh - 150px) * 16 / 9));aspect-ratio:16/9;perspective:1600px;justify-self:center}
+  .bd-poster{position:absolute;inset:0;overflow:hidden;border-radius:8px;will-change:transform;cursor:zoom-in;box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+  .bd-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;will-change:opacity}
+  .bd-steps{list-style:none;border-top:1px solid var(--line);align-self:center}
+  .bd-steps li{display:grid;grid-template-columns:34px 1fr;column-gap:10px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--muted);transition:color .3s,padding .4s;position:relative}
+  .bd-steps li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:calc(var(--f,0) * 100%);background:#fff}
+  .bd-steps li i{grid-row:span 2;font-style:normal;font-size:12px;line-height:1.6}
+  .bd-steps li b{font-weight:500;font-size:clamp(16px,1.35vw,20px);letter-spacing:-.4px}
+  .bd-steps li span{font-size:12px;margin-top:3px;line-height:1.35}
+  .bd-steps li.on,.bd-steps li:hover{color:#fff} .bd-steps li.on{padding-left:8px}
+  .bd-side{position:absolute;left:var(--pad);bottom:28px;text-align:left;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .bd-side .big{font-size:clamp(48px,5.6vw,100px);font-weight:900;letter-spacing:-.06em;line-height:.8;color:#fff;font-variant-numeric:tabular-nums}
+  .bd-side .big small{font-size:.32em;color:var(--muted);letter-spacing:-.03em}
+  @media (max-width:1000px){
+    .build{height:520vh}
+    .build .pin{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px;padding:76px var(--pad) 18px}
+    .bd-stage{width:100%;order:1} .bd-side{display:none}
+    .bd-steps{display:flex;flex-wrap:wrap;border:0;gap:6px;order:2;justify-content:center}
+    .bd-steps li{display:block;border:1px solid var(--line);border-radius:999px;padding:7px 12px} .bd-steps li.on{padding-left:12px;background:#fff;color:#000}
+    .bd-steps li i,.bd-steps li span{display:none} .bd-steps li b{font-size:12px} .bd-steps li::after{display:none}
+  }
+
+  /* ================= 02 · one poster, every format ================= */
+  .fmt{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:calc(var(--gap) * 3);align-items:center}
+  .fm-box{position:relative;height:min(74vh,720px);display:grid;place-items:center}
+  .fm-frame{position:relative;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);transition:width .9s cubic-bezier(.7,0,.2,1),height .9s cubic-bezier(.7,0,.2,1);cursor:zoom-in}
+  .fm-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;opacity:0;transform:scale(1.06);transition:opacity .6s ease .25s,transform 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+  .fm-frame img.on{opacity:1;transform:none}
+  .fm-frame .dim{position:absolute;right:12px;bottom:12px;font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:2;pointer-events:none}
+  .fm-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .fm-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--muted);transition:color .3s,padding .4s;position:relative}
+  .fm-list button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:calc(var(--f,0) * 100%);background:linear-gradient(90deg,var(--rouge),var(--bleu))}
+  .fm-list button i{display:block;justify-self:start;border:1.5px solid currentColor;border-radius:3px;width:calc(var(--w) * 1px);height:calc(var(--h) * 1px)}
+  .fm-list button b{font-weight:500;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.5px}
+  .fm-list button span{font-size:12px}
+  .fm-list button.on,.fm-list button:hover{color:#fff} .fm-list button.on{padding-left:10px}
+  @media (max-width:1000px){ .fmt{grid-template-columns:1fr;gap:18px} .fm-box{height:min(70vh,110vw)} }
+
+  /* ================= 03 · the announcement: the reel, then the post ================= */
+  .ann{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:calc(var(--gap) * 3);align-items:start}
+  .an-it{display:flex;flex-direction:column;gap:16px}
+  .an-v{position:relative;border-radius:10px;overflow:hidden;background:#0b0b0d;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+  .an-v{display:block;text-decoration:none;color:#fff}
+  .an-v .crop{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden}
+  .an-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+  .an-v:hover img{transform:scale(1.03);filter:brightness(.8)}
+  .an-v .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);font-size:13px;font-weight:500;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .an-v:hover .play{transform:translate(-50%,-50%) scale(1.06)}
+  .an-v .play i{width:40px;height:40px;border-radius:50%;background:#fff;position:relative}
+  .an-v .play i::after{content:"";position:absolute;left:16px;top:13px;border-left:12px solid #000;border-top:7px solid transparent;border-bottom:7px solid transparent}
+  .an-v .play b{font-weight:500}
+  .an-p{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;cursor:zoom-in;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+  .an-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)} .an-p:hover img{transform:scale(1.03)}
+  .an-m{display:grid;grid-template-columns:auto 1fr auto;gap:4px 18px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;font-size:12px}
+  .an-m b{font-weight:500;font-size:clamp(16px,1.4vw,20px);letter-spacing:-.4px}
+  .an-m span{color:var(--muted)} .an-m em{font-style:normal;grid-column:1 / -1;color:var(--muted);max-width:520px;line-height:1.35}
+  .an-m a{text-decoration:none;font-weight:500;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px;transition:border-color .3s} .an-m a:hover{border-color:#fff}
+  .an-n{display:flex;gap:28px;margin-top:4px}
+  .an-n div{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em} .an-n b{display:block;color:#fff;font-size:clamp(26px,2.6vw,40px);font-weight:900;letter-spacing:-.05em;text-transform:none;line-height:1;margin-bottom:4px}
+  @media (max-width:900px){ .ann{grid-template-columns:1fr;gap:56px} }
+
+  /* ================= the other projects, as the collection's cards ================= */
+  .next{position:relative;z-index:2;background:#000;color:#fff;padding:0 var(--pad) 8vh;overflow:hidden}
+  .next .nx-head{position:absolute;left:var(--pad);right:var(--pad);top:13vh;z-index:3;pointer-events:none;align-items:center} .next .nx-head .how{pointer-events:auto}
+  .next .nx-head h2{font-size:clamp(44px,6.4vw,116px);display:flex;gap:.22em;justify-content:center} .next .nx-head h2 span{display:inline-block}
+  .nx-head{display:grid;grid-template-columns:1fr 2fr 1fr;gap:var(--pad);align-items:end;margin-bottom:10vh}
+  .nx-head .eye{font-size:12px;color:rgba(255,255,255,.55)}
+  .nx-head h2{font-weight:900;text-transform:uppercase;letter-spacing:-.06em;line-height:.84}
+  .nx-head h2 span{display:block;overflow:hidden;padding-bottom:.04em} .nx-head h2 span i{display:block;font-style:normal;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+  .next.in .nx-head h2 span i{transform:none}
+  .nx-head .how{justify-self:end;border-color:rgba(255,255,255,.25);color:#fff}
+  .nx-fan{position:relative;height:100vh;min-height:640px;perspective:1500px;z-index:2}
+  .nx-stage{position:absolute;left:50%;top:57%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+  .nx-it{position:absolute;left:0;top:0;width:clamp(170px,17vw,290px);cursor:pointer;transform-style:preserve-3d;will-change:transform}
+  .nx-c{position:relative;aspect-ratio:720/1008;border-radius:5.2%/3.7%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .45s;box-shadow:0 40px 80px -24px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.08);will-change:transform}
+  .nx-fan.hovering .nx-it:not(.on) .nx-c{filter:brightness(.4) grayscale(.5)}
+  .nx-all{display:flex;justify-content:center;margin-top:-2vh;position:relative;z-index:3}
+  .nx-all a{font-size:12px;font-weight:500;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:12px 20px;transition:background .3s,color .3s}
+  .nx-all a:hover{background:#fff;color:#000}
+  .nx-c img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:inherit}
+  .nx-c .h{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;mix-blend-mode:screen;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.05) 46%,rgba(255,255,255,.16) 49.6%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.16) 50.4%,rgba(255,255,255,.05) 54%,rgba(255,255,255,0) 60%);background-size:300% 300%;background-position:var(--hx,50%) var(--hy,50%)}
+  .nx-c .g{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.1),rgba(255,255,255,0) 38%)}
+  .nx-it:hover .nx-c .h,.nx-it:hover .nx-c .g{opacity:1}
+  .nx-meta{position:absolute;left:0;right:0;top:calc(100% + 16px);text-align:center;opacity:.55;transition:opacity .35s} .nx-it.on .nx-meta{opacity:1}
+  .nx-meta b{display:block;font-weight:900;text-transform:uppercase;font-size:clamp(15px,1.25vw,20px);letter-spacing:-.045em;line-height:.95;white-space:nowrap}
+  .nx-meta span{display:block;margin-top:6px;font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+  .nx-fly{position:fixed;z-index:2147483600;pointer-events:none;transform-style:preserve-3d}
+  .nx-fly .f,.nx-fly .b{position:absolute;inset:0;border-radius:5.2%/3.7%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .nx-fly .f img{height:100%;object-fit:cover;border-radius:0} .nx-fly .b{background:#000;transform:rotateY(180deg);box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+  @media (max-width:809px){ .nx-it{width:30vw} .nx-fan{height:90vh;min-height:560px} .next .nx-head{top:10vh} .next .nx-head h2{font-size:min(44px,10.6vw);flex-wrap:wrap} .nx-head{grid-template-columns:1fr} .nx-head .how{justify-self:start} .nx-it .nx-meta{display:none} }
+
+  @media (max-width:809px){
+    .chapter{grid-template-columns:1fr;margin-top:110px}
+    .note{grid-template-columns:1fr;gap:10px;margin-top:40px}
+    .spacer{display:none}
+  }
+
+  /* ================= as on the RB Leipzig page: a plain black opening, then the page on white, no grain ================= */
+  :root{--nuit:#fff;--ink:#000;--fg:#000;--muted:rgba(0,0,0,.5);--line:rgba(0,0,0,.1)}
+  html,body{background:#000} .grain{display:none}
+  .hero{background:#000;color:#fff}
+  .h-card .in{box-shadow:0 40px 80px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+  .sheet,.build{background:#fff;color:var(--ink)}
+  .bd-poster,.fm-frame,.an-v,.an-p{box-shadow:0 40px 90px -40px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06)}
+  .fm-frame{background:#f2f2f2}
+  .bd-steps li::after{background:var(--ink)}
+  .bd-steps li.on,.bd-steps li:hover,.fm-list button.on,.fm-list button:hover{color:var(--ink)}
+  .fm-list button::after{background:var(--ink)}
+  .bd-side .big{color:var(--ink)}
+  .an-m a{border-bottom-color:rgba(0,0,0,.3)} .an-m a:hover{border-color:var(--ink)}
+  .an-n b{color:var(--ink)}
+  .how{color:var(--ink)}
+  @media (max-width:1000px){ .bd-steps li.on{background:var(--ink);color:#fff} }
+
+  /* ================= 03 · the other events: panels that open ================= */
+  .ev{display:flex;gap:var(--gap);height:min(80vh,780px)}
+  .ev-it{position:relative;flex:1 1 0;min-width:0;border-radius:8px;overflow:hidden;cursor:zoom-in;transition:flex-grow .9s cubic-bezier(.7,0,.2,1);background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+  .ev-it.on{flex-grow:2.6}
+  .ev-it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+  .ev:not(:hover) .ev-it:not(.on) img,.ev:hover .ev-it:not(:hover) img{filter:brightness(.5) saturate(.8)}
+  .ev-it:hover img{transform:scale(1.03)}
+  .ev-it .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 16px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.75));display:flex;justify-content:space-between;align-items:flex-end;gap:10px;pointer-events:none}
+  .ev-it .cap b{display:block;font-weight:900;text-transform:uppercase;font-size:clamp(18px,2vw,34px);letter-spacing:-.05em;line-height:.9;white-space:nowrap}
+  .ev-it .cap span{font-size:12px;color:rgba(255,255,255,.7);white-space:nowrap}
+  .ev-it .tg{position:absolute;left:14px;top:14px;font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);pointer-events:none}
+  .ev-it:not(.on) .cap span{opacity:0;transition:opacity .3s} .ev-it.on .cap span{opacity:1;transition:opacity .4s .5s}
+  @media (max-width:809px){
+    .ev{flex-direction:column;height:auto} .ev-it{flex:none;aspect-ratio:4/5} .ev-it.on{flex-grow:0} .ev-it:not(.on) .cap span{opacity:1}
+    .ev:not(:hover) .ev-it:not(.on) img{filter:none}
+  }
+
+  
+  /* ================= Grenoble ================= */
+  .h-word{font-size:14.2vw}
+  /* the panels that open (from Palms Bet), on white */
+  .ev{height:min(76vh,760px)} .ev + .ev{margin-top:var(--gap)}
+  .ev-it{box-shadow:0 30px 70px -40px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.06)}
+  .ev-it .tg{color:#fff}
+  .ev-it .cap{color:#fff}
+
+  /* ================= 01 · the flocking: pick a player ================= */
+  .fl{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.7fr);gap:calc(var(--pad) * 2);align-items:center;min-height:min(92vh,900px);margin-top:24px}
+  .fl-pick{align-self:center;display:flex;flex-direction:column;gap:18px}
+  .fl-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .fl-h h3{font-weight:500;font-size:clamp(22px,2vw,32px);letter-spacing:-.05em;line-height:1}
+  .fl-h span{font-size:12px;color:var(--muted)}
+  .fl-list{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pad);border-top:1px solid var(--line)}
+  /* the vector file of the picked player opens under its row, small */
+  .fl-prev{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+  .fl-prev.open{grid-template-rows:1fr}
+  .fl-prev>div{overflow:hidden;min-height:0}
+  .fl-prev .row{display:flex;align-items:flex-end;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .fl-prev .art{position:relative;width:104px;flex:none;aspect-ratio:683.61/841.89;border-radius:4px;background:radial-gradient(90% 70% at 50% 35%,#202a5c,#141a3e 70%);box-shadow:0 18px 30px -18px rgba(20,26,62,.6);overflow:hidden}
+  .fl-prev .art::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:10% 8.33%}
+  .fl-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .fl-prev .meta{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted);padding-bottom:2px}
+  .fl-prev .meta b{font-weight:600;color:var(--ink);font-size:12px}
+  .fl-list button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted);transition:color .3s,padding .4s;position:relative}
+  .fl-list button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--ink);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .fl-list button b{font-weight:900;font-size:clamp(17px,1.45vw,22px);letter-spacing:-.05em;min-width:1.8em;font-variant-numeric:tabular-nums}
+  .fl-list button span{font-weight:500;font-size:clamp(12px,.95vw,14px);letter-spacing:-.2px;white-space:nowrap}
+  .fl-list button.on,.fl-list button:hover{color:var(--ink)} .fl-list button.on{padding-left:8px} .fl-list button.on::after{width:100%}
+  .fl-3d{position:relative;height:min(94vh,960px);cursor:grab;touch-action:pan-y}
+  .fl-3d.drag{cursor:grabbing}
+  .fl-3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+  .fl-3d .ld{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--muted);transition:opacity .6s;pointer-events:none}
+  /* the player's number, huge and pale, behind the jersey */
+  .fl-3d{isolation:isolate} .fl-3d canvas{z-index:1}
+  .fl-3d .ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);z-index:0;pointer-events:none;font-weight:900;font-size:min(74vh,40vw);line-height:.8;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.5px rgba(20,26,62,.1);background:linear-gradient(180deg,rgba(26,66,192,.07),rgba(20,26,62,0) 85%);-webkit-background-clip:text;background-clip:text;font-variant-numeric:tabular-nums;white-space:nowrap;transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
+  .fl-3d .ghost.out{opacity:0;transform:translate(-50%,-46%)}
+  .fl-3d::after{content:none}
+  .fl-side{align-self:end;justify-self:end;text-align:right;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:14px;align-items:flex-end;padding-bottom:6vh}
+  .fl-side .big{font-size:clamp(80px,9vw,160px);font-weight:900;letter-spacing:-.06em;line-height:.8;color:var(--ink);font-variant-numeric:tabular-nums}
+  .fl-side .nm{font-weight:900;text-transform:uppercase;font-size:clamp(20px,2vw,32px);letter-spacing:-.05em;line-height:.9;color:var(--ink)}
+  .fl-vw{display:flex;gap:6px}
+  .fl-vw button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:11px;font-weight:500;color:var(--ink);transition:background .3s,color .3s}
+  .fl-vw button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  @media (max-width:1000px){
+    .fl{grid-template-columns:1fr;gap:18px;min-height:0}
+    .fl-3d{height:min(66vh,118vw);order:1} .fl-3d .ghost{font-size:min(60vh,70vw)}
+    .fl-pick{order:3} .fl-list{grid-template-columns:repeat(3,1fr)} .fl-list button span{display:none}
+  }
+
+  /* ================= 02 · GTA VI: still on white, the sky turns to sunset and the palms come up ================= */
+  .gta{position:relative;z-index:3;padding:40px var(--pad) 18vh;background:#fff;color:var(--ink)}
+  .gta .gl{position:sticky;top:0;height:100vh;margin:-40px calc(var(--pad) * -1) -100vh;pointer-events:none;overflow:hidden;opacity:var(--e,0)}
+  .gta .gl::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(255,138,76,.34) 0%,rgba(255,92,150,.22) 28%,rgba(160,96,255,.12) 55%,rgba(255,255,255,0) 82%),
+      radial-gradient(60% 45% at 50% 108%,rgba(255,170,80,.5),rgba(255,170,80,0) 70%)}
+  .gta .gl img{position:absolute;bottom:-4vh;height:min(92vh,980px);width:auto;opacity:.7;transform-origin:50% 100%;will-change:transform}
+  .gta .gl .pl{left:-9vw} .gta .gl .pr{right:-13vw}
+  .gta .gl .pl2{left:6vw;height:min(60vh,640px);opacity:.32} .gta .gl .pr2{right:4vw;height:min(52vh,560px);opacity:.28}
+  .gta > *:not(.gl){position:relative}
+  .gta .chapter{margin-top:80px}
+  .gta .chapter h2 .gt{background:linear-gradient(92deg,#ff9a3c 0%,#ff3d8b 45%,#9a4dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gta .fm-frame{background:#000;box-shadow:0 50px 120px -40px rgba(255,60,140,.45),0 0 0 1px rgba(0,0,0,.06)}
+  .gta .fm-list{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-radius:14px;padding:6px 20px;box-shadow:0 30px 60px -40px rgba(120,30,90,.35),0 0 0 1px rgba(255,255,255,.6)}
+  @media (min-width:810px){ .gta .fmt{padding-right:110px} }
+  .gta .fm-list button::after{background:linear-gradient(90deg,#ff9a3c,#ff3d8b,#9a4dff)}
+  .fm-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s ease .25s,transform 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+  .fm-frame video.on{opacity:1;transform:none}
+  .fm-snd{all:unset;position:absolute;left:12px;bottom:12px;z-index:4;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 10px;border-radius:999px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:11px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .4s}
+  .fm-frame.vid .fm-snd{opacity:1;pointer-events:auto}
+  .fm-snd i{position:relative;width:12px;height:10px;display:block;background:linear-gradient(90deg,#fff 0 4px,transparent 4px);clip-path:polygon(0 30%,35% 30%,75% 0,75% 100%,35% 70%,0 70%)}
+  .fm-snd::after{content:"";width:6px;height:6px;border-radius:50%;background:#777}
+  .fm-snd.on::after{background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25)}
+  .fm-list button em{font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 7px;margin-left:8px;vertical-align:middle;opacity:.8}
+  .gs-w{margin-top:56px}
+  .gs-h{display:flex;justify-content:space-between;align-items:center;gap:var(--pad);margin-bottom:18px;font-size:12px}
+  .gs{display:flex;gap:var(--gap);overflow-x:auto;scrollbar-width:none;cursor:grab;padding-bottom:4px;margin:0 calc(var(--pad) * -1);padding-left:var(--pad);padding-right:var(--pad)}
+  .gs::-webkit-scrollbar{display:none} .gs.drag{cursor:grabbing}
+  .gs figure{flex:0 0 clamp(190px,19vw,300px);margin:0;position:relative}
+  .gs img{aspect-ratio:4/5;object-fit:cover;border-radius:8px;box-shadow:0 30px 60px -40px rgba(120,20,80,.5),0 0 0 1px rgba(0,0,0,.06);pointer-events:none}
+  .gs figcaption{margin-top:10px;font-size:12px;font-weight:500;color:var(--muted)}
+
+  /* ================= 03 · the season: one match, told in visuals (scroll moves the line sideways) ================= */
+  .s3{position:relative;z-index:4}
+  .sx-kit{display:flex;gap:clamp(18px,3vw,48px);align-items:baseline;flex-wrap:wrap}
+  .sx-kit button{all:unset;cursor:pointer;font-size:clamp(28px,4.2vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1;color:rgba(0,0,0,.16);transition:color .4s}
+  .sx-kit button sup{font-size:.28em;font-weight:500;letter-spacing:0;margin-left:.3em;vertical-align:super}
+  .sx-kit button.on,.sx-kit button:hover{color:#000}
+  .ssx{position:relative;margin:0 calc(var(--pad) * -1)}
+  .sx-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:3vh;padding:84px 0 4vh}
+  .sx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--pad);padding:0 var(--pad)}
+  .sx-track{display:flex;align-items:flex-end;gap:clamp(40px,6vw,110px);padding:0 var(--pad);will-change:transform;transition:opacity .45s}
+  .sx-track.out{opacity:0}
+  .sx-st{flex:none;display:flex;flex-direction:column;gap:16px}
+  .sx-st header{display:flex;align-items:baseline;gap:12px;font-size:13px;font-weight:500;white-space:nowrap}
+  .sx-st header .t{font-size:clamp(26px,2.6vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1}
+  .sx-st header .n{color:var(--muted);font-size:12px}
+  .sx-pile{display:flex;cursor:zoom-in}
+  .sx-pile figure{margin:0;height:100%;flex:none;position:relative;border-radius:8px;overflow:hidden;background:#eee;box-shadow:0 40px 80px -46px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.06);
+    transform:rotate(calc(var(--r) * 1deg)) translateY(calc(var(--y) * 1px));transition:transform .7s cubic-bezier(.2,.8,.2,1),margin .7s cubic-bezier(.2,.8,.2,1)}
+  .sx-pile figure + figure{margin-left:var(--ml)}
+  .sx-pile:hover figure{transform:none} .sx-pile:hover figure + figure{margin-left:14px}
+  .sx-pile img,.sx-pile video{display:block;height:100%;width:100%;object-fit:cover;pointer-events:none}
+  .sx-pile .more{position:absolute;right:10px;bottom:10px;font-size:11px;font-weight:500;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;backdrop-filter:blur(6px)}
+  .sx-line{position:relative;margin:0 var(--pad);height:1px;background:var(--line)}
+  .sx-line i{position:absolute;left:0;top:0;height:1px;background:#000;width:calc(var(--p,0) * 100%)}
+  .sx-line b{position:absolute;top:-3px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#fff;border:1px solid #000;transition:background .3s}
+  .sx-line b.on{background:#000}
+  .sx-hint{font-size:12px;color:var(--muted)}
+
+  .h-card.jz{cursor:default} .h-card.jz .in{box-shadow:none;background:none} .h-card.jz .in::after{display:none}
+  .duo{display:grid;grid-template-columns:1.12fr 1fr;gap:var(--gap);align-items:start}
+  .duo figure{margin:0;position:relative;cursor:zoom-in}
+  .duo figure:nth-child(2){margin-top:14vh}
+  .duo img{display:block;width:100%;height:min(92vh,980px);object-fit:cover;border-radius:8px}
+  .duo figure:nth-child(2) img{height:min(80vh,860px)}
+  .duo figcaption{margin-top:14px;font-size:13px;font-weight:500;color:var(--muted)} .duo figcaption b{color:var(--ink);margin-right:4px}
+  .duo figcaption b + * , .duo figcaption b:not(:first-child){margin-left:8px}
+  .gb{margin-top:16vh}
+  .gb-h{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--pad);margin-bottom:4vh}
+  .gb-h h3{margin:0;font-size:clamp(64px,13vw,220px);font-weight:600;letter-spacing:-.06em;line-height:.85}
+  .gb-h h3 .gt{background:linear-gradient(92deg,#ff9a3c 0%,#ff3d8b 45%,#9a4dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .12em .08em 0;margin-right:-.12em}
+  .gb-h h3 sup{font-size:.2em;letter-spacing:0;margin-left:.2em;vertical-align:top;color:#ff3d8b}
+  .gb-h p{max-width:300px;font-size:15px;line-height:1.3;margin:0 0 1em}
+  .gb .gs figure{flex:0 0 clamp(260px,27vw,440px)}
+
+  .gb .how{display:inline-flex;gap:6px;margin-top:14px;font-size:12px;color:var(--muted)}
+  .gta .ev{height:min(58vh,580px)}
+  .ssx + .ssx{margin-top:10vh}
+  .sx-name{margin:0;font-size:clamp(44px,7vw,124px);font-weight:600;letter-spacing:-.06em;line-height:.85}
+  .sx-name sup{font-size:.2em;letter-spacing:0;margin-left:.25em;vertical-align:top;color:var(--muted)}
+  .sx-pile{height:min(54vh,600px)}
+  @media (max-width:809px){ .duo{grid-template-columns:1fr} .duo figure:nth-child(2){margin-top:0} .duo img,.duo figure:nth-child(2) img{height:auto} .gb-h{flex-direction:column;align-items:flex-start} .sx-pile{height:52vh} }
+
+  /* the season: per kit, the key moments open under the cursor; the rest drifts by (as on the RB Leipzig page) */
+  .kt + .kt{margin-top:16vh}
+  .kt-h{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--pad);margin-bottom:4vh}
+  .kt .ev{height:min(78vh,760px)}
+  .kt .ev-it .tg b{font-weight:600;margin-right:6px}
+  .mq{overflow:hidden;margin:var(--gap) calc(var(--pad) * -1) 0;cursor:grab;touch-action:pan-y;--h:clamp(200px,24vw,340px)}
+  .mq.drag{cursor:grabbing}
+  .mq .track{display:flex;gap:var(--gap);width:max-content;will-change:transform}
+  .mq figure{margin:0;flex:none;height:var(--h);cursor:zoom-in}
+  .mq img{display:block;height:100%;width:auto;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.06);pointer-events:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .mq figure:hover img{transform:translateY(-8px) scale(1.03)}
+  .gb .mq{--h:clamp(320px,34vw,540px)}
+  .gb .mq img{box-shadow:none}
+  .gb .mq figcaption{margin-top:10px;font-size:12px;font-weight:500;color:var(--muted)}
+  .gb .mq figure{height:auto} .gb .mq img{height:var(--h)}
+  @media (max-width:809px){ .ev,.gta .ev,.kt .ev{height:auto} .mq{--h:220px} .gb .mq{--h:380px} }
+  /* the season: one block per kit, each in its identity; a match week in tabs that go on by themselves (as on the Panam page) */
+  .kitw{position:relative;z-index:2;padding:clamp(80px,12vh,140px) var(--pad) clamp(70px,10vh,120px);color:var(--ink,#141a3e);background:#fff;--line:color-mix(in srgb,currentColor 16%,transparent);--r:6px}
+  .kitw.dom{--kw-ac:#1a42c0}
+  .kitw.third{--kw-ac:#d69a3c;padding-top:clamp(140px,22vh,240px);padding-bottom:clamp(140px,22vh,240px)}
+  .kw-h{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:var(--pad);margin-bottom:clamp(34px,6vh,70px)}
+  .kw-n{font-size:13px;color:var(--kw-ac);align-self:start;padding-top:1em}
+  .kw-h h3{font-weight:900;text-transform:uppercase;font-size:clamp(64px,11vw,190px);letter-spacing:-.065em;line-height:.8;grid-column:1/2;grid-row:1}
+  .kw-n{grid-column:1;grid-row:1;justify-self:end;transform:translateY(-1.2em)}
+  .kw-r{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:14px;text-align:right}
+  .kw-r p{font-size:13px;line-height:1.45;color:color-mix(in srgb,currentColor 60%,transparent);max-width:300px} .kw-r p b{color:currentColor;font-weight:500}
+  .kw-sw{display:flex;gap:6px} .kw-sw b{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 25%,transparent)}
+  .road-tabs{display:grid;grid-template-columns:repeat(var(--n,6),1fr);gap:clamp(10px,1.4vw,24px);margin-bottom:22px}
+  .road-tabs button{all:unset;cursor:pointer;position:relative;padding:14px 0 12px;border-top:1px solid var(--line);font-weight:900;text-transform:uppercase;font-size:clamp(13px,1.35vw,24px);letter-spacing:-.045em;line-height:1;color:color-mix(in srgb,currentColor 38%,transparent);transition:color .3s}
+  .road-tabs button i{display:block;font-style:normal;font-weight:500;font-size:12px;letter-spacing:-.02em;margin-bottom:8px;text-transform:none}
+  .road-tabs button b{position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--kw-ac)}
+  .road-tabs{color:inherit} .road-tabs button.on,.road-tabs button:hover{color:inherit}
+  .road-stage{position:relative;height:min(76vh,720px)}
+  .road-p{position:absolute;inset:0;display:flex;gap:clamp(20px,3vw,48px);justify-content:center;pointer-events:none}
+  .road-p figure{position:relative;height:calc(100% - 30px);aspect-ratio:var(--ar);margin:0}
+  .road-p .fr{position:relative;height:100%;border-radius:var(--r);overflow:hidden;cursor:zoom-in;clip-path:inset(0 0 0 100% round var(--r));transition:clip-path .9s cubic-bezier(.7,0,.2,1) calc(var(--k,0) * .1s)}
+  .road-p .fr img,.road-p .fr video{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;border-radius:0;transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.8,.2,1) calc(var(--k,0) * .1s)}
+  .road-p figcaption{margin-top:10px;font-size:12px;color:color-mix(in srgb,currentColor 50%,transparent);opacity:0;transition:opacity .5s .4s}
+  .road-p.on{pointer-events:auto} .road-p.on .fr{clip-path:inset(0 0 0 0 round var(--r))} .road-p.on .fr img,.road-p.on .fr video{transform:none} .road-p.on figcaption{opacity:1}
+  .road-p.out .fr{clip-path:inset(0 100% 0 0 round var(--r))}
+  @media (max-width:809px){ .kw-h{grid-template-columns:1fr} .kw-r{justify-self:start;align-items:flex-start;text-align:left} .road-tabs{grid-template-columns:repeat(4,1fr);gap:10px} .road-stage{height:auto;aspect-ratio:1.2/1} .road-p{gap:8px} }
+  /* ================= 05 · socials: two phones in 3D, they turn, swap, can be grabbed ================= */
+  .ph3{position:relative;height:260vh;background:var(--noir);z-index:2}
+  .ph3 .pin{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1700px;background:radial-gradient(70% 60% at 55% 62%,rgba(132,5,24,.42),rgba(67,8,18,.18) 45%,rgba(11,9,11,0) 75%)}
+  .ph-copy{position:absolute;z-index:5;max-width:215px;font-size:13px;line-height:1.4;color:var(--muted)} .ph-copy b{color:#fff;font-weight:500}
+  .ph-copy h4{font-weight:500;letter-spacing:-.5px;color:#fff;font-size:20px;margin-bottom:8px}
+  .ph-copy.l{left:var(--pad);top:clamp(96px,16vh,150px)} .ph-copy.r{right:var(--pad);bottom:clamp(40px,10vh,90px);text-align:right}
+  .ph-how{position:absolute;left:var(--pad);bottom:clamp(36px,8vh,80px);z-index:5} .ph-how .how{margin:0;white-space:nowrap}
+  .stage3{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform;cursor:grab;touch-action:pan-y}
+  .stage3.drag{cursor:grabbing}
+  .lg{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+  .lg button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;color:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;width:max-content;transition:background .3s,border-color .3s}
+  .lg button i{width:22px;height:22px;border-radius:50%;background:var(--c)}
+  .lg button.on,.lg button:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+  .phone{position:absolute;left:0;top:0;--pw:min(300px,22vw,36vh);width:var(--pw);aspect-ratio:9/19.3;transform-style:preserve-3d;will-change:transform;cursor:pointer}
+  /* the body has a thickness: layers of titanium behind the glass */
+  .phone .ly{position:absolute;inset:0;border-radius:calc(var(--pw) * .155);background:linear-gradient(135deg,#55565c,#1d1d20 30%,#3a3b40 55%,#141416 80%,#4a4b50)}
+  .phone .face{position:absolute;inset:0;border-radius:calc(var(--pw) * .155);background:#0b0b0c;padding:calc(var(--pw) * .032);box-shadow:inset 0 0 0 1.5px #3a3a3e,inset 0 0 0 3px #0e0e10}
+  .phone .scr{position:relative;height:100%;border-radius:calc(var(--pw) * .125);overflow:hidden;background:#000}
+  .phone .isl{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:32%;height:26px;background:#000;border-radius:999px;z-index:5}
+  .phone .sb{position:absolute;left:0;right:0;top:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:4px 26px 0 30px;font:600 12px -apple-system,"SF Pro Text",Inter,sans-serif;letter-spacing:0;z-index:4}
+  .phone .sb span:last-child{display:flex;gap:5px;align-items:center} .phone .sb svg{height:11px;width:auto}
+  .phone .shine{position:absolute;inset:0;border-radius:calc(var(--pw) * .155);pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.1) 50%,rgba(255,255,255,0) 62%);background-size:260% 100%;background-position:var(--ps,50%) 0;z-index:6}
+  .phone .btn{position:absolute;width:3px;background:#2b2b2e;border-radius:2px;transform:translateZ(-4px)} .phone .btn.a{left:-2px;top:22%;height:7%} .phone .btn.b{left:-2px;top:31%;height:7%} .phone .btn.c{right:-2px;top:26%;height:11%}
+  /* the profile */
+  #phoneA .sb{background:#000}
+  .ig{position:absolute;inset:0;padding-top:44px;font:13px -apple-system,"SF Pro Text",Inter,sans-serif;letter-spacing:0;color:#fff;overflow:hidden}
+  .ig .top{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;font-weight:700;font-size:15px}
+  .ig .prof{display:flex;align-items:center;gap:16px;padding:8px 14px}
+  .ig .prof .av{width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(var(--rouge),#ff5a62,var(--rouge));flex:none}
+  .ig .prof .av div{width:100%;height:100%;border-radius:50%;background:#fff;display:grid;place-items:center;border:2px solid #000;overflow:hidden} .ig .prof .av img{width:76%;border-radius:0}
+  .ig .bio{padding:2px 14px 8px;font-size:11.5px;line-height:1.35} .ig .bio b{font-weight:600}
+  .ig .hl{display:flex;gap:12px;padding:4px 14px 10px;overflow:hidden}
+  .ig .hl div{text-align:center;font-size:10px;flex:none} .ig .hl i{display:block;width:48px;height:48px;border-radius:50%;border:1px solid #444;padding:2px;margin-bottom:4px} .ig .hl i img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .ig .tb{display:flex;border-top:1px solid #222} .ig .tb span{flex:1;text-align:center;padding:8px 0;font-size:11px;color:#777} .ig .tb span.on{color:#fff;border-bottom:1px solid #fff}
+  .ig .feed{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;will-change:transform}
+  .ig .feed div{aspect-ratio:4/5;overflow:hidden;background:#111;transition:opacity .45s,filter .45s,transform .55s cubic-bezier(.2,.9,.25,1.2)}
+  .ig .feed div.b0{opacity:0;transform:scale(.55)}
+  .ig .feed img{width:100%;height:100%;object-fit:cover;border-radius:0}
+  .ig.f-photo .feed div:not(.ph),.ig.f-post .feed div.ph{opacity:.12;filter:grayscale(1)}
+  /* the stories */
+  .st{position:absolute;inset:0;background:#000}
+  .st .sl{position:absolute;inset:0;opacity:0;transition:opacity .35s} .st .sl.on{opacity:1}
+  .st .sl img{height:100%;object-fit:cover;border-radius:0;transform:scale(1.04);transition:transform 4s linear} .st .sl.on img{transform:scale(1)}
+  .st .bars{position:absolute;left:10px;right:10px;top:50px;display:flex;gap:3px;z-index:3}
+  .st .bars i{flex:1;height:2px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden} .st .bars i b{display:block;height:100%;width:0;background:#fff}
+  .st .who{position:absolute;left:12px;top:60px;display:flex;align-items:center;gap:8px;z-index:3;font:600 12px -apple-system,Inter,sans-serif;letter-spacing:0;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .st .who span{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center} .st .who span img{width:76%;border-radius:0}
+  .st .who em{font-style:normal;font-weight:400;opacity:.7}
+  .st .tap{position:absolute;top:0;bottom:0;width:40%;z-index:4;cursor:pointer} .st .tap.l{left:0} .st .tap.r{right:0}
+  @media (max-width:809px){
+    .ph3{height:230vh} .phone{--pw:min(250px,52vw,40vh)}
+    .ph-copy{max-width:none;right:var(--pad)} .ph-copy.l{top:84px} .ph-copy.l p{display:none} .lg{flex-direction:row;margin-top:10px} .lg button{font-size:11px}
+    .ph-copy.r{display:none} .ph-how{left:50%;transform:translateX(-50%);bottom:24px}
+  }
+  /* on white here */
+  .ph3{background:#fff;color:#000} .ph3 .pin{background:radial-gradient(70% 60% at 55% 62%,rgba(26,66,192,.16),rgba(20,26,62,.06) 45%,rgba(255,255,255,0) 75%)}
+  .ph-copy{color:rgba(0,0,0,.55)} .ph-copy b,.ph-copy h4{color:#000}
+  .lg button{color:#000;border-color:rgba(0,0,0,.14)} .lg button.on,.lg button:hover{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.4)}
+  .ig .prof .av{background:conic-gradient(#1a42c0,#5f86ff,#141a3e,#1a42c0)}
+  .ig.f-dom .feed div:not(.dom),.ig.f-third .feed div:not(.third){opacity:.12;filter:grayscale(1)}
+  .ph3 .how{color:rgba(0,0,0,.55)}
+  .sheet3-end{height:0}
+  .next{margin-top:0}
+  @media (max-width:809px){ .gta .gl .pl2,.gta .gl .pr2{display:none} .gta .gl img{height:62vh} .sx-pin{position:relative;height:auto;padding:24px 0} .sx-track{overflow-x:auto;scrollbar-width:none;padding-bottom:10px} .sx-pile{height:52vh} .sx-line{display:none} }
+</style>
+<script>try{var v=JSON.parse(sessionStorage.getItem('vfx-white')||'null');if(v&&Date.now()-v.t<8000){var w=document.createElement('div');w.id='vfx-white';w.dataset.to=v.to;w.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#000;pointer-events:none';document.documentElement.appendChild(w);setTimeout(function(){if(w.isConnected){w.style.transition='opacity .4s';w.style.opacity='0';setTimeout(function(){w.remove()},450);try{sessionStorage.removeItem('vfx-white')}catch(e){}}},5000)}}catch(e){}</script></head>
+<body>
+<div class="grain" id="grain"></div>
+
+<header class="hero" id="hero">
+  <h1 class="h-word" id="hWord" aria-label="Grenoble">GRENOBLE</h1>
+  <div class="h-fan" id="fan">
+    <figure class="h-card" data-src="/assets/grenoble/gta/matchday/matchday-final.jpg"><div class="in"><img src="/assets/grenoble/gta/matchday/matchday-final.jpg" alt="GTA VI matchday"></div><figcaption><b data-fr="Spécial GTA VI">GTA VI special</b> <span data-fr="· Jour de match">· Matchday</span></figcaption></figure>
+    <figure class="h-card" data-src="/assets/grenoble/third/matchday/j10.jpg"><div class="in"><img src="/assets/grenoble/third/matchday/j10.jpg" alt="Third kit matchday"></div><figcaption><b data-fr="Maillot third">Third kit</b> <span data-fr="· Jour de match">· Matchday</span></figcaption></figure>
+    <figure class="h-card jz"><div class="in"></div><figcaption><b data-fr="Flocage spécial">Special flocking</b> <span data-fr="· 26/27">· 26/27</span></figcaption></figure>
+    <figure class="h-card" data-src="/assets/grenoble/dom/matchday/j7.jpg"><div class="in"><img src="/assets/grenoble/dom/matchday/j7.jpg" alt="Home matchday"></div><figcaption><b data-fr="Maillot domicile">Home kit</b> <span data-fr="· Jour de match">· Matchday</span></figcaption></figure>
+    <figure class="h-card" data-src="/assets/grenoble/gta/groupe/groupe-gta.jpg"><div class="in"><img src="/assets/grenoble/gta/groupe/groupe-gta.jpg" alt="GTA VI squad"></div><figcaption><b data-fr="Spécial GTA VI">GTA VI special</b> <span data-fr="· Le groupe">· The squad</span></figcaption></figure>
+  </div>
+  <div class="h-top"><span class="cl"><span class="pm"><img src="/logos/clients/grenoble.webp" alt=""></span>Grenoble Foot 38 <i>× VAL FX</i></span><span data-fr="Flocage · Réseaux sociaux">Flocking · Social media</span><span class="yr">2025 – 2026</span></div>
+  <div class="h-foot" id="hIndex">
+    <button type="button" data-go="ch1"><i>(01)</i><b data-fr="Le flocage">The flocking</b></button>
+    <button type="button" data-go="ch2"><i>(02)</i><b data-fr="Spécial GTA VI">GTA VI special</b></button>
+    <button type="button" data-go="ch3"><i>(03)</i><b data-fr="La saison 26/27">The 26/27 season</b></button>
+    <span class="sc"><em></em><span data-fr="Défiler">Scroll</span></span>
+  </div>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters">
+  <button type="button" data-go="ch1"><span data-fr="Le flocage">The flocking</span><i></i></button>
+  <button type="button" data-go="ch2"><span data-fr="Spécial GTA VI">GTA VI special</span><i></i></button>
+  <button type="button" data-go="ch3"><span data-fr="La saison 26/27">The 26/27 season</span><i></i></button>
+</nav>
+<div class="lb" id="lb" aria-hidden="true"><img alt=""><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><button class="nx" type="button" aria-label="Next">→</button><span class="ct"></span></div>
+
+<main class="sheet" id="sheet">
+  <!-- pinned while the jersey travels to its title -->
+  <div class="stage slow" id="stage" data-l="1500" data-f="0.35" data-start="0.72">
+    <div class="pin">
+      <h2 class="intro split" data-fr="Le flocage spécial des 50 ans des bulles et la communication du Grenoble Foot 38 sur toute la saison 26/27®.">The special flocking for the 50 years of the bubbles, and Grenoble Foot 38’s social media all through the 26/27 season®.</h2>
+      <section class="chapter" id="ch1">
+        <div class="num">(01)</div>
+        <h2><small data-fr="Le flocage spécial">The special flocking</small><span class="t" data-fr="50 ans des bulles">50 years of the bubbles</span></h2>
+      </section>
+    </div>
+  </div>
+  <div class="note">
+    <div class="label" data-fr="Le maillot">The jersey</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>Un flocage dessiné pour le maillot domicile,</b> avec les bulles de la Bastille dans chaque numéro. Choisissez un joueur pour le voir au dos.">A flocking designed for the home kit, <b>with the Bastille bubbles in every number.</b> Pick a player to see it on the back.</p>
+  </div>
+  <div class="fl reveal">
+    <div class="fl-pick">
+      <div class="fl-h"><h3 data-fr="Sélectionner un flocage">Pick a flocking</h3><span data-fr="15 joueurs">15 players</span></div>
+      <div class="fl-list" id="flList"></div>
+    </div>
+    <div class="fl-3d" id="fl3d"><span class="ld" data-fr="Chargement du maillot…">Loading the jersey…</span></div>
+  </div>
+
+  <div class="note">
+    <div class="label" data-fr="Sur le terrain">On the pitch</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>Le flocage porté en match,</b> au Stade des Alpes.">The flocking worn in a match, <b>at the Stade des Alpes.</b></p>
+  </div>
+  <div class="duo reveal">
+    <figure data-src="/assets/grenoble/photos/flocage/img-2886.jpg"><img src="/assets/grenoble/photos/flocage/img-2886.jpg" alt="Mouazan, 10" draggable="false"><figcaption><b>10</b> Mouazan</figcaption></figure>
+    <figure data-src="/assets/grenoble/photos/flocage/img-2890.jpg"><img src="/assets/grenoble/photos/flocage/img-2890.jpg" alt="Lélé Diba, 30, and Mouazan, 10" draggable="false"><figcaption><b>30</b> Lélé Diba <b>10</b> Mouazan</figcaption></figure>
+  </div>
+</main>
+
+<!-- (02) still on white: the sky turns to sunset, the palms come up -->
+<section class="gta" id="gta">
+  <div class="gl"><img class="pl2" src="/assets/grenoble/gta/palmier.png" alt=""><img class="pr2" src="/assets/grenoble/gta/palmier.png" alt=""><img class="pl" src="/assets/grenoble/gta/palmier.png" alt=""><img class="pr" src="/assets/grenoble/gta/palmier.png" alt=""></div>
+  <section class="chapter" id="ch2">
+    <div class="num">(02)</div>
+    <h2><small data-fr="Branding spécial">Special branding</small><span class="gt">GTA VI</span></h2>
+  </section>
+  <div class="note">
+    <div class="label" data-fr="Le match">The match</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>Le temps d’un match, toute la com’ du GF38 passe en mode GTA VI.</b> La série a fait le buzz, jusqu’à passer à la télé.">For one match, all of GF38’s social media goes GTA VI. <b>The series went viral, all the way to TV.</b></p>
+  </div>
+  <div class="fmt reveal" id="fmt">
+    <div class="fm-box" id="fmBox">
+      <div class="fm-frame" id="fmFrame">
+        <button type="button" class="fm-snd on" id="fmSnd"><i></i><span data-fr="Son">Sound</span></button>
+        <img class="on" src="/assets/grenoble/gta/matchday/matchday-final.jpg" alt="GTA VI, matchday" draggable="false">
+        <video src="/assets/grenoble/gta/compo/compo-post.mp4" poster="/assets/grenoble/gta/compo/compo-post.jpg" muted loop playsinline preload="metadata"></video>
+        <img src="/assets/grenoble/gta/groupe/groupe-gta.jpg" alt="GTA VI, the squad" draggable="false">
+        <span class="dim" id="fmDim">1280 × 1600</span>
+      </div>
+    </div>
+    <div class="fm-list" id="fmList">
+      <button type="button" class="on" data-w="1280" data-h="1600" style="--w:20;--h:25"><i></i><b data-fr="L’affiche">The poster</b><span>4:5</span></button>
+      <button type="button" data-w="864" data-h="1080" style="--w:20;--h:25"><i></i><b data-fr="La compo">The line-up</b><span>4:5<em data-fr="vidéo">video</em></span></button>
+      <button type="button" data-w="1280" data-h="1600" style="--w:20;--h:25"><i></i><b data-fr="Le groupe">The squad</b><span>4:5</span></button>
+    </div>
+  </div>
+
+  <div class="gb reveal" id="gb">
+    <div class="gb-h"><h3><span class="gt" data-fr="Les buts">The goals</span><sup id="gbN"></sup></h3><p data-fr="Un visuel par buteur, publié à la seconde où le ballon rentre.">One visual per scorer, out the second the ball goes in.</p></div>
+    <div class="mq" id="gsP"><div class="track"></div></div>
+    <span class="how"><i>☞</i><span data-fr="Glissez">Drag</span></span>
+  </div>
+
+  <div class="note">
+    <div class="label" data-fr="Pendant le match">During the match</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>Coup d’envoi, mi-temps, score :</b> le reste du match, au même ton.">Kick-off, half time, score: <b>the rest of the match, in the same tone.</b></p>
+  </div>
+  <div class="ev reveal">
+    <div class="ev-it on" data-src="/assets/grenoble/gta/score/fin-du-match-et-mi-temps-post.jpg"><img src="/assets/grenoble/gta/score/fin-du-match-et-mi-temps-post.jpg" alt="" draggable="false"><span class="tg">Score</span></div>
+    <div class="ev-it" data-src="/assets/grenoble/gta/coup-d-envoi/fin-du-match-et-mi-temps-post-2.jpg"><img src="/assets/grenoble/gta/coup-d-envoi/fin-du-match-et-mi-temps-post-2.jpg" alt="" draggable="false"><span class="tg" data-fr="Mi-temps">Half time</span></div>
+    <div class="ev-it" data-src="/assets/grenoble/gta/coup-d-envoi/fin-du-match-et-mi-temps-post-3.jpg"><img src="/assets/grenoble/gta/coup-d-envoi/fin-du-match-et-mi-temps-post-3.jpg" alt="" draggable="false"><span class="tg" data-fr="Coup d’envoi">Kick-off</span></div>
+    <div class="ev-it" data-src="/assets/grenoble/gta/score/7.jpg"><img src="/assets/grenoble/gta/score/7.jpg" alt="" draggable="false"><span class="tg">Score</span></div>
+  </div>
+</section>
+
+<main class="sheet s2 s3" id="sheet3">
+  <section class="chapter" id="ch3">
+    <div class="num">(03)</div>
+    <h2><small data-fr="Réseaux sociaux">Social media</small><span data-fr="La saison 26/27">The 26/27 season</span></h2>
+  </section>
+  <div class="note">
+    <div class="label" data-fr="Toute la saison">All season</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>Un branding par maillot, toute la saison :</b> le domicile et le third, du jour de match au score final. Mis bout à bout, les affiches forment un seul mur.">One branding per kit, all season long: <b>home and third, from matchday to the final score.</b> End to end, the posters make one wall.</p>
+  </div>
+</main>
+
+<!-- the season, one identity per kit -->
+<section class="kitw dom" id="kitDom">
+  <div class="kw-h"><span class="kw-n">(A)</span><h3 data-fr="Domicile">Home</h3><div class="kw-r"><i class="kw-sw"><b style="background:#1a42c0"></b><b style="background:#141a3e"></b><b style="background:#fff"></b></i><p data-fr="<b>Royal et nuit,</b> comme le maillot : l’identité de tous les matchs à domicile.">Royal and navy, like the kit: <b>the identity of every home game.</b></p></div></div>
+  <div class="road" style="--n:8"><div class="road-tabs"><button type="button" class="on"><i>(01)</i><span data-fr="Prochain match">Next game</span><b></b></button><button type="button"><i>(02)</i><span data-fr="Jour de match">Matchday</span><b></b></button><button type="button"><i>(03)</i><span data-fr="Compo">Line-up</span><b></b></button><button type="button"><i>(04)</i><span data-fr="Coup d’envoi">Kick-off</span><b></b></button><button type="button"><i>(05)</i><span data-fr="Mi-temps">Half-time</span><b></b></button><button type="button"><i>(06)</i><span data-fr="But">Goal</span><b></b></button><button type="button"><i>(07)</i><span data-fr="Résultat">Full-time</span><b></b></button><button type="button"><i>(08)</i><span data-fr="Groupe">Squad</span><b></b></button></div><div class="road-stage"><div class="road-p on"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/dom/prochain-match/j11.jpg"><img src="/assets/grenoble/dom/prochain-match/j11.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.8;--k:1"><div class="fr" data-src="/assets/grenoble/dom/prochain-match/j12.jpg"><img src="/assets/grenoble/dom/prochain-match/j12.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/dom/matchday/j7.jpg"><img src="/assets/grenoble/dom/matchday/j7.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.8;--k:1"><div class="fr" data-src="/assets/grenoble/dom/matchday/img-2085.jpg"><img src="/assets/grenoble/dom/matchday/img-2085.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/dom/compo/compo.jpg"><img src="/assets/grenoble/dom/compo/compo.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.8;--k:1"><div class="fr" data-src="/assets/grenoble/dom/compo/xi-2.jpg"><img src="/assets/grenoble/dom/compo/xi-2.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/dom/coup-d-envoi/post-coup-d-envoi.jpg"><img src="/assets/grenoble/dom/coup-d-envoi/post-coup-d-envoi.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.5625;--k:1"><div class="fr" data-src="/assets/grenoble/dom/coup-d-envoi/story-coup-d-envoi.jpg"><img src="/assets/grenoble/dom/coup-d-envoi/story-coup-d-envoi.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Story · 9:16</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/dom/mi-temps/post-mi-temps-3.jpg"><img src="/assets/grenoble/dom/mi-temps/post-mi-temps-3.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.5625;--k:1"><div class="fr" data-src="/assets/grenoble/dom/mi-temps/story-mi-temps-3.jpg"><img src="/assets/grenoble/dom/mi-temps/story-mi-temps-3.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Story · 9:16</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/dom/buts-post/bonnet.jpg"><img src="/assets/grenoble/dom/buts-post/bonnet.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.5625;--k:1"><div class="fr" data-src="/assets/grenoble/dom/buts-story/bonnet.jpg"><img src="/assets/grenoble/dom/buts-story/bonnet.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Story · 9:16</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/dom/resultats/post-resultat.jpg"><img src="/assets/grenoble/dom/resultats/post-resultat.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.8;--k:1"><div class="fr" data-src="/assets/grenoble/dom/resultats/post-resultat-3.jpg"><img src="/assets/grenoble/dom/resultats/post-resultat-3.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/dom/groupe/groupe-post-dijon.jpg"><img src="/assets/grenoble/dom/groupe/groupe-post-dijon.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.8;--k:1"><div class="fr" data-src="/assets/grenoble/dom/groupe/animation-dijon.jpg"><video src="/assets/grenoble/dom/groupe/animation-dijon.mp4" poster="/assets/grenoble/dom/groupe/animation-dijon.jpg" muted loop playsinline preload="none"></video></div><figcaption><span>Motion · 4:5</span></figcaption></figure></div></div></div>
+</section>
+<section class="kitw third" id="kitThird">
+  <div class="kw-h"><span class="kw-n">(B)</span><h3 data-fr="Third">Third</h3><div class="kw-r"><i class="kw-sw"><b style="background:#0f0f10"></b><b style="background:#d69a3c"></b><b style="background:#f4efe6"></b></i><p data-fr="<b>Noir et or :</b> une seconde identité, à part, pour le maillot third.">Black and gold: <b>a second identity of its own, for the third kit.</b></p></div></div>
+  <div class="road" style="--n:6"><div class="road-tabs"><button type="button" class="on"><i>(01)</i><span data-fr="Prochain match">Next game</span><b></b></button><button type="button"><i>(02)</i><span data-fr="Jour de match">Matchday</span><b></b></button><button type="button"><i>(03)</i><span data-fr="Compo">Line-up</span><b></b></button><button type="button"><i>(04)</i><span data-fr="Coup d’envoi">Kick-off</span><b></b></button><button type="button"><i>(05)</i><span data-fr="But">Goal</span><b></b></button><button type="button"><i>(06)</i><span data-fr="Score">Score</span><b></b></button></div><div class="road-stage"><div class="road-p on"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/third/prochain-match/prochain-match-j9.jpg"><img src="/assets/grenoble/third/prochain-match/prochain-match-j9.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.8;--k:1"><div class="fr" data-src="/assets/grenoble/third/prochain-match/prochain-match.jpg"><video src="/assets/grenoble/third/prochain-match/prochain-match.mp4" poster="/assets/grenoble/third/prochain-match/prochain-match.jpg" muted loop playsinline preload="none"></video></div><figcaption><span>Motion · 4:5</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/third/matchday/j10.jpg"><img src="/assets/grenoble/third/matchday/j10.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.8;--k:1"><div class="fr" data-src="/assets/grenoble/third/matchday/jour-de-match.jpg"><video src="/assets/grenoble/third/matchday/jour-de-match.mp4" poster="/assets/grenoble/third/matchday/jour-de-match.jpg" muted loop playsinline preload="none"></video></div><figcaption><span>Motion · 4:5</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/third/compo/xi-1.jpg"><img src="/assets/grenoble/third/compo/xi-1.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.8;--k:1"><div class="fr" data-src="/assets/grenoble/third/compo/xi.jpg"><video src="/assets/grenoble/third/compo/xi.mp4" poster="/assets/grenoble/third/compo/xi.jpg" muted loop playsinline preload="none"></video></div><figcaption><span>Motion · 4:5</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/third/coup-d-envoi/coup-d-envoi.jpg"><img src="/assets/grenoble/third/coup-d-envoi/coup-d-envoi.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.5625;--k:1"><div class="fr" data-src="/assets/grenoble/third/coup-d-envoi/coup-d-envoi-story.jpg"><img src="/assets/grenoble/third/coup-d-envoi/coup-d-envoi-story.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Story · 9:16</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/third/buts-post/akpa-akpro.jpg"><img src="/assets/grenoble/third/buts-post/akpa-akpro.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.5625;--k:1"><div class="fr" data-src="/assets/grenoble/third/buts-story/but.jpg"><video src="/assets/grenoble/third/buts-story/but.mp4" poster="/assets/grenoble/third/buts-story/but.jpg" muted loop playsinline preload="none"></video></div><figcaption><span>Motion · 9:16</span></figcaption></figure></div><div class="road-p"><figure style="--ar:0.8;--k:0"><div class="fr" data-src="/assets/grenoble/third/score/score.jpg"><img src="/assets/grenoble/third/score/score.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Post · 4:5</span></figcaption></figure><figure style="--ar:0.5625;--k:1"><div class="fr" data-src="/assets/grenoble/third/score/score-story.jpg"><img src="/assets/grenoble/third/score/score-story.jpg" alt="" loading="lazy" draggable="false"></div><figcaption><span>Story · 9:16</span></figcaption></figure></div></div></div>
+</section>
+
+
+<section class="ph3" id="phones">
+  <div class="pin">
+    <div class="ph-copy l">
+      <h4 data-fr="Le profil">The profile</h4>
+      <p data-fr="Deux maillots, <b>deux couleurs dans le feed</b> : le domicile en royal et nuit, le third à part.">Two kits, <b>two colours in the feed</b>: the home kit in royal and navy, the third kit apart.</p>
+      <div class="lg" id="lg">
+        <button type="button" data-f="dom" style="--c:linear-gradient(135deg,#1a42c0 50%,#141a3e 50%)"><i></i><span data-fr="Maillot domicile">Home kit</span></button>
+        <button type="button" data-f="third" style="--c:linear-gradient(135deg,#e9e9ee,#8a8f9c)"><i></i><span data-fr="Maillot third">Third kit</span></button>
+      </div>
+    </div>
+    <div class="ph-copy r">
+      <h4>Stories</h4>
+      <p data-fr="Chaque but a sa story <b>9:16</b>, recomposée pour l’écran du téléphone, pas simplement recadrée.">Every goal has its <b>9:16 story</b>, recomposed for the phone screen, not just cropped.</p>
+    </div>
+    <div class="ph-how"><span class="how"><i>⟲</i><span data-fr="Glissez pour tourner · Cliquez un téléphone">Drag to turn · Click a phone</span></span></div>
+    <div class="stage3" id="stage3">
+      <div class="phone" id="phoneA"><span class="btn a"></span><span class="btn b"></span><span class="btn c"></span>
+        <div class="scr">
+          <div class="isl"></div>
+          <div class="sb"><span>18:00</span><span><svg viewBox="0 0 18 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 26 12" fill="none" stroke="#fff"><rect x=".5" y=".5" width="22" height="11" rx="3.5"/><rect x="2.5" y="2.5" width="15" height="7" rx="2" fill="#fff"/><path d="M24.5 4v4" stroke-linecap="round"/></svg></span></div>
+          <div class="ig" id="ig">
+            <div class="top"><span>gf38officiel</span><span>≡</span></div>
+            <div class="prof"><div class="av"><div><img src="/logos/clients/grenoble.webp" alt=""></div></div></div>
+            <div class="bio"><b>Grenoble Foot 38</b><br>Ligue 2 · Stade des Alpes</div>
+            <div class="hl" id="hl"></div>
+            <div class="tb"><span class="on">▦</span><span>▶</span><span>☺</span></div>
+            <div class="feed" id="feed"></div>
+          </div>
+        </div>
+        <div class="shine"></div>
+      </div>
+      <div class="phone" id="phoneB"><span class="btn a"></span><span class="btn b"></span><span class="btn c"></span>
+        <div class="scr">
+          <div class="isl"></div>
+          <div class="st" id="stories"><div class="bars"></div><div class="who"><span><img src="/logos/clients/grenoble.webp" alt=""></span>gf38officiel <em></em></div><span class="tap l"></span><span class="tap r"></span></div>
+        </div>
+        <div class="shine"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="next" id="next">
+  <div class="nx-head">
+    <span class="eye" data-fr="(Autres projets)">(More projects)</span>
+    <h2><span><i data-fr="Projet">Up</i></span><span><i style="--d:.12s" data-fr="suivant">next</i></span></h2>
+    <div class="how"><i>☞</i><span data-fr="Choisissez une carte">Pick a card</span></div>
+  </div>
+  <div class="nx-fan" id="nxGrid"></div>
+  <div class="nx-all"><a href="/work/portfolio" data-fr="Tous les projets ↗">All projects ↗</a></div>
+</section>
+<div id="main"><footer hidden></footer></div>
+
+<script src="/vendor/lenis.min.js"></script>
+<script src="/vendor/three/build/three.min.js"></script>
+<script src="/vendor/three/examples/js/environments/RoomEnvironment.js"></script>
+<script src="/vendor/three/examples/js/loaders/GLTFLoader.js"></script>
+<script src="/scripts/grenoble.js"></script>
+<script src="/scripts/nav.js"></script><script src="/scripts/footer.js"></script><script src="/scripts/cursor.js"></script>
+<script>addEventListener('load',function(){var w=document.getElementById('vfx-white');if(!w)return;setTimeout(function(){w.style.transition='opacity .45s cubic-bezier(.4,0,.2,1)';w.style.opacity='0';setTimeout(function(){w.remove()},500);try{sessionStorage.removeItem('vfx-white')}catch(e){}},60)})</script></body>
+</html>

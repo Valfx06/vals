@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RB Leipzig – Aperçu</title>
+<script src="/scripts/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BDO+Grotesk:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"BDO Grotesk Variable";src:url("/medias/fichiers/FcybOZJ2ipUdK2dQmwN3gFVAvuk.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
+  :root{ --pad:24px; --gap:12px; --r:5px; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html.lenis,html.lenis body{height:auto} .lenis.lenis-smooth{scroll-behavior:auto!important}
+  html{background:#000}
+  body{font-family:"BDO Grotesk Variable","BDO Grotesk",sans-serif;letter-spacing:-.5px;background:#000;-webkit-font-smoothing:antialiased}
+  img,video{display:block;width:100%;height:auto;border-radius:var(--r)}
+  /* visuals cannot be selected, dragged out or saved with a right-click */
+  img,video,canvas,.ba,.marquee,.insta{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+  a{color:inherit}
+
+  .draft{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;background:#000;color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);white-space:nowrap}
+
+  /* ---------- opening: the giant name behind, a hand of the campaign's posters in front that follows the cursor in 3D,
+     the four chapters as an index at the foot (click one to jump to it). Black, white, BDO Grotesk, a touch of RB red ---------- */
+  :root{--red:#dd0741}
+  .hero{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;color:#fff;background:#000;perspective:1400px}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 46%,rgba(255,255,255,.07),rgba(0,0,0,0) 70%)}
+  .h-word{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);margin:0;text-align:center;font-weight:900;text-transform:uppercase;
+    font-size:22.5vw;line-height:.8;letter-spacing:-.065em;white-space:nowrap;color:#fff;pointer-events:none;will-change:transform}
+  .h-word .ch{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+  .hero.in .h-word .ch{transform:none;opacity:1}
+  .h-word .rb{display:block;font-size:.22em;letter-spacing:-.04em;line-height:1;margin-bottom:.04em;color:var(--red)}
+  .h-fan{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform;z-index:2}
+  .h-card{position:absolute;left:0;top:0;width:clamp(150px,15.5vw,270px);aspect-ratio:4/5;margin:0;transform-style:preserve-3d;cursor:pointer;will-change:transform}
+  .h-card .in{position:absolute;inset:0;border-radius:8px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .h-card img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:filter .5s ease}
+  .h-card .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 65%);background-size:250% 100%;background-position:var(--sh,120%) 0;mix-blend-mode:soft-light;pointer-events:none}
+  .h-card figcaption{position:absolute;left:0;right:0;top:calc(100% + 12px);font-size:12px;letter-spacing:-.02em;text-align:center;white-space:nowrap;opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  .h-card figcaption b{font-weight:500} .h-card figcaption span{opacity:.55}
+  .h-fan.hovering .h-card:not(.on) img{filter:brightness(.45) grayscale(.6)}
+  .h-card.on figcaption{opacity:1;transform:none}
+  .h-top{position:absolute;left:var(--pad);right:var(--pad);top:96px;display:flex;justify-content:space-between;align-items:center;font-size:12px;z-index:3;opacity:0;transition:opacity .8s .5s ease}
+  .h-top .cl{display:flex;align-items:center;gap:10px} .h-top .cl img{width:22px;height:auto;border-radius:0}
+  .h-top span i{font-style:normal;opacity:.5}
+  .h-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:grid;grid-template-columns:repeat(4,1fr) auto;gap:var(--pad);align-items:end;z-index:3;opacity:0;transition:opacity .8s .7s ease}
+  .hero.in .h-top,.hero.in .h-foot{opacity:1}
+  .h-foot button{all:unset;cursor:pointer;display:block;border-top:1px solid rgba(255,255,255,.22);padding-top:10px;font-size:12px;line-height:1.35;position:relative}
+  .h-foot button::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:#fff;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .h-foot button:hover::before{width:100%}
+  .h-foot button b{display:block;font-size:clamp(15px,1.35vw,20px);font-weight:500;letter-spacing:-.03em}
+  .h-foot button i{font-style:normal;opacity:.5}
+  .h-foot .sc{font-size:12px;display:flex;align-items:center;gap:10px;opacity:.7}
+  .h-foot .sc em{display:block;width:1px;height:34px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+  .h-foot .sc em::after{content:"";position:absolute;left:0;top:0;width:1px;height:45%;background:#fff;animation:sc 1.6s cubic-bezier(.7,0,.3,1) infinite}
+  @keyframes sc{0%{transform:translateY(-100%)}100%{transform:translateY(230%)}}
+  @media (max-width:809px){
+    .h-word{font-size:25vw;top:33%}
+    .h-fan{top:58%}
+    .h-card{width:min(27vw,220px)}
+    .h-top{top:84px;flex-wrap:wrap;gap:6px 14px} .h-top .yr{display:none}
+    .h-foot{grid-template-columns:1fr 1fr;row-gap:14px} .h-foot .sc{display:none}
+  }
+  @media (max-width:520px){ .h-word{top:31%} .h-fan{top:56%} .h-card{width:33vw} }
+
+  /* ---------- the visuals open full screen (click any of them) ---------- */
+  .lb{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s ease;touch-action:none}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:min(92vw,1400px);max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:6px;transform:scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+  .lb.on img{transform:none}
+  .lb button{all:unset;cursor:pointer;position:absolute;color:#fff;font:500 13px "BDO Grotesk",sans-serif;letter-spacing:-.02em}
+  .lb .x{top:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:18px}
+  .lb .pv,.lb .nx{top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:18px;transition:background .3s}
+  .lb .pv:hover,.lb .nx:hover,.lb .x:hover{background:rgba(255,255,255,.18)}
+  .lb .pv{left:24px} .lb .nx{right:24px}
+  .lb .ct{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font:500 12px "BDO Grotesk",sans-serif}
+  .zoomable{cursor:zoom-in}
+
+  /* ---------- the chapters on the right edge: where you are, click to jump ---------- */
+  .rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px;mix-blend-mode:difference;opacity:0;transition:opacity .5s ease;pointer-events:none}
+  .rail.on{opacity:1;pointer-events:auto}
+  /* the site's sound button: off the chapter index, in the corner */
+  .valfx-sound{left:auto!important;right:var(--pad)!important;top:132px!important;bottom:auto!important;transform:none!important}
+  .rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;color:#fff;font:500 11px "BDO Grotesk",sans-serif}
+  .rail button span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+  .rail button i{display:block;width:16px;height:2px;background:#fff;opacity:.35;transition:width .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .rail:hover button span,.rail button.on span{opacity:1;transform:none}
+  .rail button.on i{width:34px;opacity:1}
+  @media (max-width:809px){ .rail{display:none} }
+
+  /* ---------- sheet: colours follow the project in view ---------- */
+  .sheet{--bg:#fff;--fg:#000;--muted:rgba(0,0,0,.5);--line:rgba(0,0,0,.1);
+    position:relative;z-index:2;background:var(--bg);color:var(--fg);padding:0 var(--pad) 160px;
+    transition:background-color .8s ease,color .8s ease}
+  .sheet.dark{--bg:#000;--fg:#fff;--muted:rgba(255,255,255,.5);--line:rgba(255,255,255,.15)}
+  /* diagonal edge that wipes over the hero */
+  .sheet::before{content:"";position:absolute;left:0;right:0;top:-1px;height:340px;background:var(--bg);
+    transform-origin:0 100%;transform:translateY(calc(var(--k,0) * -220px)) skewY(calc(var(--k,0) * -7deg));z-index:-1;transition:background-color .8s ease}
+
+  .intro{font-size:clamp(34px,5vw,70px);font-weight:400;line-height:1.05;letter-spacing:-2.5px;max-width:1150px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--pad);margin-top:64px;padding-top:16px;border-top:1px solid var(--line);font-size:12px}
+  .facts span{display:block;color:var(--muted);margin-bottom:4px}
+
+  .project{padding-top:1px}
+  .chapter{margin-top:200px;display:grid;grid-template-columns:1fr 3fr;gap:var(--pad);align-items:end;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .chapter .num{font-size:12px}
+  .chapter h2{font-size:clamp(34px,5vw,70px);font-weight:400;letter-spacing:-2.5px;line-height:1}
+  .chapter h2 small{display:block;font-size:12px;letter-spacing:-.5px;color:var(--muted);margin-bottom:12px}
+  .chapter h2 .t{vertical-align:middle}
+  .clogo{display:inline-block;vertical-align:middle;height:1.15em;width:auto;margin-left:.35em;border-radius:0}
+  .ball-slot{display:inline-block;vertical-align:middle;width:1.3em;height:1.3em;margin-left:.3em}
+  .trophy-slot{width:1.1em;height:1.6em}
+  .row.links > *{aspect-ratio:auto}
+  /* links to the club posts, at the end of each project */
+  .post-links{display:grid;grid-template-columns:1fr 1fr 2fr;gap:var(--pad);margin-top:56px;align-items:start}
+  .post-links::before{content:"(Live posts)";font-size:12px}
+  .post-links .btns{grid-column:3;display:flex;flex-wrap:wrap;gap:10px}
+  .ig{display:inline-flex;align-items:center;gap:8px;font-size:12px;text-decoration:none;padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--fg);transition:background .3s,color .3s,border-color .3s}
+  .ig span{color:var(--muted);transition:color .3s}
+  .ig:hover{background:#000;color:#fff;border-color:#000}
+  .ig:hover span{color:rgba(255,255,255,.6)}
+
+  /* intro + World Cup title stay pinned while the ball travels */
+  /* slow zones: the content inside moves slower than the scroll for a moment, then carries on */
+  .slow > *{will-change:transform}
+  .stage .pin{padding-top:48px}
+  .stage .chapter{margin-top:120px}
+
+  /* World Cup ball, drawn in 3D and moved along a curve while scrolling */
+  .flyer{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+
+  .note{display:grid;grid-template-columns:1fr 1fr 2fr;gap:var(--pad);margin:96px 0 40px;font-size:16px;line-height:1.26}
+  .note .label{font-size:12px;line-height:1.35}
+  .note p{color:var(--muted);max-width:430px}
+  .note p b{color:var(--fg);font-weight:500}
+  .note.sm{margin:56px 0 24px}
+
+  /* words light up as you scroll */
+  .w{opacity:.15;transition:opacity .35s ease}
+  .w.on{opacity:1}
+
+  .row{display:flex;gap:var(--gap);margin-top:var(--gap)}
+  .row > *{flex:var(--ar) 1 0;min-width:0;position:relative;aspect-ratio:var(--ar)}
+  .row > * > img,.row > * > video{height:100%;object-fit:cover}
+  /* hover: posters zoom gently inside their frame */
+  .row > *:has(> img){overflow:hidden;border-radius:var(--r)}
+  .row > * > img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .row > *:hover > img{transform:scale(1.045)}
+  .marquee{padding-block:14px}
+  .marquee img{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+  .marquee img:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 18px 30px rgba(0,0,0,.18)}
+  .tag{position:absolute;left:10px;top:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:4px 8px;border-radius:999px;z-index:3}
+
+  /* continuous marquee (never pauses) */
+  .marquee{overflow:hidden;margin:var(--gap) calc(var(--pad) * -1) 0;--h:520px}
+  .marquee.small{--h:300px;margin-top:40px}
+  .marquee .track{display:flex;gap:var(--gap);width:max-content;animation:scroll var(--dur,60s) linear infinite;will-change:transform}
+  .marquee.rev .track{animation-direction:reverse}
+  .marquee img{height:var(--h);width:auto}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* before / after */
+  .ba{position:relative;overflow:hidden;border-radius:var(--r);cursor:ew-resize;user-select:none;touch-action:pan-y;height:100%}
+  .ba img{border-radius:0;pointer-events:none;height:100%;object-fit:cover}
+  .ba .before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+  .ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px);z-index:2}
+  .ba .handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:14px}
+  .ba .lb{position:absolute;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:4px 8px;border-radius:999px;z-index:3}
+  .ba .lb.l{left:10px} .ba .lb.r{right:10px}
+
+  /* Instagram carousel mock-up */
+  .insta-wrap{display:grid;grid-template-columns:1fr 1fr 2fr;gap:var(--pad);margin-top:96px;align-items:start}
+  .insta{width:min(440px,100%);background:#000;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:12px;overflow:hidden;font-size:13px;letter-spacing:0}
+  .insta header{display:flex;align-items:center;gap:10px;padding:10px 12px;line-height:1.2}
+  .insta .av{width:32px;height:32px;border-radius:50%;background:#fff url("/medias/images/wWvEUT6luGYrok6sRjevw9qmz4.png.webp") center/260%;border:2px solid #dd0741;flex:none}
+  .insta header b{font-weight:600}
+  .insta .vp{position:relative;aspect-ratio:4/5;overflow:hidden;touch-action:pan-y;cursor:grab}
+  .insta-wrap > *{min-width:0}
+  .insta .strip{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;border-radius:0;transition:transform .7s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+  .insta .count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);font-size:12px;padding:3px 8px;border-radius:999px}
+  .insta .bar{position:relative;display:flex;align-items:center;padding:10px 12px;gap:14px;font-size:20px}
+  .insta .dots{display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%)}
+  .insta .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .3s}
+  .insta .dots i.on{background:#3897f0}
+  .insta .cap{padding:0 12px 14px;font-size:13px;line-height:1.35}
+  .insta .cap span{color:rgba(255,255,255,.55)}
+
+  /* results */
+  .results{display:grid;grid-template-columns:1fr 1fr 2fr;gap:var(--pad);margin-top:200px;font-size:16px}
+  .results .label{font-size:12px}
+  .results dl{display:grid;grid-template-columns:1fr auto;row-gap:14px;column-gap:24px}
+  .results dt,.results dd{padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .results dd{color:var(--muted)}
+
+  /* ---------- end of page, as on the current site ---------- */
+  .more{margin-top:200px}
+  .bar3{display:flex;justify-content:space-between;font-size:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:40px}
+  .card{text-decoration:none;display:block}
+  .card .im{overflow:hidden;border-radius:var(--r);aspect-ratio:16/10.5}
+  .card img{height:100%;object-fit:cover;filter:grayscale(1);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+  .card:hover img{transform:scale(1.05);filter:none}
+  .card .cap{display:grid;grid-template-columns:1fr 3fr auto;gap:var(--pad);font-size:12px;margin-top:10px}
+  .card .cap span{display:block;color:var(--muted)}
+
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin-top:200px;padding-top:12px;border-top:1px solid var(--line)}
+  .faq .head{display:grid;grid-template-columns:1fr 1fr;font-size:12px}
+  .pod{display:block;width:290px;margin-top:24px;text-decoration:none;border:1px solid var(--line);border-radius:var(--r);padding:6px;background:var(--bg)}
+  .pod img{aspect-ratio:16/9.6;object-fit:cover}
+  .pod div{display:flex;justify-content:space-between;font-size:11px;padding:8px 4px 2px}
+  .pod div span{color:var(--muted)}
+  .faq details{border-bottom:1px solid var(--line);padding:20px 0;font-size:16px}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:22px;line-height:1;transition:transform .3s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--muted);margin-top:12px;max-width:520px;line-height:1.3}
+
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ================= the white part, livelier ================= */
+  /* chapter titles in the site's type: heavy capitals */
+  .chapter h2{font-weight:900;text-transform:uppercase;font-size:clamp(44px,7.2vw,124px);letter-spacing:-.055em;line-height:.86}
+  .chapter h2 small{text-transform:none;font-weight:500;letter-spacing:-.02em}
+  .intro{font-weight:500}
+  /* image rows: each visual is uncovered from the bottom, one after the other */
+  .row.reveal{opacity:1;transform:none}
+  .row.reveal > div{clip-path:inset(100% 0 0 0 round var(--r));translate:0 50px;transition:clip-path 1.15s cubic-bezier(.7,0,.2,1) calc(var(--k,0) * .13s),translate 1.3s cubic-bezier(.2,.8,.2,1) calc(var(--k,0) * .13s)}
+  .row.reveal.in > div{clip-path:inset(0 0 0 0 round var(--r));translate:0 0}
+  /* the scrolling bands can be grabbed and thrown */
+  .marquee{cursor:grab;touch-action:pan-y} .marquee.drag{cursor:grabbing}
+  .marquee .track{animation:none!important}
+  /* ---- one visual, every format: buttons change the frame and the file ---- */
+  .fmt{display:grid;grid-template-columns:1fr 2.4fr;gap:var(--pad);margin-top:var(--gap);align-items:center}
+  .fmt-ui .label{font-size:12px;color:var(--muted);margin-bottom:22px}
+  .fmt-btns{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .fmt-btns button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-weight:900;text-transform:uppercase;font-size:clamp(26px,3vw,48px);letter-spacing:-.05em;line-height:1;color:var(--muted);transition:color .3s,padding .45s cubic-bezier(.2,.8,.2,1)}
+  .fmt-btns button i{font-style:normal;font-weight:500;text-transform:none;font-size:12px;letter-spacing:-.02em}
+  .fmt-btns button:hover{color:var(--fg);padding-left:8px}
+  .fmt-btns button.on{color:var(--fg)}
+  .fmt-bar{height:2px;background:var(--line);margin-top:18px;position:relative;overflow:hidden} .fmt-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--fg)}
+  .fmt-stage{height:min(78vh,760px);display:flex;align-items:center;justify-content:center}
+  .fmt-frame{position:relative;border-radius:var(--r);overflow:hidden;transition:width .9s cubic-bezier(.7,0,.2,1),height .9s cubic-bezier(.7,0,.2,1);box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
+  .fmt-frame img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:0;transition:opacity .6s ease}
+  .fmt-frame .tag{left:auto;right:10px}
+  /* ---- the road, round by round: tabs, a timer, the visuals slide in ---- */
+  .road{margin-top:var(--gap)}
+  .road-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad);margin-bottom:20px}
+  .road-tabs button{all:unset;cursor:pointer;position:relative;padding:14px 0 12px;border-top:1px solid var(--line);font-weight:900;text-transform:uppercase;font-size:clamp(18px,2vw,32px);letter-spacing:-.045em;line-height:1;color:var(--muted);transition:color .3s}
+  .road-tabs button i{display:block;font-style:normal;font-weight:500;font-size:12px;letter-spacing:-.02em;margin-bottom:8px;text-transform:none}
+  .road-tabs button b{position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--fg);font-size:0}
+  .road-tabs button.on{color:var(--fg)} .road-tabs button:hover{color:var(--fg)}
+  .road-stage{position:relative;height:min(76vh,720px)}
+  .road-p{position:absolute;inset:0;display:flex;gap:var(--gap);justify-content:center;pointer-events:none}
+  .road-p > div{height:100%;aspect-ratio:var(--ar);border-radius:var(--r);overflow:hidden;clip-path:inset(0 0 0 100% round var(--r));transition:clip-path .9s cubic-bezier(.7,0,.2,1) calc(var(--k,0) * .1s)}
+  .road-p > div img{height:100%;object-fit:cover;border-radius:0;transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.8,.2,1) calc(var(--k,0) * .1s)}
+  .road-p.on{pointer-events:auto} .road-p.on > div{clip-path:inset(0 0 0 0 round var(--r))} .road-p.on > div img{transform:none}
+  .road-p.out > div{clip-path:inset(0 100% 0 0 round var(--r))}
+  /* ---- what to do, in two words, over each interactive part ---- */
+  .how{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:500;letter-spacing:-.01em;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 11px;margin-bottom:16px}
+  .how i{font-style:normal;font-size:12px;opacity:.7}
+  .how.band{display:flex;width:max-content;margin:48px 0 -4px auto}
+  .fmt-ui .how{margin-bottom:14px}
+  #countries .road-stage{height:min(66vh,calc((100vw - 96px) / 2.2))}
+  /* ---- numbers that count up ---- */
+  .results dd b{font-weight:500;color:var(--fg)}
+  @media (max-width:809px){
+    .fmt{grid-template-columns:1fr} .fmt-stage{height:62vh}
+    .fmt-btns{flex-direction:row;flex-wrap:wrap;border-top:0;gap:8px} .fmt-btns button{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:15px} .fmt-btns button i{display:none}
+    .road-tabs{gap:10px} .road-stage{height:auto;aspect-ratio:1.395/1} .road-p{gap:6px} #countries .road-stage{height:auto;aspect-ratio:2.25/1}
+  }
+
+  /* ================= the other projects, as the collection's cards ================= */
+  .next{position:relative;z-index:2;background:#000;color:#fff;padding:0 var(--pad) 8vh;overflow:hidden}
+  /* one screen: the title on the left, the fan of cards in the middle, the link to all projects under it */
+  .next .nx-head{position:absolute;left:var(--pad);right:var(--pad);top:13vh;z-index:3;pointer-events:none;align-items:center} .next .nx-head .how{pointer-events:auto}
+  .next .nx-head h2{font-size:clamp(44px,6.4vw,116px);display:flex;gap:.22em;justify-content:center} .next .nx-head h2 span{display:inline-block}
+  .nx-head{display:grid;grid-template-columns:1fr 2fr 1fr;gap:var(--pad);align-items:end;margin-bottom:10vh}
+  .nx-head .eye{font-size:12px;color:rgba(255,255,255,.55)}
+  .nx-head h2{font-weight:900;text-transform:uppercase;font-size:clamp(56px,9vw,170px);letter-spacing:-.06em;line-height:.84}
+  .nx-head h2 span{display:block;overflow:hidden;padding-bottom:.04em} .nx-head h2 span i{display:block;font-style:normal;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+  .next.in .nx-head h2 span i{transform:none}
+  .nx-head p{font-size:13px;line-height:1.35;color:rgba(255,255,255,.55);max-width:300px;justify-self:end}
+  .nx-fan{position:relative;height:100vh;min-height:640px;perspective:1500px;z-index:2}
+  .nx-stage{position:absolute;left:50%;top:57%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+  .nx-it{position:absolute;left:0;top:0;width:clamp(170px,17vw,290px);cursor:pointer;transform-style:preserve-3d;will-change:transform}
+  .nx-top{display:none}
+  .nx-c{position:relative;aspect-ratio:720/1008;border-radius:5.2%/3.7%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s ease,filter .45s ease;box-shadow:0 40px 80px -24px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.08);will-change:transform}
+  .nx-fan.hovering .nx-it:not(.on) .nx-c{filter:brightness(.4) grayscale(.5)}
+  .nx-all{display:flex;justify-content:center;margin-top:-2vh;position:relative;z-index:3}
+  .nx-all a{font-size:12px;font-weight:500;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:12px 20px;transition:background .3s,color .3s}
+  .nx-all a:hover{background:#fff;color:#000}
+  .nx-head .how{justify-self:end;border-color:rgba(255,255,255,.25);color:#fff}
+  .nx-c img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:inherit}
+  .nx-c .h{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s ease;mix-blend-mode:screen;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.05) 46%,rgba(255,255,255,.16) 49.6%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.16) 50.4%,rgba(255,255,255,.05) 54%,rgba(255,255,255,0) 60%);background-size:300% 300%;background-position:var(--hx,50%) var(--hy,50%)}
+  .nx-c .g{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s ease;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.1),rgba(255,255,255,0) 38%)}
+  .nx-it:hover .nx-c .h,.nx-it:hover .nx-c .g{opacity:1}
+      .nx-c:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .45s ease;z-index:3;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.95),rgba(255,255,255,0) 32%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}.nx-it:hover .nx-c:after{opacity:1}
+  .nx-soon{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.55em 1.1em;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;backdrop-filter:blur(6px)}
+  .nx-it.shake .nx-c{animation:nxshake .5s}
+  @keyframes nxshake{20%{transform:translateX(-8px) rotate(-2deg)}40%{transform:translateX(7px) rotate(2deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+  .nx-meta{position:absolute;left:0;right:0;top:calc(100% + 16px);text-align:center;opacity:.55;transition:opacity .35s ease} .nx-it.on .nx-meta{opacity:1}
+  .nx-meta b{display:block;font-weight:900;text-transform:uppercase;font-size:clamp(15px,1.25vw,20px);letter-spacing:-.045em;line-height:.95;white-space:nowrap}
+  .nx-meta span{display:block;margin-top:6px;font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+  .nx-fly{position:fixed;z-index:2147483600;pointer-events:none;transform-style:preserve-3d}
+  .nx-fly .f,.nx-fly .b{position:absolute;inset:0;border-radius:5.2%/3.7%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .nx-fly .f img{height:100%;object-fit:cover;border-radius:0} .nx-fly .b{background:#000;transform:rotateY(180deg);box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+  .credits{margin-top:12vh;font-size:11px;color:rgba(255,255,255,.4)} .credits a{color:rgba(255,255,255,.6)}
+  @media (max-width:809px){ .nx-it{width:30vw} .nx-fan{height:90vh;min-height:560px} .next .nx-head{top:10vh} .next .nx-head h2{font-size:min(44px,10.6vw);flex-wrap:wrap} .nx-head .how{justify-self:start} .nx-meta b{font-size:13px} .nx-meta span{display:none} .nx-it .nx-meta{display:none} .nx-it:nth-child(2) .nx-meta{display:block} }
+  @media (max-width:809px){ .nx-head{grid-template-columns:1fr} .nx-head p{justify-self:start} .nx-top span+span{display:none} .valfx-sound{display:none!important} }
+
+  @media (max-width:809px){
+    .post-links{grid-template-columns:1fr;gap:12px} .post-links .btns{grid-column:1}
+    .facts{grid-template-columns:1fr 1fr}
+    .chapter{grid-template-columns:1fr;margin-top:120px}
+    .note,.results,.insta-wrap{grid-template-columns:1fr;gap:10px;margin-top:64px}
+    .spacer{display:none}
+    .row{flex-wrap:wrap}
+    .row > *{flex:1 1 100%}
+    .row.keep > *{flex:var(--ar) 1 0}
+    .row.keep[style*="width"]{width:100%!important}
+    .marquee{--h:340px} .marquee.small{--h:200px}
+  }
+</style>
+<script>try{var v=JSON.parse(sessionStorage.getItem('vfx-white')||'null');if(v&&Date.now()-v.t<8000){var w=document.createElement('div');w.id='vfx-white';w.dataset.to=v.to;w.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#000;pointer-events:none';document.documentElement.appendChild(w);setTimeout(function(){if(w.isConnected){w.style.transition='opacity .4s';w.style.opacity='0';setTimeout(function(){w.remove()},450);try{sessionStorage.removeItem('vfx-white')}catch(e){}}},5000)}}catch(e){}</script></head>
+<body>
+
+<header class="hero" id="hero">
+  <h1 class="h-word" id="hWord" aria-label="RB Leipzig">LEIPZIG</h1>
+  <div class="h-fan" id="fan">
+    <figure class="h-card" data-src="/assets/World_Cup_-_2026_Selection_Ivory_Coast_4x5_v2.jpg"><div class="in"><img src="/assets/World_Cup_-_2026_Selection_Ivory_Coast_4x5_v2.jpg" alt="World Cup 2026, Ivory Coast"></div><figcaption><b data-fr="Coupe du monde 2026">World Cup 2026</b> <span data-fr="· Convocation">· Call-up</span></figcaption></figure>
+    <figure class="h-card" data-src="/assets/World_Cup_-_2026_Qualification_Norway_Quarter_Final_4x5_Norway_Quarterfinal.jpg"><div class="in"><img src="/assets/World_Cup_-_2026_Qualification_Norway_Quarter_Final_4x5_Norway_Quarterfinal.jpg" alt="World Cup 2026, Norway quarter-final"></div><figcaption><b data-fr="Norvège">Norway</b> <span data-fr="· Quart de finale">· Quarter-final</span></figcaption></figure>
+    <figure class="h-card" data-src="/assets/RB_leipzig_x_Bundesliga_100_victoire_100_win_vf.jpg"><div class="in"><img src="/assets/RB_leipzig_x_Bundesliga_100_victoire_100_win_vf.jpg" alt="RB Leipzig, 100 Bundesliga home wins"></div><figcaption><b>× Bundesliga</b> <span data-fr="· 100 victoires à domicile">· 100 home wins</span></figcaption></figure>
+    <figure class="h-card" data-src="/assets/AFCON_1_AFCON_4X5.jpg"><div class="in"><img src="/assets/AFCON_1_AFCON_4X5.jpg" alt="AFCON 2026, Yan Diomande"></div><figcaption><b data-fr="CAN 2026">AFCON 2026</b> <span data-fr="· Jour de match">· Matchday</span></figcaption></figure>
+    <figure class="h-card" data-src="/assets/Recap_Castello_Lukeba_100_Matchs_2026_02_06_Castello_Lukeba_100_RBL_Matches_4x5.jpg"><div class="in"><img src="/assets/Recap_Castello_Lukeba_100_Matchs_2026_02_06_Castello_Lukeba_100_RBL_Matches_4x5.jpg" alt="Castello Lukeba, 100 matches"></div><figcaption><b data-fr="Affiches du club">Club posters</b> <span data-fr="· 100 matchs">· 100 matches</span></figcaption></figure>
+  </div>
+  <div class="h-top"><span class="cl"><img src="/logos/clients/rbleipzig.webp" alt="">RB Leipzig <i>× VAL FX</i></span><span data-fr="Campagnes réseaux sociaux">Social media campaigns</span><span class="yr">2025 — 2026</span></div>
+  <div class="h-foot" id="hIndex">
+    <button type="button" data-go="ch1"><i>(01)</i><b data-fr="Coupe du monde 2026">World Cup 2026</b></button>
+    <button type="button" data-go="ch2"><i>(02)</i><b>× Bundesliga</b></button>
+    <button type="button" data-go="ch3"><i>(03)</i><b data-fr="CAN 2026">AFCON 2026</b></button>
+    <button type="button" data-go="ch4"><i>(04)</i><b data-fr="Affiches du club">Club posters</b></button>
+    <span class="sc" data-fr="<em></em>Défiler"><em></em>Scroll</span>
+  </div>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters">
+  <button type="button" data-go="ch1"><span data-fr="Coupe du monde 2026">World Cup 2026</span><i></i></button>
+  <button type="button" data-go="ch2"><span>× Bundesliga</span><i></i></button>
+  <button type="button" data-go="ch3"><span data-fr="CAN 2026">AFCON 2026</span><i></i></button>
+  <button type="button" data-go="ch4"><span data-fr="Affiches du club">Club posters</span><i></i></button>
+</nav>
+<div class="lb" id="lb" aria-hidden="true"><img alt=""><button class="x" type="button" aria-label="Close">✕</button><button class="pv" type="button" aria-label="Previous">←</button><button class="nx" type="button" aria-label="Next">→</button><span class="ct"></span></div>
+
+<main class="sheet" id="sheet">
+
+  <!-- pinned while the ball travels, so the scroll feels slower here -->
+  <div class="stage slow" id="stage" data-l="1600" data-f="0.35" data-start="0.72">
+    <div class="pin">
+      <h2 class="intro split" data-fr="Campagnes de communication digitale conçues pour les réseaux sociaux du RB Leipzig®.">Digital communication campaigns designed for the RB Leipzig social media platforms®.</h2>
+      <section class="chapter" id="ch1">
+        <div class="num">(01)</div>
+        <h2><small data-fr="Projet principal">Main project</small><span class="t split" data-fr="Coupe du monde 2026">World Cup 2026</span><span class="ball-slot" id="ballSlot"></span></h2>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ 01 WORLD CUP 2026 (white) ============ -->
+  <div class="project">
+
+  <div class="note">
+    <div class="label" data-fr="Aperçu">Overview</div><div class="spacer"></div>
+    <p class="split" data-fr="Une campagne pour chaque joueur du RB Leipzig <b>convoqué pour la Coupe du monde 2026</b>.">A campaign for every RB Leipzig player <b data-fr="convoqué pour la Coupe du monde 2026">called up to the 2026 World Cup</b>.</p>
+  </div>
+
+  <div class="note sm">
+    <div class="label" data-fr="Convocation">Call-Up</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>Un visuel de convocation par joueur</b>, pour le feed et la story."><b data-fr="Un visuel de convocation par joueur">One call-up visual per player</b>, for feed and story.</p>
+  </div>
+
+  <div class="row keep reveal">
+    <div style="--ar:.8"><img src="/assets/World_Cup_-_2026_Selection_Ivory_Coast_4x5_v2.jpg" alt=""></div>
+    <div style="--ar:.5625"><img src="/assets/World_Cup_-_2026_Selection_Ivory_Coast_9x16_v2.jpg" alt=""></div>
+  </div>
+
+  <div class="how band" data-fr="<i>⟷</i>Glisser"><i>⟷</i>Drag</div>
+  <div class="marquee reveal" style="--dur:70s">
+    <div class="track">
+      <img src="/assets/World_Cup_-_2026_Selection_Norway_Nusa_4x5.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Germany_Raum_Assa_4x5.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Austria_austria_9x16.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Belgium_Marteen_1x1.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Norway_Nusa_9x16.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Germany_Raum_Assa_16x9.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Austria_4x5_Austria.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Ivory_Coast_1x1_v2.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Belgium_Maarten_9x16.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Norway_Nusa_16x9.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Belgium_Maarten_4x5.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Germany_Raum_Assa_9x16.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Norway_Nusa_1x1.jpg" alt="">
+      <img src="/assets/World_Cup_-_2026_Selection_Ivory_Coast_16x9_v2.jpg" alt="">
+    </div>
+  </div>
+
+  <!-- Norway -->
+  <div class="note">
+    <div class="label" data-fr="Norvège">Norway</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>Le plus long parcours :</b> un visuel par tour."><b data-fr="Le plus long parcours :">The longest run:</b> one visual per round.</p>
+  </div>
+  <div class="road reveal" id="road">
+    <div class="how" data-fr="<i>☞</i>Choisissez un tour"><i>☞</i>Pick a round</div>
+    <div class="road-tabs">
+      <button type="button" class="on" data-fr="<i>(01)</i>16es de finale<b></b>"><i>(01)</i>Round of 32<b></b></button>
+      <button type="button" data-fr="<i>(02)</i>8es de finale<b></b>"><i>(02)</i>Round of 16<b></b></button>
+      <button type="button" data-fr="<i>(03)</i>Quart de finale<b></b>"><i>(03)</i>Quarter-final<b></b></button>
+    </div>
+    <div class="road-stage">
+      <div class="road-p on">
+        <div style="--ar:.8;--k:0"><img src="/assets/World_Cup_-_2026_Qualification_Norway_Round_of_32_Norway_4x5_eng.jpg" alt=""></div>
+        <div style="--ar:.5625;--k:1"><img src="/assets/World_Cup_-_2026_Qualification_Norway_Round_of_32_Norway_9x16_eng.jpg" alt=""></div>
+      </div>
+      <div class="road-p">
+        <div style="--ar:.8;--k:0"><img src="/assets/World_Cup_-_2026_Qualification_Norway_Round_of_16_4x5_Norway_Round_of_16.jpg" alt=""></div>
+        <div style="--ar:.5625;--k:1"><img src="/assets/World_Cup_-_2026_Qualification_Norway_Round_of_16_9x16_Norway_round_of_16.jpg" alt=""></div>
+      </div>
+      <div class="road-p">
+        <div style="--ar:.8;--k:0"><div class="ba">
+          <img src="/assets/World_Cup_-_2026_Qualification_Norway_Quarter_Final_Apres.jpg" alt="">
+          <div class="before"><img src="/assets/World_Cup_-_2026_Qualification_Norway_Quarter_Final_Avant.jpg" alt=""></div>
+          <div class="handle"></div><span class="lb l" data-fr="Avant">Before</span><span class="lb r" data-fr="Après">After</span>
+        </div></div>
+        <div style="--ar:.5625;--k:1"><img src="/assets/World_Cup_-_2026_Qualification_Norway_Quarter_Final_9x16_quarterfinal.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+  <!-- the other countries: pick one -->
+  <div class="note">
+    <div class="label" data-fr="Allemagne · Côte d’Ivoire · Autriche">Germany · Ivory Coast · Austria</div><div class="spacer"></div>
+    <p class="split"><b data-fr="16es → 8es de finale.">Round of 32 → Round of 16.</b></p>
+  </div>
+  <div class="road reveal" id="countries" data-manual>
+    <div class="how" data-fr="<i>☞</i>Choisissez un pays"><i>☞</i>Choose a country</div>
+    <div class="road-tabs">
+      <button type="button" class="on" data-fr="<i>(01)</i>Allemagne<b></b>"><i>(01)</i>Germany<b></b></button>
+      <button type="button" data-fr="<i>(02)</i>Côte d’Ivoire<b></b>"><i>(02)</i>Ivory Coast<b></b></button>
+      <button type="button" data-fr="<i>(03)</i>Autriche<b></b>"><i>(03)</i>Austria<b></b></button>
+    </div>
+    <div class="road-stage">
+      <div class="road-p on">
+        <div style="--ar:.8;--k:0"><img src="/assets/World_Cup_-_2026_Qualification_Germany_Round_of_32_Germany_4x5_eng.jpg" alt=""></div>
+        <div style="--ar:.8;--k:1"><img src="/assets/World_Cup_-_2026_Qualification_Germany_Round_of_16_4x5_Germany_Round_of_16.jpg" alt=""></div>
+        <div style="--ar:.5625;--k:2"><img src="/assets/World_Cup_-_2026_Qualification_Germany_Round_of_16_9x16_Germny_Round_Of_16.jpg" alt=""></div>
+      </div>
+      <div class="road-p">
+        <div style="--ar:.8;--k:0"><img src="/assets/World_Cup_-_2026_Qualification_Ivory_Coast_Round_of_32_Diomande_4x5_32.jpg" alt=""></div>
+        <div style="--ar:.8;--k:1"><img src="/assets/World_Cup_-_2026_Qualification_Ivory_Coast_Round_of_16_4x5_Ivory_Coast_Round_of_16.jpg" alt=""></div>
+        <div style="--ar:.5625;--k:2"><img src="/assets/World_Cup_-_2026_Qualification_Ivory_Coast_Round_of_16_9x16_Ivory_Coast_round_of_16.jpg" alt=""></div>
+      </div>
+      <div class="road-p">
+        <div style="--ar:.8;--k:0"><img src="/assets/World_Cup_-_2026_Qualification_Austria_Round_of_32_Autriche_4x5_eng.jpg" alt=""></div>
+        <div style="--ar:.8;--k:1"><div class="ba">
+          <img src="/assets/World_Cup_-_2026_Qualification_Austria_Round_of_16_Apres.jpg" alt="">
+          <div class="before"><img src="/assets/World_Cup_-_2026_Qualification_Austria_Round_of_16_Avant.jpg" alt=""></div>
+          <div class="handle"></div><span class="lb l" data-fr="Avant">Before</span><span class="lb r" data-fr="Après">After</span>
+        </div></div>
+        <div style="--ar:.5625;--k:2"><img src="/assets/World_Cup_-_2026_Qualification_Austria_Round_of_16_9x16_Austria_round_of_16_ger.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+  <div class="post-links reveal">
+    <div class="btns">
+      <a class="ig" href="https://www.instagram.com/p/DabWYPAiCpT/?img_index=1" target="_blank" rel="noopener" data-fr="<span>Norvège — Quart de finale</span>Voir sur Instagram ↗"><span data-fr="Norvège — Quart de finale">Norway — Quarter-final</span>View on Instagram ↗</a>
+    </div>
+  </div>
+  </div>
+
+  <!-- ============ 02 BUNDESLIGA (black) ============ -->
+  <div class="project">
+  <div class="slow" data-l="900" data-f="0.3" data-start="0.9">
+  <section class="chapter" id="ch2">
+    <div class="num">(02)</div>
+    <h2><small data-fr="En collaboration avec la Bundesliga">In collaboration with the Bundesliga</small><span class="t split">RB Leipzig × Bundesliga</span><img class="clogo" src="/logos/bundesliga.svg" alt="Bundesliga"></h2>
+  </section>
+  </div>
+
+  <div class="note">
+    <div class="label" data-fr="100 victoires à domicile">100 home wins</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>La 100e victoire à domicile en Bundesliga</b>, avec les anciens joueurs du club."><b data-fr="La 100e victoire à domicile en Bundesliga">The 100th Bundesliga home win</b>, with the club’s former players.</p>
+  </div>
+  <div class="fmt reveal">
+    <div class="fmt-ui">
+      <div class="label" data-fr="(Un visuel, tous les formats)">(One visual, every format)</div>
+      <div class="how" data-fr="<i>☞</i>Choisissez un format"><i>☞</i>Pick a format</div>
+      <div class="fmt-btns">
+        <button type="button" class="on" data-ar=".8" data-src="/assets/RB_leipzig_x_Bundesliga_100_victoire_100_win_vf.jpg">4:5<i>Feed</i></button>
+        <button type="button" data-ar=".5625" data-src="/assets/RB_leipzig_x_Bundesliga_100_victoire_9x16.jpg">9:16<i>Story</i></button>
+        <button type="button" data-ar="1.7778" data-src="/assets/RB_leipzig_x_Bundesliga_100_victoire_16x9.jpg">16:9<i data-fr="Web &amp; écrans">Web &amp; screens</i></button>
+        <button type="button" data-ar=".75" data-src="/assets/RB_leipzig_x_Bundesliga_100_victoire_3x4.jpg">3:4<i data-fr="Impression">Print</i></button>
+      </div>
+      <div class="fmt-bar"><i></i></div>
+    </div>
+    <div class="fmt-stage"><div class="fmt-frame"><img src="/assets/RB_leipzig_x_Bundesliga_100_victoire_100_win_vf.jpg" alt=""><img src="/assets/RB_leipzig_x_Bundesliga_100_victoire_9x16.jpg" alt="" style="opacity:0"></div></div>
+  </div>
+
+  <div class="note">
+    <div class="label" data-fr="Tirage de la Ligue des champions">Champions League draw</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>Tirage de la Ligue des champions :</b> tous les anciens joueurs du RB Leipzig dans la compétition."><b data-fr="Tirage de la Ligue des champions :">Champions League draw:</b> every former RB Leipzig player in the competition.</p>
+  </div>
+  <div class="row keep reveal">
+    <div style="--ar:.8"><span class="tag" data-fr="Making-of">Process</span><video src="/videos/cl-tirage.mp4" muted loop playsinline preload="none"></video></div>
+    <div style="--ar:.8"><div class="ba">
+      <img src="/assets/RB_leipzig_x_Bundesliga_Lancement_Champiosn_League_Final.jpg" alt="">
+      <div class="before"><img src="/assets/RB_leipzig_x_Bundesliga_Lancement_Champiosn_League_Avant.jpg" alt=""></div>
+      <div class="handle"></div><span class="lb l" data-fr="Avant">Before</span><span class="lb r" data-fr="Après">After</span>
+    </div></div>
+  </div>
+  <div class="how band" data-fr="<i>⟷</i>Glisser"><i>⟷</i>Drag</div>
+  <div class="marquee small reveal" style="--dur:40s">
+    <div class="track">
+      <img src="/assets/RB_leipzig_x_Bundesliga_Lancement_Champiosn_League_Champions_League_3.jpg" alt="">
+      <img src="/assets/RB_leipzig_x_Bundesliga_Lancement_Champiosn_League_CL_16x9.jpg" alt="">
+      <img src="/assets/RB_leipzig_x_Bundesliga_Lancement_Champiosn_League_CL_9x16.jpg" alt="">
+    </div>
+  </div>
+  <div class="post-links reveal">
+    <div class="btns">
+      <a class="ig" href="https://www.instagram.com/p/DVlyQppCGgt/" target="_blank" rel="noopener" data-fr="<span>100 victoires à domicile</span>Voir sur Instagram ↗"><span data-fr="100 victoires à domicile">100 home wins</span>View on Instagram ↗</a>
+      <a class="ig" href="https://www.instagram.com/p/DcgNazhoiTD/" target="_blank" rel="noopener" data-fr="<span>Tirage de la Ligue des champions</span>Voir sur Instagram ↗"><span data-fr="Tirage de la Ligue des champions">Champions League draw</span>View on Instagram ↗</a>
+    </div>
+  </div>
+  </div>
+
+  <!-- ============ 03 AFCON ============ -->
+  <div class="project">
+  <div class="slow" id="afconStage" data-l="1300" data-f="0.3" data-start="0.95">
+  <section class="chapter" id="ch3">
+    <div class="num">(03)</div>
+    <h2><small data-fr="Yan Diomande · Côte d’Ivoire">Yan Diomande · Ivory Coast</small><span class="t split" data-fr="CAN 2026">AFCON 2026</span><span class="ball-slot trophy-slot" id="trophySlot"></span></h2>
+  </section>
+  </div>
+
+  <div class="note">
+    <div class="label" data-fr="Visuels jour de match">Matchday visuals</div><div class="spacer"></div>
+    <p class="split" data-fr="<b>Yan Diomande à la CAN 2026</b> : un visuel par match de la Côte d’Ivoire."><b data-fr="Yan Diomande à la CAN 2026">Yan Diomande at AFCON 2026</b>: one visual per Ivory Coast match.</p>
+  </div>
+  <div class="row keep reveal">
+    <div style="--ar:.8"><span class="tag" data-fr="Décomposition">Breakdown</span><video src="/videos/afcon-breakdown.mp4" muted loop playsinline preload="none"></video></div>
+    <div style="--ar:.8"><div class="ba">
+      <img src="/assets/AFCON_1_AFCON_4X5.jpg" alt="">
+      <div class="before"><img src="/assets/AFCON_1_Avant.jpg" alt=""></div>
+      <div class="handle"></div><span class="lb l" data-fr="Avant">Before</span><span class="lb r" data-fr="Après">After</span>
+    </div></div>
+  </div>
+  <div class="row keep reveal">
+    <div style="--ar:.75"><img src="/assets/AFCON_1_AFCON_3X4.jpg" alt=""></div>
+    <div style="--ar:.5625"><img src="/assets/AFCON_1_AFCON_9x16.jpg" alt=""></div>
+  </div>
+  <div class="post-links reveal">
+    <div class="btns">
+      <a class="ig" href="https://www.instagram.com/p/DTLNcX-CStI/" target="_blank" rel="noopener" data-fr="<span>CAN 2026 — Jour de match</span>Voir sur Instagram ↗"><span data-fr="CAN 2026 — Jour de match">AFCON 2026 — Matchday</span>View on Instagram ↗</a>
+    </div>
+  </div>
+  </div>
+
+  <!-- ============ 04 RECAP (black) ============ -->
+  <div class="project">
+  <div class="slow" data-l="900" data-f="0.3" data-start="0.9">
+  <section class="chapter" id="ch4">
+    <div class="num">(04)</div>
+    <h2><small data-fr="Plus pour le club">More for the club</small><span class="t split" data-fr="Affiches du club">Club posters</span></h2>
+  </section>
+  </div>
+
+  <div class="note">
+    <div class="label" data-fr="Étapes clés">Milestones</div><div class="spacer"></div>
+    <p class="split"><b data-fr="100 matchs pour le club :">100 matches for the club:</b> Lukeba, Schlager, Baumgartner.</p>
+  </div>
+  <div class="row keep reveal">
+    <div style="--ar:.8"><img src="/assets/Recap_Castello_Lukeba_100_Matchs_Lukeba.jpg" alt=""></div>
+    <div style="--ar:.8"><img src="/assets/Recap_XAVER_SCHLAGER_100_Matchs_2026_02_06_Xaver_Schlager_100_RBL_Matches_4x5.jpg" alt=""></div>
+  </div>
+  <div class="fmt reveal">
+    <div class="fmt-ui">
+      <div class="label" data-fr="(Christoph Baumgartner · 100 matchs)">(Christoph Baumgartner · 100 matches)</div>
+      <div class="how" data-fr="<i>☞</i>Choisissez un format"><i>☞</i>Pick a format</div>
+      <div class="fmt-btns">
+        <button type="button" class="on" data-ar=".8" data-src="/assets/Recap_CHRISTOPH_BAUGARTNER_100_matchs_4x5.jpg">4:5<i>Feed</i></button>
+        <button type="button" data-ar=".5625" data-src="/assets/Recap_CHRISTOPH_BAUGARTNER_100_matchs_9X16.jpg">9:16<i>Story</i></button>
+        <button type="button" data-ar="1.7778" data-src="/assets/Recap_CHRISTOPH_BAUGARTNER_100_matchs_16x9.jpg">16:9<i data-fr="Web &amp; écrans">Web &amp; screens</i></button>
+        <button type="button" data-ar=".75" data-src="/assets/Recap_CHRISTOPH_BAUGARTNER_100_matchs_3x4.jpg">3:4<i data-fr="Impression">Print</i></button>
+      </div>
+      <div class="fmt-bar"><i></i></div>
+    </div>
+    <div class="fmt-stage"><div class="fmt-frame"><img src="/assets/Recap_CHRISTOPH_BAUGARTNER_100_matchs_4x5.jpg" alt=""><img src="/assets/Recap_CHRISTOPH_BAUGARTNER_100_matchs_9X16.jpg" alt="" style="opacity:0"></div></div>
+  </div>
+
+  <section class="results reveal">
+    <div class="label" data-fr="(Résultats)">(Results)</div><div class="spacer"></div>
+    <dl><dt data-fr="Audience">Traffic</dt><dd><b class="cnt" data-to="6" data-suf="M+">0</b> <span data-fr="J’aime">Likes</span></dd><dt data-fr="Taux de réussite">Success rate</dt><dd><b class="cnt" data-to="100" data-suf="%">0</b></dd></dl>
+  </section>
+  </div>
+
+  </main>
+
+
+<section class="next" id="next">
+  <div class="nx-head">
+    <span class="eye" data-fr="(Autres projets)">(More projects)</span>
+    <h2><span><i data-fr="Projet">Up</i></span><span><i style="--d:.12s" data-fr="suivant">next</i></span></h2>
+    <div class="how" data-fr="<i>☞</i>Choisissez une carte"><i>☞</i>Pick a card</div>
+  </div>
+  <div class="nx-fan" id="nxGrid"></div>
+  <div class="nx-all"><a href="/work/portfolio" data-fr="Tous les projets ↗">All projects ↗</a></div>
+</section>
+<!-- the site's footer (footer.js) takes this place -->
+<div id="main"><footer hidden></footer></div>
+
+<script>/* French: the texts written for it in the page (data-fr) replace the English ones, before the page's scripts cut them into words */
+if (window.VFX_LANG === 'fr') { document.querySelectorAll('[data-fr]').forEach(el => { el.innerHTML = el.dataset.fr; }); document.documentElement.lang = 'fr'; }</script>
+<script src="/vendor/lenis.min.js"></script>
+<script src="/vendor/three/build/three.min.js"></script>
+<script src="/vendor/three/examples/js/loaders/GLTFLoader.js"></script>
+<script src="/vendor/three/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+  // no right-click "save image" and no dragging visuals out of the page
+  document.addEventListener('contextmenu', e => { if (e.target.closest('img, video, canvas, .ba, .insta')) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (e.target.closest('img, video, canvas')) e.preventDefault(); });
+
+  // marquee: repeat the set until it is wider than the screen, then double it for a seamless loop
+  document.querySelectorAll('.marquee .track').forEach(t => {
+    const base = t.innerHTML, h = parseFloat(getComputedStyle(t.parentElement).getPropertyValue('--h'));
+    const est = t.querySelectorAll('img').length * h * .9;
+    for (let n = 1; est * n < innerWidth * 1.2 && n < 6; n++) t.innerHTML += base;
+    t.innerHTML += t.innerHTML;
+  });
+  document.querySelectorAll('.row img, .card img').forEach(i => { i.loading = 'lazy'; i.decoding = 'async'; });
+
+  // keep each image row within the screen height
+  document.querySelectorAll('.row').forEach(r => {
+    if (r.style.width) return;
+    const sum = [...r.children].reduce((s, c) => s + parseFloat(c.style.getPropertyValue('--ar')), 0);
+    r.style.maxWidth = `calc(88vh * ${sum} + ${(r.children.length - 1) * 12}px)`; r.style.marginInline = 'auto';
+  });
+
+  // split text into words (keeps bold runs) for the scroll reveal
+  const splits = [...document.querySelectorAll('.split')];
+  splits.forEach(el => {
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) frag.append(part);
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); }
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'SMALL') walk(n);
+    });
+    walk(el);
+    el._w = [...el.querySelectorAll('.w')];
+  });
+
+  // videos only load and play while on screen
+  const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 });
+  document.querySelectorAll('video').forEach(v => vio.observe(v));
+
+  // fade/slide in
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const sheet = document.getElementById('sheet'), hero = document.getElementById('hero');
+  // slow zones: over `l` px of scroll the content moves at `f` of the scroll speed;
+  // the wrapper reserves the difference below it so everything lines up again afterwards
+  const slows = [...document.querySelectorAll('.slow')].map(el => ({ el, inner: el.firstElementChild, l: +el.dataset.l, f: +el.dataset.f, s: +el.dataset.start, d: 0 }));
+  function layoutSlows() { slows.forEach(z => { z.el.style.paddingBottom = `${z.l * (1 - z.f) / 2}px`; }); }
+  function runSlows() {
+    slows.forEach(z => {
+      const top = z.el.getBoundingClientRect().top;          // the wrapper itself never moves
+      z.d = Math.min(z.l, Math.max(0, innerHeight * z.s - top));
+      // speed eases down to f in the middle of the zone and back up to normal (no jolt at either end)
+      const t = z.d / z.l;
+      z.inner.style.transform = `translateY(${(1 - z.f) * z.l * (t / 2 - Math.sin(2 * Math.PI * t) / (4 * Math.PI))}px)`;
+    });
+  }
+  layoutSlows();
+  addEventListener('resize', layoutSlows);
+  addEventListener('load', layoutSlows);
+
+  function onScroll() {
+    runSlows();
+    const H = innerHeight;
+    // diagonal wipe over the hero + hero fade
+    const top = sheet.getBoundingClientRect().top;
+    const k = Math.min(1, Math.max(0, 1 - top / H));
+    sheet.style.setProperty('--k', k.toFixed(3));
+    hero.style.opacity = (1 - k * .9).toFixed(3);
+    // words light up between 90% and 45% of the screen height
+    splits.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > H + 200) return;
+      const p = Math.min(1, Math.max(0, (H * .9 - r.top) / (H * .45 + r.height * .5)));
+      const n = Math.round(p * el._w.length);
+      el._w.forEach((w, i) => w.classList.toggle('on', i < n));
+    });
+  }
+  // one loop for everything: smooth scroll position, slow zones, text, ball, all updated in the same frame (no jitter)
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // always start at the top
+  const lenis = window.Lenis ? new Lenis({ lerp: .085, smoothWheel: true }) : null;
+  if (lenis) window.VFXLenis = lenis;                                        // the site's menu (nav.js) uses this one instead of making its own
+  let ballFrame = () => {};
+  (function loop(t) {
+    if (lenis) lenis.raf(t);
+    onScroll();
+    ballFrame();
+    requestAnimationFrame(loop);
+  })(performance.now());
+
+  // before/after: auto-sweeps while visible, draggable at any time
+  document.querySelectorAll('.ba').forEach(ba => {
+    let manual = false, visible = false, t0 = performance.now();
+    const set = p => ba.style.setProperty('--x', p + '%');
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .4 }).observe(ba);
+    (function tick(now) {
+      if (!manual && visible) {
+        const s = ((now - t0) / 1000) % 5;
+        const k = s < 2.5 ? s / 2.5 : 1 - (s - 2.5) / 2.5;
+        set(8 + 84 * (0.5 - 0.5 * Math.cos(Math.PI * k)));
+      }
+      requestAnimationFrame(tick);
+    })(t0);
+    const move = ev => { const r = ba.getBoundingClientRect(); set(Math.min(100, Math.max(0, (ev.clientX - r.left) / r.width * 100))); };
+    ba.addEventListener('pointerdown', ev => { ev.preventDefault(); manual = true; move(ev); ba.setPointerCapture(ev.pointerId); });
+    ba.addEventListener('pointermove', ev => { if (ev.buttons) move(ev); });
+    ba.addEventListener('mouseleave', () => { manual = false; t0 = performance.now(); });
+  });
+
+  // 3D objects that fly in big from the left on a curve, shrink with a speed blur, and settle in a slot next to a title:
+  // the Trionda ball next to "World Cup 2026" and the AFCON trophy next to "AFCON 2026".
+  const flyers = [];
+  ballFrame = () => flyers.forEach(f => f());
+  (() => {
+    if (!window.THREE) return;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const bez = (a, b, c, d, t) => { const u = 1 - t; return u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d; };
+    const SIZE = 420, FILL = .91;               // canvas px; the object covers 91% of it
+
+    function flyer({ model, slot, stage, anchor, solid, tumble, tint }) {
+      const zone = slows.find(z => z.el === stage);
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(SIZE, SIZE);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.physicallyCorrectLights = true;
+      const el = renderer.domElement; el.className = 'flyer'; el.style.opacity = 0;
+      document.body.appendChild(el);
+      const scene = new THREE.Scene();
+      // soft studio reflections, so metal (the trophy) reads as gold instead of black
+      if (THREE.RoomEnvironment) scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new THREE.RoomEnvironment(), .04).texture;
+      const cam = new THREE.PerspectiveCamera(30, 1, .1, 100); cam.position.z = 4.1;
+      const holder = new THREE.Group(); scene.add(holder);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 1.2));
+      const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-2, 2.5, 3); scene.add(key);
+
+      new THREE.GLTFLoader().load(model, gltf => {
+        if (solid) gltf.scene.traverse(o => {   // the ball ships with a see-through material: make it solid white with the print on top
+          if (o.isMesh) [].concat(o.material).forEach(mt => { mt.transparent = false; mt.opacity = 1; mt.alphaTest = 0; mt.depthWrite = true; mt.side = THREE.FrontSide; mt.needsUpdate = true; });
+        });
+        if (tint) gltf.scene.traverse(o => {    // warm the gold towards orange
+          if (o.isMesh) [].concat(o.material).forEach(mt => { if (mt.color) mt.color.multiply(new THREE.Color(tint)); });
+        });
+        const m = gltf.scene, box = new THREE.Box3().setFromObject(m), size = new THREE.Vector3(), c = new THREE.Vector3();
+        box.getSize(size); box.getCenter(c); m.position.sub(c);
+        const g = new THREE.Group(); g.add(m); g.scale.setScalar(2 / Math.max(size.x, size.y, size.z));
+        holder.add(g);
+      });
+
+      let spin = 0, last = 0, blur = 0;
+      flyers.push(() => {
+        const H = innerHeight, W = innerWidth;
+        const ar = anchor.getBoundingClientRect(), sr = slot.getBoundingClientRect();
+        if (ar.top > H * 2 || sr.bottom < -H) { el.style.opacity = 0; return; }   // off screen: skip the work
+        const raw = zone ? Math.min(1, zone.d / (zone.l * .8)) : 0;          // lands before the slow-down ends, then just spins
+        const p = ease(raw), D = Math.max(sr.width, sr.height);
+        const big = 1 + 2.6 * (1 - p);                                       // starts ~3.6x bigger, ends at the slot size
+        const sx = sr.left + sr.width / 2, sy = sr.top + sr.height / 2;
+        // the curve never passes the slot, so it lands without overshooting
+        const x = bez(-D * big, W * .4, sx, sx, p);
+        const y = bez(ar.top + ar.height * .5, ar.top + ar.height * .05, sy - H * .22, sy, p);
+        const v = Math.abs(p - last); last = p;                              // speed blur, sharp again at rest
+        blur += (Math.min(9, v * 900) - blur) * .25;
+        el.style.opacity = raw > 0 ? 1 : 0;
+        el.style.filter = `blur(${blur.toFixed(2)}px) drop-shadow(0 18px 24px rgba(0,0,0,.3))`;
+        el.style.transform = `translate(${x - SIZE / 2}px, ${y - SIZE / 2}px) scale(${D * big / (SIZE * FILL)})`;
+        spin += .006;                                                        // keeps turning on itself, even at rest
+        if (tumble) holder.rotation.set(.25, spin + p * Math.PI * 3, -p * Math.PI * 4);   // the ball rolls
+        // the trophy spins and sways: big tilts while flying, a gentle wobble once it has landed
+        else holder.rotation.set(.18 * Math.sin(spin * 2.2) + (1 - p) * .9, spin * 2.4 + p * Math.PI * 5, .14 * Math.sin(spin * 1.7) - (1 - p) * Math.PI * .6);
+        renderer.render(scene, cam);
+      });
+    }
+
+    flyer({ model: '/models/trionda.glb', slot: document.getElementById('ballSlot'), stage: document.getElementById('stage'),
+            anchor: document.querySelector('.intro'), solid: true, tumble: true });
+    flyer({ model: '/models/afcon-trophy.glb', slot: document.getElementById('trophySlot'), stage: document.getElementById('afconStage'),
+            anchor: document.querySelector('#afconStage .chapter'), tint: 0xffe4b5 });
+  })();
+
+
+
+  // ================= the opening =================
+  (() => {
+    const hero = document.getElementById('hero'), word = document.getElementById('hWord'), fan = document.getElementById('fan');
+    const cards = [...fan.querySelectorAll('.h-card')], N = cards.length, mid = (N - 1) / 2;
+    // the name rises letter by letter
+    [...word.childNodes].forEach(n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); [...n.textContent].forEach((c, i) => { const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = c; sp.style.transitionDelay = (.15 + i * .06) + 's'; f.append(sp); }); n.replaceWith(f); } });
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
+    const t0 = performance.now();
+    let mx = 0, my = 0, tx = 0, ty = 0, hov = -1;
+    const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
+    hero.addEventListener('pointerleave', () => { tx = ty = 0; });
+    cards.forEach((c, i) => {
+      c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hov = i; c.classList.add('on'); fan.classList.add('hovering'); } });
+      c.addEventListener('pointerleave', () => { if (hov === i) hov = -1; c.classList.remove('on'); if (hov < 0) fan.classList.remove('hovering'); });
+      c.addEventListener('click', () => window.VFXView && window.VFXView(c.dataset.src));
+      c.st = { lift: 0 };
+    });
+    const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+    (function frame(now) {
+      requestAnimationFrame(frame);
+      const H = innerHeight, W = innerWidth, narrow = W < 810;
+      const away = window.scrollY > H * 1.6;
+      hero.style.visibility = away ? 'hidden' : '';                          // out of sight: hidden (it stays pinned under the page)
+      if (away) return;
+      mx += (tx - mx) * .07; my += (ty - my) * .07;
+      const t = (now - t0) / 1000, e = Math.min(1, Math.max(0, window.scrollY / (H * .9)));   // e: leaving as the page scrolls on
+      const cw = cards[0].offsetWidth;
+      fan.style.transform = `translate3d(0,${(narrow ? 2 : -2) + e * -6}vh,0) rotateX(${(-my * 12).toFixed(2)}deg) rotateY(${(mx * 20).toFixed(2)}deg)`;
+      word.style.transform = `translate3d(${(-mx * 40).toFixed(1)}px, calc(-52% + ${(-my * 24 - e * H * .12).toFixed(1)}px),0)`;
+      cards.forEach((c, i) => {
+        const k = i - mid, a = ease((t - .35 - i * .09) / 1.1);           // each card deals in, one after the other
+        const sp = (narrow ? .62 : .78) * (1 + e * 1.3);                      // spread, wider as the page leaves
+        let x = k * cw * sp, y = Math.abs(k) * cw * .1 - e * H * (.25 + Math.abs(k) * .12), z = 60 - Math.abs(k) * 110, rz = k * (6 + e * 10), rx = 0, sc = k === 0 ? 1.14 : 1;
+        y += Math.sin(t * .9 + i * 1.3) * 7;                                 // a slow float
+        c.st.lift += ((hov === i ? 1 : 0) - c.st.lift) * .14;               // the card under the cursor comes forward
+        z += c.st.lift * 170; rz *= 1 - c.st.lift * .8; y -= c.st.lift * 18; sc += c.st.lift * .06;
+        // dealing in: from below, tilted back
+        y += (1 - a) * H * .8; rx += (1 - a) * 55; rz += (1 - a) * k * 14;
+        c.style.transform = `translate3d(${(x - cw / 2).toFixed(1)}px,${(y - cw * .625).toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        c.style.opacity = Math.min(1, a * 1.4) * (1 - e * .5);
+        c.style.zIndex = String(10 + Math.round(z));
+        c.firstElementChild.style.setProperty('--sh', (60 + (mx + k * .15) * 140).toFixed(1) + '%');   // the light slides over the gloss
+      });
+    })(t0);
+    // the index at the foot and the rail on the right: jump to a chapter
+    const go = id => { const el = document.getElementById(id); if (!el) return; const y = el.getBoundingClientRect().top + window.scrollY - innerHeight * .22; if (window.VFXLenis) window.VFXLenis.scrollTo(y, { duration: 1.6 }); else scrollTo({ top: y, behavior: 'smooth' }); };
+    document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+    const rail = document.getElementById('rail'), rb = [...rail.querySelectorAll('button')], chs = ['ch1', 'ch2', 'ch3', 'ch4'].map(id => document.getElementById(id));
+    (function railLoop() {
+      requestAnimationFrame(railLoop);
+      const H = innerHeight, sheetTop = document.getElementById('sheet').getBoundingClientRect().top;
+      const foot = document.getElementById('next').getBoundingClientRect().top;
+      rail.classList.toggle('on', sheetTop < H * .4 && foot > H * .5);
+      let cur = 0; chs.forEach((c, i) => { if (c && c.getBoundingClientRect().top < H * .55) cur = i; });
+      rb.forEach((b, i) => b.classList.toggle('on', i === cur));
+    })();
+  })();
+
+  // ================= every visual opens full screen; arrows, keys or a swipe go through them =================
+  (() => {
+    const lb = document.getElementById('lb'), im = lb.querySelector('img'), ct = lb.querySelector('.ct');
+    const pics = [];
+    const ok = i => i.getAttribute('src') && !i.closest('.before, .insta, .lb') && !i.classList.contains('clogo');
+    const add = src => { if (src && !pics.includes(src)) pics.push(src); return src; };
+    document.querySelectorAll('.h-card').forEach(c => add(c.dataset.src));
+    document.querySelectorAll('#sheet img').forEach(i => { if (ok(i)) { add(i.getAttribute('src')); if (!i.closest('.ba')) i.classList.add('zoomable'); } });
+    let k = 0;
+    const show = () => { im.style.opacity = 0; const src = pics[k]; const n = new Image(); n.onload = () => { im.src = src; im.style.opacity = 1; }; n.src = src; ct.textContent = `${String(k + 1).padStart(2, '0')} / ${String(pics.length).padStart(2, '0')}`; };
+    function open(src) { add(src); k = Math.max(0, pics.indexOf(src)); show(); lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false'); if (window.VFXLenis) window.VFXLenis.stop(); }
+    function close() { lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); if (window.VFXLenis) window.VFXLenis.start(); }
+    const step = d => { k = (k + d + pics.length) % pics.length; show(); };
+    window.VFXView = open;
+    // a click on a picture (not after dragging a band, not on a before/after)
+    document.getElementById('sheet').addEventListener('click', e => {
+      const i = e.target.closest('img'); if (!i || !ok(i) || i.closest('.ba') || window.__dragged) return;
+      const src = i.closest('.fmt-frame') ? i.closest('.fmt-frame').dataset.cur || i.getAttribute('src') : i.getAttribute('src');
+      open(src);
+    });
+    lb.querySelector('.x').addEventListener('click', close);
+    lb.querySelector('.pv').addEventListener('click', e => { e.stopPropagation(); step(-1); });
+    lb.querySelector('.nx').addEventListener('click', e => { e.stopPropagation(); step(1); });
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+    let sx = null; lb.addEventListener('pointerdown', e => { sx = e.clientX; }); lb.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) step(e.clientX < sx ? 1 : -1); sx = null; });
+  })();
+
+  // ================= rows: their visuals are uncovered one after the other =================
+  document.querySelectorAll('.row.reveal').forEach(r => [...r.children].forEach((d, i) => d.style.setProperty('--k', i)));
+
+  // ================= the bands: they drift on their own, can be grabbed, thrown, and slow down under the mouse =================
+  (() => {
+    window.__dragged = false;
+    document.querySelectorAll('.marquee').forEach(m => {
+      const t = m.querySelector('.track'), dur = parseFloat(m.style.getPropertyValue('--dur')) || 60, dir = m.classList.contains('rev') ? 1 : -1;
+      let x = 0, v = 0, drag = null, hover = false, seen = false;
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(m);
+      m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+      m.addEventListener('pointerleave', () => { hover = false; });
+      m.addEventListener('pointerdown', e => { drag = { x0: e.clientX, x: e.clientX, t: performance.now(), moved: 0 }; v = 0; m.classList.add('drag'); try { m.setPointerCapture(e.pointerId); } catch (x) {} });
+      m.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, now = performance.now(); x += dx; drag.moved += Math.abs(dx); v = dx / Math.max(8, now - drag.t) * 16; drag.x = e.clientX; drag.t = now; });
+      const up = () => { if (!drag) return; window.__dragged = drag.moved > 6; setTimeout(() => (window.__dragged = false), 60); drag = null; m.classList.remove('drag'); };
+      m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up);
+      let last = performance.now();
+      (function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min(50, now - last); last = now;
+        if (!seen) return;
+        const half = t.scrollWidth / 2; if (!half) return;
+        const auto = dir * half / dur / 1000 * dt * (hover ? .25 : 1);     // the drift (slower under the mouse)
+        if (!drag) { x += v + auto; v *= .94; }
+        x = ((x % half) - half) % half;                                       // seamless loop
+        t.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+      })(last);
+    });
+  })();
+
+  // ================= one visual, every format =================
+  document.querySelectorAll('.fmt').forEach(f => {
+    const btns = [...f.querySelectorAll('.fmt-btns button')], stage = f.querySelector('.fmt-stage'), frame = f.querySelector('.fmt-frame'), imgs = [...frame.querySelectorAll('img')], bar = f.querySelector('.fmt-bar i');
+    let cur = 0, front = 0, seen = false, user = false, t0 = performance.now();
+    const fit = () => { const ar = +btns[cur].dataset.ar, W = stage.clientWidth, H = stage.clientHeight; let h = H, w = H * ar; if (w > W) { w = W; h = W / ar; } frame.style.width = w + 'px'; frame.style.height = h + 'px'; };
+    const pick = i => {
+      cur = i; btns.forEach((b, j) => b.classList.toggle('on', j === i)); fit();
+      const src = btns[i].dataset.src, nxt = imgs[1 - front];
+      const n = new Image(); n.onload = () => { nxt.src = src; nxt.style.opacity = 1; imgs[front].style.opacity = 0; front = 1 - front; }; n.src = src;
+      frame.dataset.cur = src; t0 = performance.now();
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => { user = true; pick(i); }));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .35 }).observe(f);
+    addEventListener('resize', fit); fit(); frame.dataset.cur = btns[0].dataset.src;
+    (function loop(now) {                                                   // it goes through the formats on its own until one is picked
+      requestAnimationFrame(loop);
+      if (!seen || user) { bar.style.width = user ? '100%' : '0%'; return; }
+      const p = (now - t0) / 3200; bar.style.width = Math.min(100, p * 100) + '%';
+      if (p >= 1) pick((cur + 1) % btns.length);
+    })(t0);
+  });
+
+  // ================= tabs with visuals: Norway's road (goes on by itself) and the countries (chosen by hand) =================
+  document.querySelectorAll('.road').forEach(road => {
+    const tabs = [...road.querySelectorAll('.road-tabs button')], ps = [...road.querySelectorAll('.road-p')], manual = road.hasAttribute('data-manual');
+    let cur = 0, seen = false, t0 = performance.now(), held = false;
+    const pick = i => { if (i === cur) return; ps[cur].classList.remove('on'); ps[cur].classList.add('out'); const old = ps[cur]; setTimeout(() => old.classList.remove('out'), 950); cur = i; ps[i].classList.add('on'); tabs.forEach((b, j) => b.classList.toggle('on', j === i)); t0 = performance.now(); };
+    tabs.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    road.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') held = true; }); road.addEventListener('pointerleave', () => { held = false; t0 = performance.now(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .35 }).observe(road);
+    (function loop(now) {
+      requestAnimationFrame(loop);
+      tabs.forEach((b, j) => { b.lastElementChild.style.width = j === cur ? (manual || held ? 100 : Math.min(100, (now - t0) / 4200 * 100)) + '%' : '0'; });
+      if (manual || !seen || held) { if (held) t0 = now - 4200 * .999; return; }
+      if (now - t0 > 4200) pick((cur + 1) % ps.length);
+    })(t0);
+  });
+
+  // ================= the results count up =================
+  (() => {
+    const els = [...document.querySelectorAll('.cnt')];
+    const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io2.unobserve(e.target); const el = e.target, to = +el.dataset.to, suf = el.dataset.suf || '', t0 = performance.now();
+      (function step(now) { const p = Math.min(1, (now - t0) / 1600), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v + suf; if (p < 1) requestAnimationFrame(step); })(t0); }), { threshold: .6 });
+    els.forEach(e => io2.observe(e));
+  })();
+
+  // ================= the other projects, as cards: tilt and holo under the mouse; a click turns the card round to its
+  // white back, it fills the screen and the project opens out of the white (as in the collection) =================
+  (() => {
+    const grid = document.getElementById('nxGrid'), sec = document.getElementById('next'), HERE = 'rbleipzig';
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) sec.classList.add('in'); }, { threshold: .15 }).observe(sec);
+    fetch('/scripts/cards/cards.json').then(r => r.json()).then(list => {
+      const T = window.VFXT || (x => x);
+      const items = list.filter(c => c.key !== HERE && !c.soon && c.href);   // only projects that can be opened
+      grid.innerHTML = `<div class="nx-stage">${items.map((c, i) => `<div class="nx-it" data-i="${i}" role="button" tabindex="0" aria-label="${c.client}">
+        <div class="nx-c"><img src="/scripts/cards/${c.key}.jpg" alt="${c.client}" draggable="false"><i class="g"></i><i class="h"></i></div>
+        <div class="nx-meta"><b>${c.client}</b><span>${T(c.title)}</span></div></div>`).join('')}</div>`;
+      const stage = grid.firstElementChild, its = [...stage.children], N = its.length, mid = (N - 1) / 2;
+      let hov = -1, mx = 0, my = 0, tx = 0, ty = 0, seenAt = 0;
+      new IntersectionObserver(([e]) => { if (e.isIntersecting && !seenAt) seenAt = performance.now(); }, { threshold: .3 }).observe(grid);
+      sec.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = sec.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; });
+      sec.addEventListener('pointerleave', () => { tx = ty = 0; });
+      its.forEach((it, i) => {
+        const c = it.querySelector('.nx-c'), d = items[i]; it.lift = 0;
+        it.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hov = i; it.classList.add('on'); grid.classList.add('hovering'); } });
+        it.addEventListener('pointerleave', () => { if (hov === i) hov = -1; it.classList.remove('on'); if (hov < 0) grid.classList.remove('hovering'); c.style.transform = ''; });
+        it.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+          c.style.transform = `rotateY(${((u - .5) * 16).toFixed(2)}deg) rotateX(${((.5 - v) * 12).toFixed(2)}deg)`;
+          c.style.setProperty('--gx', u * 100 + '%'); c.style.setProperty('--gy', v * 100 + '%'); c.style.setProperty('--hx', (100 - u * 100) + '%'); c.style.setProperty('--hy', (100 - v * 100) + '%'); });
+        it.addEventListener('click', () => open(it, d));
+        it.addEventListener('keydown', e => { if (e.key === 'Enter') open(it, d); });
+      });
+      const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+      (function frame(now) {
+        requestAnimationFrame(frame);
+        const r = grid.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+        mx += (tx - mx) * .07; my += (ty - my) * .07;
+        stage.style.transform = `rotateX(${(-my * 10).toFixed(2)}deg) rotateY(${(mx * 16).toFixed(2)}deg)`;
+        const t = seenAt ? (now - seenAt) / 1000 : 0, cw = its[0].offsetWidth, narrow = innerWidth < 810;
+        its.forEach((it, i) => {
+          const k = i - mid, a = seenAt ? ease((t - i * .12) / 1) : 0;                       // dealt in when the section shows
+          it.lift += ((hov === i ? 1 : 0) - it.lift) * .14;
+          let x = k * cw * (narrow ? .72 : 1.02), y = Math.abs(k) * cw * .1 + Math.sin(now / 1000 * .9 + i * 1.4) * 6, z = -Math.abs(k) * 90 + it.lift * 150, rz = k * 7 * (1 - it.lift * .8);
+          y -= it.lift * 16; y += (1 - a) * 420; const rx = (1 - a) * 50;
+          it.style.transform = `translate3d(${(x - cw / 2).toFixed(1)}px,${(y - cw * .7).toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${(k === 0 ? 1.08 : 1) + it.lift * .05})`;
+          it.style.opacity = Math.min(1, a * 1.5);
+        });
+      })(performance.now());
+    });
+    let busy = false;
+    function open(it, d) {
+      if (busy) return;
+      if (d.soon || !d.href) { it.classList.remove('shake'); void it.offsetWidth; it.classList.add('shake'); return; }
+      busy = true;
+      const c = it.querySelector('.nx-c'), r = c.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+      const fly = document.createElement('div'); fly.className = 'nx-fly';
+      fly.innerHTML = `<div class="f"><img src="/scripts/cards/${d.key}.jpg" alt=""></div><div class="b"></div>`;
+      fly.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+      document.body.appendChild(fly); c.style.visibility = 'hidden';
+      const big = Math.min(W * .34, H * .62 / 1.4), cover = Math.max(W, H) * 1.5, t0 = performance.now(), D = 1150;
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      (function step(now) {
+        const t = Math.min(1, (now - t0) / D), e = ease(t);
+        const sz = t < .7 ? r.width + (big - r.width) * ease(t / .7) : big + (cover - big) * ease((t - .7) / .3);
+        const cx = r.left + r.width / 2 + (W / 2 - r.left - r.width / 2) * ease(Math.min(1, t / .6)), cy = r.top + r.height / 2 + (H / 2 - r.top - r.height / 2) * ease(Math.min(1, t / .6));
+        fly.style.left = (cx - sz / 2) + 'px'; fly.style.top = (cy - sz * 1.4 / 2) + 'px'; fly.style.width = sz + 'px'; fly.style.height = sz * 1.4 + 'px';
+        fly.style.transform = `perspective(1600px) rotateY(${(e * 3 * 180).toFixed(1)}deg)`;   // three half-turns: it stops on its back
+        if (t < 1) return requestAnimationFrame(step);
+        try { sessionStorage.setItem('vfx-white', JSON.stringify({ t: Date.now(), to: d.href })); } catch (x) {}
+        const w = document.createElement('div'); w.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:#000'; document.body.appendChild(w);
+        location.href = d.href;
+      })(t0);
+    }
+  })();
+
+  // ================= the visuals lean towards the cursor (mouse only) =================
+  (() => {
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    document.querySelectorAll('.row > div').forEach(d => {
+      if (!d.querySelector(':scope > img')) return;
+      d.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)'; d.style.transformStyle = 'preserve-3d';
+      d.addEventListener('pointermove', e => { const r = d.getBoundingClientRect(), u = (e.clientX - r.left) / r.width - .5, v = (e.clientY - r.top) / r.height - .5; d.style.transform = `perspective(1200px) rotateY(${(u * 7).toFixed(2)}deg) rotateX(${(-v * 7).toFixed(2)}deg)`; });
+      d.addEventListener('pointerleave', () => { d.style.transform = ''; });
+    });
+  })();
+
+  // (the cursor is the site's own: /scripts/cursor.js)
+</script>
+<script src="/scripts/nav.js"></script><script src="/scripts/footer.js"></script><script src="/scripts/cursor.js"></script>
+<script>addEventListener('load',function(){var w=document.getElementById('vfx-white');if(!w)return;setTimeout(function(){w.style.transition='opacity .45s cubic-bezier(.4,0,.2,1)';w.style.opacity='0';setTimeout(function(){w.remove()},500);try{sessionStorage.removeItem('vfx-white')}catch(e){}},60)})</script></body>
+</html>
