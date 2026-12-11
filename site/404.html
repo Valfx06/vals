@@ -198,10 +198,11 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
    the silver frame; the back in silver, rings and the VAL mark */
 (function () {
   var CPW = 720, CPH = 1008, FONT = '"BDO Grotesk Variable","BDO Grotesk",Inter,Arial,sans-serif', fr = window.VFX_LANG === 'fr';
-  var PHOTO = '/medias/images/dKVYDbgBAWAXQ9AaQfrTVFWnJM.png.sd2048.webp', ZOOM = 1.16, PHOTO_Y = .3;   // the photo, how close, how high
+  var PHOTO = '/medias/images/dKVYDbgBAWAXQ9AaQfrTVFWnJM.png.sd2048.webp', ZOOM = .9, PHOTO_Y = .3;   // the photo, how close (below 1 the whole width shows, standing on the panel), how high
   var T = fr ? { num: '404/06', tag: 'HORS-JEU', name: 'PAGE INTROUVABLE', line: 'Sortie du terrain — absente de la collection', set: '2026', back: 'CARTE 404  ·  ABSENTE DE LA COLLECTION' }
              : { num: '404/06', tag: 'OFFSIDE', name: 'PAGE NOT FOUND', line: 'Out of play — not in the collection', set: '2026', back: 'CARD 404  ·  NOT IN THE COLLECTION' };
   var SILVER = [[0, '#fbfbfb'], [.22, '#9a9a9a'], [.42, '#ffffff'], [.58, '#6f6f6f'], [.78, '#e8e8e8'], [1, '#8a8a8a']], BACK = [[0, '#9c9ea3'], [.45, '#5e6065'], [.55, '#a9abb0'], [1, '#6a6c71']];
+  var MARK_W = 240, BACK_PX = 22;                                         // the back: the VAL mark's width, the size of the line under VAL FX
   var LINE = 'rgba(255,255,255,.32)', MARK = { x0: 60.06, x1: 2671.14, y0: 87.97, y1: 2503.53 };
   var rr = function (g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
   var spacing = function (g, v) { try { g.letterSpacing = v; } catch (e) {} };
@@ -221,7 +222,12 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
   function front(cv, im, logo) {
     var c = size(cv);
     c.save(); rr(c, 0, 0, CPW, CPH, 40); c.clip(); c.fillStyle = '#121214'; c.fillRect(0, 0, CPW, CPH);   // the photo to the edges
-    if (im) { try { c.filter = 'saturate(1.06) contrast(1.04)'; } catch (e) {} var s = Math.max(CPW / im.width, CPH / im.height) * 1.03 * ZOOM; c.drawImage(im, (CPW - im.width * s) / 2, (CPH - im.height * s) * PHOTO_Y - 30, im.width * s, im.height * s); try { c.filter = 'none'; } catch (e) {} }
+    if (im) {
+      var s = Math.max(CPW / im.width, CPH / im.height) * 1.03 * ZOOM, w = im.width * s, h = im.height * s, y = h >= CPH ? (CPH - h) * PHOTO_Y - 30 : CPH - h;
+      c.fillStyle = '#000'; c.fillRect(0, 0, CPW, CPH);
+      try { c.filter = 'saturate(1.06) contrast(1.04)'; } catch (e) {} c.drawImage(im, (CPW - w) / 2, y, w, h); try { c.filter = 'none'; } catch (e) {}
+      if (y > 0) { var f = c.createLinearGradient(0, y, 0, y + 160); f.addColorStop(0, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = f; c.fillRect(0, y, CPW, 160); }   // smaller than the card: its top melts into the black
+    }
     c.restore();
     var top = c.createLinearGradient(0, 0, 0, 260); top.addColorStop(0, 'rgba(0,0,0,.72)'); top.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = top; c.fillRect(0, 0, CPW, 260);
     if (logo) { var mh = 130, s2 = Math.min(280 / logo.width, mh * .85 / logo.height, Math.sqrt(Math.pow(mh * .7, 2) / (logo.width * logo.height))); c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 18; c.drawImage(logo, 40, 116 - logo.height * s2 / 2, logo.width * s2, logo.height * s2); c.restore(); }
@@ -242,13 +248,12 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
     c.save(); rr(c, 0, 0, CPW, CPH, 40); c.clip(); c.fillStyle = metal(c, BACK); c.fillRect(0, 0, CPW, CPH); c.restore();
     c.fillStyle = c.strokeStyle = '#f2f2f2';
     c.lineWidth = 10; rr(c, 26, 26, CPW - 52, CPH - 52, 30); c.stroke(); c.lineWidth = 2; rr(c, 46, 46, CPW - 92, CPH - 92, 20); c.stroke();
-    [150, 200, 250].forEach(function (r, i) { c.lineWidth = i === 1 ? 6 : 2; c.beginPath(); c.arc(CPW / 2, CPH / 2 - 20, r, 0, Math.PI * 2); c.stroke(); });
     if (S) {                                                               // the VAL mark (val-shapes.json, as in booster.js)
-      var k = 220 / (MARK.x1 - MARK.x0), mx = (MARK.x0 + MARK.x1) / 2, my = (MARK.y0 + MARK.y1) / 2;
+      var k = MARK_W / (MARK.x1 - MARK.x0), mx = (MARK.x0 + MARK.x1) / 2, my = (MARK.y0 + MARK.y1) / 2;
       c.beginPath(); S.forEach(function (poly) { poly.forEach(function (p, i) { var X = CPW / 2 + (p[0] - mx) * k, Y = CPH / 2 - 20 + (p[1] - my) * k; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); }); c.closePath(); c.fill('evenodd');
     }
     c.textAlign = 'center'; c.font = '900 46px ' + FONT; spacing(c, '-1px'); c.fillText('VAL FX', CPW / 2, CPH - 150);
-    spacing(c, '6px'); fit(c, T.back, 600, CPW - 120, 17); c.fillText(T.back, CPW / 2, CPH - 110);
+    spacing(c, '3px'); fit(c, T.back, 700, CPW - 140, BACK_PX); c.fillText(T.back, CPW / 2, CPH - 110);
     cv.className = 'on';
   }
   var cvs = document.querySelectorAll('.c4-face canvas'), font = document.fonts && document.fonts.load ? document.fonts.load('900 44px "BDO Grotesk Variable"').catch(function () {}) : Promise.resolve();
