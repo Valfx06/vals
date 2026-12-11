@@ -20,6 +20,7 @@
 <meta name="twitter:description" content="Sports Graphic Designer — Crafting the Future of Sport Design">
 <meta name="twitter:image" content="/medias/fichiers/NmPkyCmCKwvXQy9nSz5wzuS4C4.png">
 <link rel="preload" href="/medias/fichiers/FcybOZJ2ipUdK2dQmwN3gFVAvuk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/medias/images/dKVYDbgBAWAXQ9AaQfrTVFWnJM.png.sd2048.webp" as="image">
 
 <!-- VAL FX, the "page not found" page (shown for any address that does not exist), written by hand.
      The idea: "this page is offside". Across the screen, 4 [card] 4: the zero is the missing card of the collection,
@@ -74,27 +75,20 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
 .c4-tilt{will-change:transform}
 .c4-flip{transition:transform 1s cubic-bezier(.2,.85,.25,1)}
 .c4.flipped .c4-flip{transform:rotateY(180deg)}
-.c4-face{position:absolute;top:0;left:0;width:100%;height:100%;display:block;border-radius:calc(var(--cw) * .055);overflow:hidden;background:#0d0d0d;-webkit-backface-visibility:hidden;backface-visibility:hidden;
-  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 calc(var(--ch) * .07) calc(var(--ch) * .16) rgba(0,0,0,.75)}
+.c4-face{position:absolute;top:0;left:0;width:100%;height:100%;display:block;border-radius:5.2%/3.7%;background:#0d0d0d;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  box-shadow:0 50px 90px -24px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.14),0 0 60px rgba(255,255,255,.08)}
 .c4-back{transform:rotateY(180deg)}
-/* the front: the photo, darker at the top and bottom, a thin frame, VAL and #404 above, the name and the series below */
-.c4-photo{position:absolute;top:0;left:0;width:100%;height:100%;display:block;object-fit:cover;object-position:52% 40%;filter:grayscale(1) contrast(1.08)}
-.c4-shade{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.35) 34%,rgba(0,0,0,0) 56%),linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0) 24%)}
-.c4-frame{position:absolute;top:calc(var(--cw) * .045);right:calc(var(--cw) * .045);bottom:calc(var(--cw) * .045);left:calc(var(--cw) * .045);border:1px solid rgba(255,255,255,.32);border-radius:calc(var(--cw) * .03);pointer-events:none}
-.c4-top{position:absolute;top:calc(var(--cw) * .09);left:calc(var(--cw) * .09);right:calc(var(--cw) * .09);display:flex;justify-content:space-between;align-items:flex-start;font-size:calc(var(--cw) * .062);line-height:1;letter-spacing:-.02em}
-.c4-logo{display:block;width:auto;height:calc(var(--cw) * .13);filter:url(#p4-cut)}   /* the logo's faint veil around the letters is cut away (the foil would light it up into a grey square) */
-.c4-bottom{position:absolute;left:calc(var(--cw) * .09);right:calc(var(--cw) * .09);bottom:calc(var(--cw) * .085);display:block;text-align:left}
-.c4-name{display:block;font-size:calc(var(--cw) * .165);line-height:.86;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap}
-.c4-line{display:flex;justify-content:space-between;margin-top:calc(var(--cw) * .05);padding-top:calc(var(--cw) * .035);border-top:1px solid rgba(255,255,255,.4);font-size:calc(var(--cw) * .048);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
-.c4-line i{font-style:normal}
-/* the back: black, fine lines, the VAL logo */
-.c4-back{background-color:#0a0a0a;background-image:radial-gradient(circle at 50% 40%,rgba(255,255,255,.13),rgba(255,255,255,0) 58%),repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0,rgba(255,255,255,.05) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 10px)}
-.c4-big{position:absolute;left:50%;top:40%;width:44%;height:auto;transform:translate(-50%,-50%);filter:url(#p4-cut)}
-.c4-miss{display:block;font-size:calc(var(--cw) * .1);line-height:.9;letter-spacing:-.045em;text-transform:uppercase}
-/* the foil: silver bands and a glint that follow the hand (--mx, --my, set by the script) */
-.c4-holo{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.3;mix-blend-mode:color-dodge;pointer-events:none;
-  background:repeating-linear-gradient(110deg,#5f6a77 0%,#c9d6e3 6%,#8f86a8 12%,#9fc4c1 18%,#5f6a77 24%);background-size:300% 300%;background-position:var(--mx,50%) var(--my,50%)}
-.c4-glare{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.85;mix-blend-mode:overlay;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),rgba(255,255,255,0) 55%)}
+/* each face is drawn like the cards of the collection (the same drawing as booster.js): the picture to the edges, the
+   number, the glass panel with the words, the silver frame; the back in silver with the VAL mark */
+.c4-face canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block;border-radius:inherit;opacity:0;transition:opacity .4s ease}
+.c4-face canvas.on{opacity:1}
+/* the lights of the collection's cards (portfolio.js): a thin band of light across the card, a soft glow where the hand
+   is, and the edge catching the light near it; --hx/--hy and --gx/--gy are set by the script */
+.c4-face .h{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.05) 46%,rgba(255,255,255,.16) 49.6%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.16) 50.4%,rgba(255,255,255,.05) 54%,rgba(255,255,255,0) 60%);background-size:300% 300%;background-position:var(--hx,50%) var(--hy,50%)}
+.c4-face .g{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.1),rgba(255,255,255,0) 38%)}
+.c4-face:after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;box-sizing:border-box;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.95),rgba(255,255,255,0) 32%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* under the card, until it has been turned once */
 .c4-hint{position:absolute;left:50%;top:100%;margin-top:22px;transform:translateX(-50%);font-size:13px;line-height:1;letter-spacing:-.02em;color:rgba(255,255,255,.45);white-space:nowrap}
 .c4-hint span{display:block;transition:opacity .5s}
@@ -158,7 +152,6 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
 <body>
 <div id="main">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="p4-cut"><feComponentTransfer><feFuncA type="linear" slope="1.08" intercept="-.08"/></feComponentTransfer></filter></svg>
 <section class="p4">
   <div class="p4-meta"><span>(404)</span><span class="c" data-fr="Page introuvable">Page not found</span><span>© 2026</span></div>
 
@@ -167,20 +160,8 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
     <div class="c4-wrap">
       <button class="c4" type="button" aria-pressed="false" aria-label="Turn the card over" data-fr-al="Retourner la carte">
         <span class="c4-in"><span class="c4-tilt"><span class="c4-flip">
-          <span class="c4-face c4-front">
-            <img class="c4-photo" src="/medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.sd1024.webp" srcset="/medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.sd1024.webp 1024w, /medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.sd2048.webp 2048w" sizes="(max-width: 809.98px) 420px, 760px" alt="">
-            <span class="c4-shade"></span>
-            <span class="c4-frame"></span>
-            <span class="c4-top"><img class="c4-logo" src="/scripts/val-logo.png" alt=""><b>#404</b></span>
-            <span class="c4-bottom"><b class="c4-name" data-fr="Hors-jeu">Offside</b><span class="c4-line"><i data-fr="Série 01">Series 01</i><i>404/06</i></span></span>
-            <span class="c4-holo"></span><span class="c4-glare"></span>
-          </span>
-          <span class="c4-face c4-back">
-            <span class="c4-frame"></span>
-            <img class="c4-big" src="/scripts/val-logo.png" alt="">
-            <span class="c4-bottom"><b class="c4-miss" data-fr="Absente de<br>la collection">Not in the<br>collection</b><span class="c4-line"><i>VAL FX</i><i data-fr="Série 01">Series 01</i></span></span>
-            <span class="c4-holo"></span><span class="c4-glare"></span>
-          </span>
+          <span class="c4-face c4-front"><canvas width="720" height="1008"></canvas><i class="g"></i><i class="h"></i></span>
+          <span class="c4-face c4-back"><canvas width="720" height="1008"></canvas><i class="g"></i><i class="h"></i></span>
         </span></span></span>
       </button>
       <span class="c4-hint"><span data-fr="↻ Cliquez sur la carte" data-touch="↻ Tap the card" data-fr-touch="↻ Touchez la carte">↻ Click the card</span></span>
@@ -212,28 +193,94 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
   if (touch) document.querySelectorAll('[data-touch]').forEach(function (el) { el.innerHTML = el.getAttribute(fr ? 'data-fr-touch' : 'data-touch'); });
 })();
 
-/* the card: it turns over when clicked; it leans towards the mouse, its foil following, and the 4s move a little the
-   other way; with no mouse (phones) or a still one, it floats by itself. Nothing moves for visitors who ask for less motion. */
+/* the card's two faces, drawn as the cards of the collection are (booster.js, cardFace and backFace, silver finish):
+   the photo of the home page to the edges, VAL where a club's logo goes, its number, the glass panel with the words,
+   the silver frame; the back in silver, rings and the VAL mark */
 (function () {
-  var page = document.querySelector('.p4'), card = page.querySelector('.c4'), tilt = card.querySelector('.c4-tilt'), digits = page.querySelectorAll('.d4');
+  var CPW = 720, CPH = 1008, FONT = '"BDO Grotesk Variable","BDO Grotesk",Inter,Arial,sans-serif', fr = window.VFX_LANG === 'fr';
+  var PHOTO = '/medias/images/dKVYDbgBAWAXQ9AaQfrTVFWnJM.png.sd2048.webp', ZOOM = 1.16, PHOTO_Y = .3;   // the photo, how close, how high
+  var T = fr ? { num: '404/06', tag: 'HORS-JEU', name: 'PAGE INTROUVABLE', line: 'Sortie du terrain — absente de la collection', set: '2026', back: 'CARTE 404  ·  ABSENTE DE LA COLLECTION' }
+             : { num: '404/06', tag: 'OFFSIDE', name: 'PAGE NOT FOUND', line: 'Out of play — not in the collection', set: '2026', back: 'CARD 404  ·  NOT IN THE COLLECTION' };
+  var SILVER = [[0, '#fbfbfb'], [.22, '#9a9a9a'], [.42, '#ffffff'], [.58, '#6f6f6f'], [.78, '#e8e8e8'], [1, '#8a8a8a']], BACK = [[0, '#9c9ea3'], [.45, '#5e6065'], [.55, '#a9abb0'], [1, '#6a6c71']];
+  var LINE = 'rgba(255,255,255,.32)', MARK = { x0: 60.06, x1: 2671.14, y0: 87.97, y1: 2503.53 };
+  var rr = function (g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  var spacing = function (g, v) { try { g.letterSpacing = v; } catch (e) {} };
+  var fit = function (g, text, weight, maxW, maxPx) { g.font = weight + ' ' + maxPx + 'px ' + FONT; var w = g.measureText(text).width; g.font = weight + ' ' + (w > maxW ? maxPx * maxW / w : maxPx) + 'px ' + FONT; };
+  var metal = function (g, stops) { var gr = g.createLinearGradient(0, 0, CPW, CPH); stops.forEach(function (s) { gr.addColorStop(s[0], s[1]); }); return gr; };
+  var pill = function (g, x, y, w, h, fill, line, text, col, font) { g.fillStyle = fill; rr(g, x, y, w, h, h / 2); g.fill(); if (line) { g.strokeStyle = line; g.lineWidth = 1.5; g.stroke(); } g.fillStyle = col; g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x + w / 2, y + h / 2 + 1); };
+  var load = function (src) { return new Promise(function (r) { var i = new Image(); i.onload = function () { r(i); }; i.onerror = function () { r(null); }; i.src = src; }); };
+  var trim = function (im) {                                               // the VAL logo cut to its letters (its faint veil dropped)
+    if (!im) return null;
+    var c = document.createElement('canvas'), W = c.width = im.naturalWidth, H = c.height = im.naturalHeight, g = c.getContext('2d'); g.drawImage(im, 0, 0);
+    var d = g.getImageData(0, 0, W, H), px = d.data, x0 = W, y0 = H, x1 = 0, y1 = 0;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) { var i = (y * W + x) * 4 + 3; if (px[i] <= 20) { px[i] = 0; continue; } if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    g.putImageData(d, 0, 0); var t = document.createElement('canvas'); t.width = x1 - x0 + 2; t.height = y1 - y0 + 2; t.getContext('2d').drawImage(c, -x0, -y0); return t;
+  };
+  var size = function (cv) { var k = Math.max(1, Math.min(2, cv.parentNode.offsetWidth * (window.devicePixelRatio || 1) / CPW)); cv.width = Math.round(CPW * k); cv.height = Math.round(CPH * k); var g = cv.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); return g; };
+
+  function front(cv, im, logo) {
+    var c = size(cv);
+    c.save(); rr(c, 0, 0, CPW, CPH, 40); c.clip(); c.fillStyle = '#121214'; c.fillRect(0, 0, CPW, CPH);   // the photo to the edges
+    if (im) { try { c.filter = 'saturate(1.06) contrast(1.04)'; } catch (e) {} var s = Math.max(CPW / im.width, CPH / im.height) * 1.03 * ZOOM; c.drawImage(im, (CPW - im.width * s) / 2, (CPH - im.height * s) * PHOTO_Y - 30, im.width * s, im.height * s); try { c.filter = 'none'; } catch (e) {} }
+    c.restore();
+    var top = c.createLinearGradient(0, 0, 0, 260); top.addColorStop(0, 'rgba(0,0,0,.72)'); top.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = top; c.fillRect(0, 0, CPW, 260);
+    if (logo) { var mh = 130, s2 = Math.min(280 / logo.width, mh * .85 / logo.height, Math.sqrt(Math.pow(mh * .7, 2) / (logo.width * logo.height))); c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 18; c.drawImage(logo, 40, 116 - logo.height * s2 / 2, logo.width * s2, logo.height * s2); c.restore(); }
+    pill(c, CPW - 148, 40, 104, 44, 'rgba(0,0,0,.5)', LINE, T.num, '#fff', '800 21px ' + FONT);
+    var PY = CPH - 268, PH = 236;                                          // the glass panel
+    c.fillStyle = 'rgba(8,9,12,.66)'; rr(c, 30, PY, CPW - 60, PH, 24); c.fill(); c.strokeStyle = LINE; c.lineWidth = 1.5; c.stroke();
+    c.font = '700 13px ' + FONT; spacing(c, '4px'); var tw = c.measureText(T.tag).width + 34;
+    pill(c, 56, PY + 26, tw, 32, 'rgba(255,255,255,.08)', 'rgba(255,255,255,.4)', T.tag, '#fff', '700 13px ' + FONT);
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillStyle = '#fff'; spacing(c, '-1px'); fit(c, T.name, 900, CPW - 112, 44); c.fillText(T.name, 56, PY + 118);
+    c.fillStyle = 'rgba(255,255,255,.6)'; c.font = '500 17px ' + FONT; spacing(c, '0px'); c.fillText(T.line, 56, PY + 152);
+    c.fillStyle = LINE; c.fillRect(56, PY + 176, CPW - 112, 1.5);
+    c.fillStyle = 'rgba(255,255,255,.75)'; c.font = '700 13px ' + FONT; spacing(c, '3px'); c.fillText(T.set, 56, PY + 208);
+    c.strokeStyle = metal(c, SILVER); c.lineWidth = 12; rr(c, 6, 6, CPW - 12, CPH - 12, 36); c.stroke();   // the silver frame
+    cv.className = 'on';
+  }
+  function back(cv, S) {
+    var c = size(cv);
+    c.save(); rr(c, 0, 0, CPW, CPH, 40); c.clip(); c.fillStyle = metal(c, BACK); c.fillRect(0, 0, CPW, CPH); c.restore();
+    c.fillStyle = c.strokeStyle = '#f2f2f2';
+    c.lineWidth = 10; rr(c, 26, 26, CPW - 52, CPH - 52, 30); c.stroke(); c.lineWidth = 2; rr(c, 46, 46, CPW - 92, CPH - 92, 20); c.stroke();
+    [150, 200, 250].forEach(function (r, i) { c.lineWidth = i === 1 ? 6 : 2; c.beginPath(); c.arc(CPW / 2, CPH / 2 - 20, r, 0, Math.PI * 2); c.stroke(); });
+    if (S) {                                                               // the VAL mark (val-shapes.json, as in booster.js)
+      var k = 220 / (MARK.x1 - MARK.x0), mx = (MARK.x0 + MARK.x1) / 2, my = (MARK.y0 + MARK.y1) / 2;
+      c.beginPath(); S.forEach(function (poly) { poly.forEach(function (p, i) { var X = CPW / 2 + (p[0] - mx) * k, Y = CPH / 2 - 20 + (p[1] - my) * k; if (i) c.lineTo(X, Y); else c.moveTo(X, Y); }); }); c.closePath(); c.fill('evenodd');
+    }
+    c.textAlign = 'center'; c.font = '900 46px ' + FONT; spacing(c, '-1px'); c.fillText('VAL FX', CPW / 2, CPH - 150);
+    spacing(c, '6px'); fit(c, T.back, 600, CPW - 120, 17); c.fillText(T.back, CPW / 2, CPH - 110);
+    cv.className = 'on';
+  }
+  var cvs = document.querySelectorAll('.c4-face canvas'), font = document.fonts && document.fonts.load ? document.fonts.load('900 44px "BDO Grotesk Variable"').catch(function () {}) : Promise.resolve();
+  var shapes = fetch('/scripts/val-shapes.json').then(function (r) { return r.json(); }).catch(function () { return null; });
+  Promise.all([font, shapes]).then(function (r) { back(cvs[1], r[1]); });
+  Promise.all([font, load(PHOTO), load('/scripts/val-logo.png')]).then(function (r) { front(cvs[0], r[1], trim(r[2])); });
+})();
+
+/* the card: it turns over when clicked; it leans towards the mouse as the cards of the collection do (the same angles,
+   the same lights), and the 4s move a little the other way; with no mouse (phones) or a still one, it sways by itself.
+   Nothing moves for visitors who ask for less motion. */
+(function () {
+  var page = document.querySelector('.p4'), card = page.querySelector('.c4'), wrap = page.querySelector('.c4-wrap'), tilt = card.querySelector('.c4-tilt'), digits = page.querySelectorAll('.d4');
   card.addEventListener('click', function () {
     var on = !card.classList.contains('flipped');
     card.classList.toggle('flipped', on); card.setAttribute('aria-pressed', on ? 'true' : 'false'); page.classList.add('played');
   });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var tx = 0, ty = 0, x = 0, y = 0, last = -1e9, t0 = performance.now();
+  var mx = .5, my = .5, x = .5, y = .5, last = -1e9, t0 = performance.now(), cl = function (v) { return Math.max(-.25, Math.min(1.25, v)); };
   addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch') return;
-    tx = Math.max(-1, Math.min(1, e.clientX / innerWidth * 2 - 1)); ty = Math.max(-1, Math.min(1, e.clientY / innerHeight * 2 - 1)); last = performance.now();
+    var r = wrap.getBoundingClientRect(); mx = cl((e.clientX - r.left) / r.width); my = cl((e.clientY - r.top) / r.height); last = performance.now();   // where the hand is, across the card (0 to 1)
   }, { passive: true });
   document.documentElement.addEventListener('mouseleave', function () { last = -1e9; });
   function frame(now) {
     var k = (now - t0) / 1000, idle = now - last > 2500;
-    var gx = idle ? Math.sin(k * .9) * .45 : tx, gy = idle ? Math.sin(k * .6 + 1) * .3 : ty;
-    x += (gx - x) * .07; y += (gy - y) * .07;
-    tilt.style.transform = 'translateY(' + (Math.sin(k * 1.2) * 6).toFixed(2) + 'px) rotateY(' + (x * 20).toFixed(2) + 'deg) rotateX(' + (-y * 15).toFixed(2) + 'deg)';
-    card.style.setProperty('--mx', (50 + x * 50).toFixed(1) + '%'); card.style.setProperty('--my', (50 + y * 50).toFixed(1) + '%');
-    for (var i = 0; i < digits.length; i++) digits[i].style.transform = 'translate3d(' + (-x * 14).toFixed(1) + 'px,' + (-y * 10).toFixed(1) + 'px,0)';
+    var gx = idle ? .5 + Math.sin(k * .9) * .32 : mx, gy = idle ? .5 + Math.sin(k * .6 + 1) * .24 : my;
+    x += (gx - x) * .08; y += (gy - y) * .08;
+    tilt.style.transform = 'translateY(' + (Math.sin(k * 1.2) * 6).toFixed(2) + 'px) rotateY(' + ((x - .5) * 22).toFixed(2) + 'deg) rotateX(' + ((.5 - y) * 18).toFixed(2) + 'deg)';
+    var px = (Math.max(0, Math.min(1, x)) * 100).toFixed(1) + '%', py = (Math.max(0, Math.min(1, y)) * 100).toFixed(1) + '%';
+    card.style.setProperty('--hx', px); card.style.setProperty('--hy', py); card.style.setProperty('--gx', px); card.style.setProperty('--gy', py);
+    for (var i = 0; i < digits.length; i++) digits[i].style.transform = 'translate3d(' + (-(x - .5) * 28).toFixed(1) + 'px,' + (-(y - .5) * 20).toFixed(1) + 'px,0)';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
