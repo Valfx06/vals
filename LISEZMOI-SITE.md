@@ -134,3 +134,12 @@ Compare deux versions du site, image par image, sur ordinateur, tablette et tél
 - **Le cadre `#main{overflow:clip}`** des pages réécrites coupe le biseau animé du pied de page (`nav.js`). Sans lui, la page s'allonge de 350 à 530 px en haut de page, et cet espace disparaît en arrivant en bas.
 - **`scripts/logo-noir.js`** met en noir le logo d'un client (sur la fiche de la carte, page À propos). Elle sert aussi aux cartes de la page Projets. C'est la même fonction que dans `site3d.js`, qui garde sa propre copie pour l'accueil.
 - **`scripts/faq.js`** n'est plus chargé par aucune page. Il garde le bloc de l'interview (la FAQ avec la vidéo YouTube), éteint pour l'instant, qui doit aller dans la page À propos. L'ancien `scripts/contact.js`, qui ne servait qu'à la page Contact de Framer, est dans les archives.
+
+## Référencement (SEO) et icônes
+
+- **Langue :** le site s'ouvre en **français par défaut** (c'est ce que Google lit). L'anglais ne s'affiche que si le visiteur clique sur EN, et ce choix est gardé dans son navigateur. Réglage dans `scripts/lang.js` (`let lang = 'fr'`).
+- **En-tête de chaque page** (`<title>`, description, canonical, aperçus Open Graph/Twitter, icônes) : tout est entre `<title>` et la fin du bloc `<!-- seo: ... -->`. Les textes sont en français et reprennent « Valentin Michaut », « VAL FX » et « graphiste sportif ».
+- **Fiche d'identité Google (JSON-LD)** : sur l'accueil (WebSite + Person avec Instagram et LinkedIn en `sameAs`), sur À propos (ProfilePage) et sur chaque projet (CreativeWork + fil d'Ariane). Un nouveau réseau social se rajoute dans `sameAs`.
+- **Titres cachés** (`h1.vfx-sr`) : sur l'accueil, À propos et Projets, qui n'avaient pas de titre principal. Ils sont lus par Google et les lecteurs d'écran, pas affichés.
+- **Icônes** : `favicon.ico` (16/32/48), `icons/` (96, 192, 512, apple-touch-icon 180) et `site.webmanifest`, toutes tirées du logo VAL chromé. L'ancienne icône est dans `_archives-site-valfx/favicon-avant-seo/`.
+- **`sitemap.xml` et `robots.txt`** : la 404 n'est plus dans le plan du site et elle est en `noindex`. Un nouveau projet = une ligne de plus dans `sitemap.xml`.

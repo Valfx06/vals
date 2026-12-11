@@ -1,13 +1,13 @@
 /* VAL FX: French / English (prototype).
-   The site is written in English. In French, every text of the page that has a translation below is swapped as it
+   The site is written in English but opens in French by default (what Google reads); English only when chosen. In French, every text of the page that has a translation below is swapped as it
    appears (the site's own texts and ours), and our scripts ask VFXT(text) for the sentences they cut into words or
    letters. The choice is kept in the browser (localStorage). An "EN / FR" switch sits in the top bar and on the intro.
    During the intro the page switches in place; once in the site, switching reloads the page in the other language. */
 (() => {
   if (window.VFXT) return;
   const KEY = 'vfx-lang';
-  let lang = 'en';
-  try { lang = localStorage.getItem(KEY) === 'fr' ? 'fr' : 'en'; } catch (e) {}
+  let lang = 'fr';
+  try { lang = localStorage.getItem(KEY) === 'en' ? 'en' : 'fr'; } catch (e) {}
   window.VFX_LANG = lang;
   document.documentElement.lang = lang;
 
