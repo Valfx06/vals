@@ -158,7 +158,8 @@
   window.VFXBlackLogo = blackLogo;                                       // the other pages use it too
 
   function buildStory(services, life) {
-    const about = [...document.querySelectorAll('#main [data-framer-name="About"]')].find(e => e.getBoundingClientRect().height > 600);
+    const about = [...document.querySelectorAll('#main [data-framer-name="About"]')].find(e => e.getBoundingClientRect().height > 600)
+      || (document.getElementById('vh-list') && document.getElementById('about'));   // the home page written by hand: only the white bar
     if (!about) return null;
     // out: the posters + Pre/Post/Results block (the bar and title above them stay: the hero-to-white transition hangs on them)
     [...about.children].forEach(c => { if (/^(Bottom|Phone)$/.test(c.getAttribute('data-framer-name') || '')) c.style.display = 'none'; });
@@ -231,7 +232,7 @@
     const top = about.querySelector('[data-framer-name="Top"]'); if (top) [...top.children].slice(1).forEach(c => (c.style.display = 'none'));   // (theirs, or ours from nav.js)
     about.after(story);
     // everything between this section and the black one goes (logo strip, portfolio block): the ball shows the projects
-    for (let e = story.nextElementSibling; e && e !== services && !e.contains(services); e = e.nextElementSibling) e.style.display = 'none';
+    if (services) for (let e = story.nextElementSibling; e && e !== services && !e.contains(services); e = e.nextElementSibling) e.style.display = 'none';
 
     const logoEls = [...story.querySelectorAll('.vs-logo')];
 
@@ -349,8 +350,10 @@
       const portfolio = big('Portfolio'), services = big('Services');
       return { portfolio, services, after: services && services.nextElementSibling };
     };
-    let el = find();
-    if (!el.portfolio || !el.services) return null;
+    // the home page written by hand has no Framer sections: its projects are listed in the page itself (#vh-list)
+    const list = document.getElementById('vh-list');
+    let el = list ? { portfolio: null, services: null, after: null } : find();
+    if (!list && (!el.portfolio || !el.services)) return null;
     const prepare = () => {
       const cards = el.portfolio && el.portfolio.querySelector('[data-framer-name="Middle"]');
       if (cards) cards.style.visibility = 'hidden';                          // the pack shows the projects instead
@@ -358,14 +361,19 @@
       for (let e = el.after; e; e = e.nextElementSibling) { const cs = getComputedStyle(e); if (cs.position === 'static') e.style.position = 'relative'; if (cs.zIndex === 'auto' || +cs.zIndex < 2) e.style.zIndex = '2'; }
     };
     const img = (e, name) => { const i = (name && e.querySelector(`[data-framer-name="${name}"] img`)) || e.querySelector('img'); if (!i || !i.getAttribute('src')) return null; const u = new URL(i.getAttribute('src'), location.href); u.search = '?scale-down-to=1024'; return u.href; };
-    const projects = [...el.portfolio.querySelectorAll('[data-framer-name="Project"]')].map(e => {
-      const a = e.closest('a') || e.querySelector('a'), t = [...e.querySelectorAll('p,h1,h2,h3,h4,h5,h6')].map(x => x.textContent.trim()).filter(Boolean);
-      const [name, sub] = (t[0] || '').split(/\s+-\s+/);
-      return { href: a && a.href, title: name || '', sub: sub || t[1] || '', bg: img(e, 'BG Image'), hover: img(e, 'Inner Image') };
-    }).filter(p => p.href && p.bg);
-    const all = [...el.portfolio.querySelectorAll('a')].find(a => /work\/portfolio\/?$/.test(a.getAttribute('href') || ''));
-    if (all) projects.push({ href: all.href, title: 'See all', sub: (all.textContent.match(/\(\d+\)/) || [''])[0] + ' projects', bg: img(all), hover: null, all: true });
-    prepare();
+    const abs = u => (u ? new URL(u, location.href).href : null);
+    let projects;
+    if (list) projects = [...list.querySelectorAll('li[data-href]')].map(li => Object.assign({ href: abs(li.dataset.href), title: li.dataset.title || '', sub: li.dataset.sub || '', bg: abs(li.dataset.bg), hover: abs(li.dataset.hover) }, li.hasAttribute('data-all') ? { all: true } : {}));
+    else {
+      projects = [...el.portfolio.querySelectorAll('[data-framer-name="Project"]')].map(e => {
+        const a = e.closest('a') || e.querySelector('a'), t = [...e.querySelectorAll('p,h1,h2,h3,h4,h5,h6')].map(x => x.textContent.trim()).filter(Boolean);
+        const [name, sub] = (t[0] || '').split(/\s+-\s+/);
+        return { href: a && a.href, title: name || '', sub: sub || t[1] || '', bg: img(e, 'BG Image'), hover: img(e, 'Inner Image') };
+      }).filter(p => p.href && p.bg);
+      const all = [...el.portfolio.querySelectorAll('a')].find(a => /work\/portfolio\/?$/.test(a.getAttribute('href') || ''));
+      if (all) projects.push({ href: all.href, title: 'See all', sub: (all.textContent.match(/\(\d+\)/) || [''])[0] + ' projects', bg: img(all), hover: null, all: true });
+      prepare();
+    }
     const story = buildStory(el.services, life);
     if (!story) return null;
     // everything after the ball scene (tail.js): the ball then descends through its new black services section
@@ -422,7 +430,7 @@
       if (story) story.remove();
       if (tail) tail.remove();
     };
-    unmount.alive = () => story.isConnected && el.services.isConnected;
+    unmount.alive = () => story.isConnected && (!el.services || el.services.isConnected);
     return unmount;
   }
 

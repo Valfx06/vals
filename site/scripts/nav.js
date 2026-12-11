@@ -35,7 +35,8 @@
     if (!theirs) { location.href = path; return; }
     theirs.click();
     // the site's own link may do nothing (on phones its menu is closed): then the page is simply loaded
-    setTimeout(() => { if ((location.pathname.replace(/\/$/, '') || '/') !== path) location.href = path; }, 450);
+    const late = setTimeout(() => { if ((location.pathname.replace(/\/$/, '') || '/') !== path) location.href = path; }, 450);
+    addEventListener('pagehide', () => clearTimeout(late), { once: true });   // the page was left: kept in the browser's back cache, the wait must not go off when it comes back (the back arrow led straight back to the page)
   };
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]');

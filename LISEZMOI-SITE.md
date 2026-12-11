@@ -17,7 +17,7 @@ Ce dossier contient tout le site. Framer n'est plus utilisé, et il n'y a **rien
 
 | Fichier / dossier | Adresse | Contenu |
 |---|---|---|
-| `index.html` | `/` | L'accueil, avec l'intro 3D |
+| `index.html` | `/` | L'accueil, avec l'intro 3D, écrite à la main (voir plus bas) |
 | `about.html` | `/about` | À propos, écrite à la main (voir plus bas) |
 | `contact.html` | `/contact` | Contact, écrite à la main (voir plus bas) |
 | `404.html` | toute autre adresse | Page introuvable, écrite à la main |
@@ -38,9 +38,7 @@ Ce dossier contient tout le site. Framer n'est plus utilisé, et il n'y a **rien
 
 **Ajouter une page** : crée le fichier `.html` à l'endroit de son adresse. Par exemple, `site/work/portfolio/nouveau.html` sera affiché à l'adresse `/work/portfolio/nouveau`.
 
-**Pages écrites à la main et pages Framer.** Les pages projets, Contact, À propos, Projets et 404 sont écrites à la main. Pour les pages projets, Contact et 404, tout ce qu'elles montrent est dans leur fichier `.html`, ce qui les rend faciles à modifier. Les pages À propos et Projets donnent seulement la place, et des scripts construisent ce qu'on voit (voir plus bas).
-
-Seule la page d'accueil (`index.html`) vient encore de l'export Framer. Elle contient beaucoup d'anciens blocs cachés, et ce qu'elle montre est construit par les scripts. Elle sera réécrite à son tour, sans changement visible. Chaque ancienne version va dans les archives (`pages-framer/`).
+**Toutes les pages sont écrites à la main.** Il ne reste plus rien de l'export Framer. Pour les pages projets, Contact et 404, tout ce qu'elles montrent est dans leur fichier `.html`, ce qui les rend faciles à modifier. Les pages À propos et Projets donnent seulement la place, et des scripts construisent ce qu'on voit. L'accueil est entre les deux (voir plus bas). Les anciennes pages Framer sont dans les archives (`pages-framer/`).
 
 **Modifier un texte de la page Contact** : dans `contact.html`, le texte anglais est entre les balises. La version française est dans `data-fr="…"`, juste à côté. Pour le texte gris d'un champ vide, l'anglais est dans `placeholder="…"` et le français dans `data-fr-ph="…"`.
 
@@ -55,6 +53,13 @@ La page reste noire tant que la carte n'est pas prête, puis elle apparaît d'un
 - `scripts/booster.js` dessine les cartes de la collection. Chaque projet y est décrit dans `PROJ`, en haut du fichier : son nom, ses couleurs, son image et sa page.
 La liste cachée `#vp-list` donne l'adresse de la page des projets qui n'ont pas de `page` dans `PROJ` (RB Leipzig, Panam All Starz, Palms Bet, Matchday). Pour ajouter un projet, le plus simple est de lui donner un `page` dans `PROJ`.
 Après un clic sur une carte, la flèche retour du navigateur ramène la page Projets à l'endroit où on l'avait quittée.
+
+**La page d'accueil** (`index.html`) contient le haut de la page : la photo, « Sports Graphic Designer », « Explore Now », les petits textes du bas, le grand « VAL FX » (une image), les croix, et le début du bloc blanc « (About Us) ». Les textes anglais sont dans le fichier ; leur traduction est dans `lang.js`, comme avant. Les scripts construisent le reste :
+- `scripts/site3d.js` fait apparaître les lettres de « VAL FX » à l'arrivée, puis montre le bloc du haut. Il construit aussi toute la suite de la page sous « (About Us) », avec le booster ;
+- `scripts/tail.js` ajoute les avis et la scène 360 ;
+- `scripts/intro.js` fait l'intro 3D, qui montre l'accueil dans l'écran du milieu.
+Les projets du booster et des avis viennent de la liste cachée `#vh-list`, en bas du fichier : pour chacun, sa page, son numéro, son nom, son image et l'image au survol. L'entrée qui porte `data-all` est la carte « See all ».
+L'animation d'arrivée de la photo et des textes est un petit script placé juste après la page. Il reprend exactement les durées et les mouvements de Framer. Les noms `data-framer-name` (Hero, Top, Services, Place Your Logo Here, About) sont gardés exprès, car les scripts s'en servent pour trouver les blocs.
 
 **La page 404** (`404.html`) reste en anglais dans les deux langues, comme avant ; seuls la barre du haut et le pied de page changent de langue. Ses textes (« 404 Error », « Back To Home », « #404 », « © 2026 ») sont directement dans le fichier, et sa photo dans la balise `<img>`. Sur téléphone, le titre devient « 404 » et l'année est cachée. Tous ses chemins commencent par `/`, parce qu'elle peut s'afficher à n'importe quelle profondeur d'adresse.
 
@@ -121,7 +126,7 @@ Compare deux versions du site, image par image, sur ordinateur, tablette et tél
 - **Les archives** sont à côté de ce dossier, dans `../_archives-site-valfx/` : les fichiers que le site n'utilise pas, les JPEG d'origine (avant allègement) et les anciens outils Cloudflare. Elles ne vont jamais sur GitHub. Leur fichier `LISEZMOI.md` explique leur contenu.
 - **Les dossiers en `.nosync`** ne sont pas envoyés sur iCloud, c'est volontaire. Si `outils/node_modules.nosync` disparaît, réinstalle les outils avec `cd outils && npm install`.
 - **Le formulaire de contact** passe par Web3Forms. La boutique Etsy est lue depuis son flux public, par les fonctions du dossier `api/`.
-- **La police sur les pages principales** est déclarée avec une seule graisse, comme le faisait Framer : tous les textes y sont dessinés avec la même épaisseur. Sur les pages projets, en revanche, chaque graisse est la vraie. Les pages Contact, À propos, Projets et 404 réécrites gardent la règle Framer pour ne rien changer à l'écran.
+- **La police sur les pages principales** est déclarée avec une seule graisse, comme le faisait Framer : tous les textes y sont dessinés avec la même épaisseur. Sur les pages projets, en revanche, chaque graisse est la vraie. Les pages Contact, À propos, Projets, 404 et l'accueil gardent la règle Framer pour ne rien changer à l'écran.
 - **Le cadre `#main{overflow:clip}`** des pages réécrites coupe le biseau animé du pied de page (`nav.js`). Sans lui, la page s'allonge de 350 à 530 px en haut de page, et cet espace disparaît en arrivant en bas.
-- **`scripts/logo-noir.js`** met en noir le logo d'un client (sur la fiche de la carte, page À propos). Elle sert aussi aux cartes de la page Projets. C'est la même fonction que dans `site3d.js`, qui la garde pour l'accueil. Quand l'accueil sera réécrit, il pourra utiliser ce fichier, et la copie de `site3d.js` pourra partir.
-- **`scripts/contact.js`** ne sert plus qu'à l'ancienne page Contact Framer, au cas où un navigateur l'aurait encore en mémoire. On pourra le ranger dans les archives quand toutes les pages seront réécrites.
+- **`scripts/logo-noir.js`** met en noir le logo d'un client (sur la fiche de la carte, page À propos). Elle sert aussi aux cartes de la page Projets. C'est la même fonction que dans `site3d.js`, qui garde sa propre copie pour l'accueil.
+- **`scripts/faq.js`** n'est plus chargé par aucune page. Il garde le bloc de l'interview (la FAQ avec la vidéo YouTube), éteint pour l'instant, qui doit aller dans la page À propos. L'ancien `scripts/contact.js`, qui ne servait qu'à la page Contact de Framer, est dans les archives.
