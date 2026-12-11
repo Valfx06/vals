@@ -21,10 +21,13 @@
 <meta name="twitter:image" content="/medias/fichiers/NmPkyCmCKwvXQy9nSz5wzuS4C4.png">
 <link rel="preload" href="/medias/fichiers/FcybOZJ2ipUdK2dQmwN3gFVAvuk.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- VAL FX, the "page not found" page (shown for any address that does not exist), written by hand
-     (it used to be an export of the Framer site). Every path starts with "/": the page can be shown at any depth. -->
+<!-- VAL FX, the "page not found" page (shown for any address that does not exist), written by hand.
+     The idea: "this page is offside". Across the screen, 4 [card] 4: the zero is the missing card of the collection,
+     a foil trading card that leans with the mouse (on phones it floats by itself) and turns over when clicked.
+     Texts are in English; data-fr holds the French text (swapped by the small script at the bottom).
+     Every path starts with "/": the page can be shown at any depth of address. -->
 <style>
-/* the font, declared as on the other main pages: one weight only; the texts below pick theirs with font-variation-settings */
+/* the font, declared as on the other main pages: one weight only */
 @font-face{font-family:"BDO Grotesk Variable";src:url("/medias/fichiers/FcybOZJ2ipUdK2dQmwN3gFVAvuk.woff2");font-style:normal;font-weight:1000}
 
 /* page basics, the same as on the other main pages */
@@ -42,48 +45,107 @@ html.lenis{height:auto}
 .lenis.lenis-scrolling iframe{pointer-events:none}
 img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 
-/* the first screen: room for the top bar, then the photo block (photo, title, link, and a line under it) */
-.n4{position:relative;z-index:1;height:100vh;padding:24px;display:flex;flex-direction:column;align-items:center;gap:70px;background:#000;overflow:hidden;overflow:clip;
-  font-family:"BDO Grotesk Variable",sans-serif;font-weight:1000;font-variation-settings:"wght" 500;color:#fff}
-.n4-space{flex:none;width:100%;height:70px}
-.n4-box{position:relative;flex:none;width:100%;max-width:924px;height:66%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;overflow:hidden;overflow:clip;will-change:transform}
-.n4-photo{position:relative;flex:1 0 0;height:1px;width:100%;border-radius:5px;overflow:hidden;overflow:clip;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
-.n4-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit}
-.n4-row{position:relative;flex:none;width:100%;display:flex;justify-content:center;align-items:center;gap:30px;overflow:hidden;overflow:clip}
-/* the small crosses on each side of the title: two bars drawn in "difference", so they stay visible on light and dark */
-.n4-marks{flex:none;display:flex;flex-direction:column;align-items:center;gap:120px}
-.n4-marks i{position:relative;width:16px;height:16px}
-.n4-marks i::before,.n4-marks i::after{content:"";position:absolute;top:0;left:7px;width:2px;height:16px;background:#d1e1e8;mix-blend-mode:difference}
-.n4-marks i::after{transform:rotate(90deg)}
-.n4 h2{position:relative;flex:none;font:inherit;font-size:100px;line-height:100px;letter-spacing:-3px;white-space:pre}
-.n4 h2 .m{display:none}
-/* the link: its text and a small corner arrow, the line underneath */
-.n4-back{position:relative;flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:#fff;text-decoration:none;cursor:pointer;overflow:hidden;overflow:clip}
-.n4-back span{display:flex;align-items:flex-start;gap:144px;font-size:16px;line-height:20.2px;letter-spacing:-.5px;white-space:pre}
-.n4-back span::after{content:"";flex:none;box-sizing:border-box;width:8px;height:8px;border-top:1px solid #fff;border-right:1px solid #fff}
-.n4-back::after{content:"";align-self:stretch;height:1px;background:#fff}
-/* under the photo: #404 on the left, the year on the right */
-.n4-foot{position:relative;flex:none;width:100%;min-height:33px;padding:0 30px;display:flex;justify-content:space-between;align-items:flex-start}
-.n4-foot p{font-size:12px;line-height:16.2px;letter-spacing:-.5px;white-space:pre}
-/* arriving: the block rises and appears, with the same spring as before */
+/* the screen's height: on phones, the part left between the browser's bars */
+:root{--vh:1vh}
+@supports (height:100svh){:root{--vh:1svh}}
+
+/* the first screen: the label row under the top bar, 4 [card] 4, then the sentence and the way back.
+   --F is the size of the 4s, --ch and --cw the card's height and width, --gap the room between them */
+.p4{position:relative;z-index:1;display:flex;flex-direction:column;height:calc(var(--vh) * 100);min-height:620px;padding:84px 24px 28px;background:#000;color:#fff;overflow:hidden;overflow:clip;
+  font-family:"BDO Grotesk Variable",sans-serif;font-weight:1000;letter-spacing:-.03em;
+  --F:max(160px,min(calc((100vw - 48px) / 2.06),calc((var(--vh) * 100 - 330px) / .82)));--ch:calc(var(--F) * .8);--cw:calc(var(--ch) * .714);--gap:calc(var(--F) * .045)}
+/* a soft light behind the card, as on a stage */
+.p4::before{content:"";position:absolute;left:50%;top:50%;width:130vmax;height:130vmax;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.075),rgba(255,255,255,0) 62%);pointer-events:none}
+
+/* the label row: (404) · Page not found · © 2026, a thin line above */
+.p4-meta{position:relative;flex:none;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.p4-meta .c{position:absolute;left:50%;transform:translateX(-50%)}
+
+/* 4 [card] 4 */
+.p4-row{position:relative;flex:1 1 auto;min-height:0;display:flex;justify-content:center;align-items:center}
+.d4{position:relative;z-index:1;flex:none;display:block;font-size:var(--F);line-height:.73;height:.73em;letter-spacing:0;will-change:transform}
+.d4-a{position:relative;top:.055em;display:block}   /* the 4's top sits on the top of its box */
+
+/* the card: .c4-in arrives, .c4-tilt leans (script), .c4-flip turns over (click) */
+.c4-wrap{position:relative;z-index:2;flex:none;margin:0 var(--gap);perspective:calc(var(--ch) * 3.2)}
+.c4{all:unset;position:relative;display:block;width:var(--cw);height:var(--ch);cursor:pointer;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d}
+.c4:focus-visible{outline:1px solid rgba(255,255,255,.7);outline-offset:10px;border-radius:calc(var(--cw) * .06)}
+.c4-in,.c4-tilt,.c4-flip{position:absolute;top:0;left:0;width:100%;height:100%;display:block;transform-style:preserve-3d}
+.c4-tilt{will-change:transform}
+.c4-flip{transition:transform 1s cubic-bezier(.2,.85,.25,1)}
+.c4.flipped .c4-flip{transform:rotateY(180deg)}
+.c4-face{position:absolute;top:0;left:0;width:100%;height:100%;display:block;border-radius:calc(var(--cw) * .055);overflow:hidden;background:#0d0d0d;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 calc(var(--ch) * .07) calc(var(--ch) * .16) rgba(0,0,0,.75)}
+.c4-back{transform:rotateY(180deg)}
+/* the front: the photo, darker at the top and bottom, a thin frame, VAL and #404 above, the name and the series below */
+.c4-photo{position:absolute;top:0;left:0;width:100%;height:100%;display:block;object-fit:cover;object-position:52% 40%;filter:grayscale(1) contrast(1.08)}
+.c4-shade{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.35) 34%,rgba(0,0,0,0) 56%),linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,0) 24%)}
+.c4-frame{position:absolute;top:calc(var(--cw) * .045);right:calc(var(--cw) * .045);bottom:calc(var(--cw) * .045);left:calc(var(--cw) * .045);border:1px solid rgba(255,255,255,.32);border-radius:calc(var(--cw) * .03);pointer-events:none}
+.c4-top{position:absolute;top:calc(var(--cw) * .09);left:calc(var(--cw) * .09);right:calc(var(--cw) * .09);display:flex;justify-content:space-between;align-items:flex-start;font-size:calc(var(--cw) * .062);line-height:1;letter-spacing:-.02em}
+.c4-logo{display:block;width:auto;height:calc(var(--cw) * .13);filter:url(#p4-cut)}   /* the logo's faint veil around the letters is cut away (the foil would light it up into a grey square) */
+.c4-bottom{position:absolute;left:calc(var(--cw) * .09);right:calc(var(--cw) * .09);bottom:calc(var(--cw) * .085);display:block;text-align:left}
+.c4-name{display:block;font-size:calc(var(--cw) * .165);line-height:.86;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap}
+.c4-line{display:flex;justify-content:space-between;margin-top:calc(var(--cw) * .05);padding-top:calc(var(--cw) * .035);border-top:1px solid rgba(255,255,255,.4);font-size:calc(var(--cw) * .048);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+.c4-line i{font-style:normal}
+/* the back: black, fine lines, the VAL logo */
+.c4-back{background-color:#0a0a0a;background-image:radial-gradient(circle at 50% 40%,rgba(255,255,255,.13),rgba(255,255,255,0) 58%),repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0,rgba(255,255,255,.05) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 10px)}
+.c4-big{position:absolute;left:50%;top:40%;width:44%;height:auto;transform:translate(-50%,-50%);filter:url(#p4-cut)}
+.c4-miss{display:block;font-size:calc(var(--cw) * .1);line-height:.9;letter-spacing:-.045em;text-transform:uppercase}
+/* the foil: silver bands and a glint that follow the hand (--mx, --my, set by the script) */
+.c4-holo{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.3;mix-blend-mode:color-dodge;pointer-events:none;
+  background:repeating-linear-gradient(110deg,#5f6a77 0%,#c9d6e3 6%,#8f86a8 12%,#9fc4c1 18%,#5f6a77 24%);background-size:300% 300%;background-position:var(--mx,50%) var(--my,50%)}
+.c4-glare{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.85;mix-blend-mode:overlay;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),rgba(255,255,255,0) 55%)}
+/* under the card, until it has been turned once */
+.c4-hint{position:absolute;left:50%;top:100%;margin-top:22px;transform:translateX(-50%);font-size:13px;line-height:1;letter-spacing:-.02em;color:rgba(255,255,255,.45);white-space:nowrap}
+.c4-hint span{display:block;transition:opacity .5s}
+.p4.played .c4-hint span{opacity:0}
+
+/* the sentence on the left; the way back on the right */
+.p4-low{position:relative;flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-top:18px}
+.p4-say{max-width:640px;font-size:clamp(20px,2.1vw,32px);line-height:1.05;letter-spacing:-.045em}
+.p4-say .g{color:rgba(255,255,255,.38)}
+.p4-go{flex:none;display:flex;flex-direction:column;align-items:flex-end}
+.p4-home{display:inline-flex;align-items:center;gap:16px;color:#fff;text-decoration:none;font-size:clamp(18px,1.9vw,30px);line-height:1;letter-spacing:-.04em;text-transform:uppercase}
+.p4-home em{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#fff;color:#000;font-style:normal;font-size:26px;transition:transform .45s cubic-bezier(.2,.85,.25,1)}
+.p4-home:hover em{transform:rotate(45deg) scale(1.06)}
+.p4-more{display:flex;gap:22px;margin-top:18px}
+.p4-more a{color:rgba(255,255,255,.5);font-size:14px;line-height:1;letter-spacing:-.02em;text-decoration:none;transition:color .3s}
+.p4-more a:hover{color:#fff}
+
+/* arriving: the 4s rise, the card comes in turning (its back first, as out of a pack), then the rest */
 @media (prefers-reduced-motion:no-preference){
-  .n4-box{animation:n4-in 1s .1s both linear(0, 0.059, 0.163, 0.266, 0.359, 0.441, 0.513, 0.576, 0.63, 0.678, 0.719, 0.755, 0.787, 0.814, 0.838, 0.859, 0.877, 0.893, 0.907, 0.919, 0.929, 0.938, 0.946, 0.953, 0.959, 0.964, 0.969, 0.973, 0.976, 0.979, 0.982, 0.984, 0.986, 0.988, 0.99, 0.991, 0.992, 0.993, 0.994, 0.995, 1)}
+  .d4-a{animation:p4-up 1.1s cubic-bezier(.16,1,.3,1) .05s both}
+  .d4.r .d4-a{animation-delay:.15s}
+  .c4-in{animation:p4-card 1.7s cubic-bezier(.16,1,.3,1) .25s both}
+  .p4-meta{animation:p4-fade .9s cubic-bezier(.16,1,.3,1) .55s both}
+  .p4-low{animation:p4-fade .9s cubic-bezier(.16,1,.3,1) .7s both}
+  .c4-hint{animation:p4-show .8s ease 1.9s both}
 }
-@keyframes n4-in{from{opacity:.001;transform:translateY(70px)}to{opacity:1;transform:none}}
-/* tablet */
-@media (min-width:810px) and (max-width:1199.98px){
-  .n4-box{max-width:none;height:70%}
-  .n4-photo{flex:none;height:364px}
-}
-@media (max-width:1199px) and (min-width:810px){ .n4 h2{font-size:70px;line-height:70px} }
-/* phone: "404" only, no year */
+@keyframes p4-up{from{opacity:0;transform:translateY(30%)}to{opacity:1;transform:none}}
+@keyframes p4-card{0%{opacity:0;transform:translateY(45%) rotateY(-200deg) rotateZ(-9deg) scale(.8)}35%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes p4-fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes p4-show{from{opacity:0}to{opacity:1}}
+
+/* tablets held upright and phones: the sentence and the way back one under the other */
 @media (max-width:809.98px){
-  .n4-box{max-width:none}
-  .n4-photo{flex:none;height:354px}
-  .n4 h2{font-size:60px;line-height:80px}
-  .n4 h2 .d,.n4-foot .year{display:none}
-  .n4 h2 .m{display:inline}
-  .n4-foot{padding:0 10px}
+  .p4{min-height:600px;padding:76px 16px 22px;--F:max(150px,min(calc((100vw - 32px) / 2.06),calc((var(--vh) * 100 - 380px) / .82)))}
+  .p4-meta{font-size:13px}
+  .p4-low{flex-direction:column;align-items:flex-start;gap:22px;padding-top:12px}
+  .p4-say{font-size:22px}
+  .p4-go{align-items:flex-start}
+  .p4-home{font-size:20px;gap:14px}
+  .p4-home em{width:52px;height:52px;font-size:22px}
+  .p4-more{margin-top:14px}
+}
+/* phones: the 4s go to two corners, the card in the middle */
+@media (max-width:599.98px){
+  .p4{--F:min(58vw,calc(var(--vh) * 26));--ch:min(calc(var(--F) * 1.35),calc((var(--vh) * 100 - 330px) * .62));--cw:calc(var(--ch) * .714)}
+  .p4-row{display:block;margin:16px 0 6px}
+  .d4{position:absolute}
+  .d4.l{left:0;top:0}
+  .d4.r{right:0;bottom:0}
+  .c4-wrap{position:absolute;left:50%;top:50%;margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2)}
+  .c4-hint{display:none}
 }
 </style>
 
@@ -96,19 +158,42 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
 <body>
 <div id="main">
 
-<section class="n4">
-  <div class="n4-space"></div>
-  <div class="n4-box">
-    <div class="n4-photo">
-      <img src="/medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.webp" srcset="/medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.sd512.webp 512w, /medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.sd1024.webp 1024w, /medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.sd2048.webp 2048w, /medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.webp 3653w" sizes="(min-width: 1200px) min(100vw - 48px, 924px), calc(100vw - 48px)" width="3653" height="2683" decoding="async" alt="">
-      <div class="n4-row">
-        <div class="n4-marks"><i></i><i></i></div>
-        <h2><span class="d">404 Error</span><span class="m">404</span></h2>
-        <div class="n4-marks"><i></i><i></i></div>
-      </div>
-      <a class="n4-back" href="/"><span>Back To Home</span></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="p4-cut"><feComponentTransfer><feFuncA type="linear" slope="1.08" intercept="-.08"/></feComponentTransfer></filter></svg>
+<section class="p4">
+  <div class="p4-meta"><span>(404)</span><span class="c" data-fr="Page introuvable">Page not found</span><span>© 2026</span></div>
+
+  <div class="p4-row" aria-label="404">
+    <span class="d4 l" aria-hidden="true"><span class="d4-a">4</span></span>
+    <div class="c4-wrap">
+      <button class="c4" type="button" aria-pressed="false" aria-label="Turn the card over" data-fr-al="Retourner la carte">
+        <span class="c4-in"><span class="c4-tilt"><span class="c4-flip">
+          <span class="c4-face c4-front">
+            <img class="c4-photo" src="/medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.sd1024.webp" srcset="/medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.sd1024.webp 1024w, /medias/images/a7Yg33a5PuvIEhxX3bQc6e73HRM.png.sd2048.webp 2048w" sizes="(max-width: 809.98px) 420px, 760px" alt="">
+            <span class="c4-shade"></span>
+            <span class="c4-frame"></span>
+            <span class="c4-top"><img class="c4-logo" src="/scripts/val-logo.png" alt=""><b>#404</b></span>
+            <span class="c4-bottom"><b class="c4-name" data-fr="Hors-jeu">Offside</b><span class="c4-line"><i data-fr="Série 01">Series 01</i><i>404/06</i></span></span>
+            <span class="c4-holo"></span><span class="c4-glare"></span>
+          </span>
+          <span class="c4-face c4-back">
+            <span class="c4-frame"></span>
+            <img class="c4-big" src="/scripts/val-logo.png" alt="">
+            <span class="c4-bottom"><b class="c4-miss" data-fr="Absente de<br>la collection">Not in the<br>collection</b><span class="c4-line"><i>VAL FX</i><i data-fr="Série 01">Series 01</i></span></span>
+            <span class="c4-holo"></span><span class="c4-glare"></span>
+          </span>
+        </span></span></span>
+      </button>
+      <span class="c4-hint"><span data-fr="↻ Cliquez sur la carte" data-touch="↻ Tap the card" data-fr-touch="↻ Touchez la carte">↻ Click the card</span></span>
     </div>
-    <div class="n4-foot"><p>#404</p><p class="year">© 2026</p></div>
+    <span class="d4 r" aria-hidden="true"><span class="d4-a">4</span></span>
+  </div>
+
+  <div class="p4-low">
+    <p class="p4-say"><span data-fr="Cette page est hors-jeu.">This page is offside.</span> <span class="g" data-fr="Le lien que vous avez suivi est sorti du terrain.">The link you followed went out of play.</span></p>
+    <div class="p4-go">
+      <a class="p4-home" href="/"><em aria-hidden="true">↗</em><span data-fr="Retour à l’accueil">Back to home</span></a>
+      <div class="p4-more"><a href="/work/portfolio" data-fr="Projets ↗">Projects ↗</a><a href="/contact">Contact ↗</a></div>
+    </div>
   </div>
 </section>
 
@@ -117,6 +202,43 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
 </div>
 
 <script>
+/* French: the texts kept in data-fr take the place of the English ones; on a touch screen, "click" becomes "tap" */
+(function () {
+  var fr = window.VFX_LANG === 'fr', touch = matchMedia('(hover: none)').matches;
+  if (fr) {
+    document.querySelectorAll('[data-fr]').forEach(function (el) { el.innerHTML = el.getAttribute('data-fr'); });
+    document.querySelectorAll('[data-fr-al]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-fr-al')); });
+  }
+  if (touch) document.querySelectorAll('[data-touch]').forEach(function (el) { el.innerHTML = el.getAttribute(fr ? 'data-fr-touch' : 'data-touch'); });
+})();
+
+/* the card: it turns over when clicked; it leans towards the mouse, its foil following, and the 4s move a little the
+   other way; with no mouse (phones) or a still one, it floats by itself. Nothing moves for visitors who ask for less motion. */
+(function () {
+  var page = document.querySelector('.p4'), card = page.querySelector('.c4'), tilt = card.querySelector('.c4-tilt'), digits = page.querySelectorAll('.d4');
+  card.addEventListener('click', function () {
+    var on = !card.classList.contains('flipped');
+    card.classList.toggle('flipped', on); card.setAttribute('aria-pressed', on ? 'true' : 'false'); page.classList.add('played');
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tx = 0, ty = 0, x = 0, y = 0, last = -1e9, t0 = performance.now();
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    tx = Math.max(-1, Math.min(1, e.clientX / innerWidth * 2 - 1)); ty = Math.max(-1, Math.min(1, e.clientY / innerHeight * 2 - 1)); last = performance.now();
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', function () { last = -1e9; });
+  function frame(now) {
+    var k = (now - t0) / 1000, idle = now - last > 2500;
+    var gx = idle ? Math.sin(k * .9) * .45 : tx, gy = idle ? Math.sin(k * .6 + 1) * .3 : ty;
+    x += (gx - x) * .07; y += (gy - y) * .07;
+    tilt.style.transform = 'translateY(' + (Math.sin(k * 1.2) * 6).toFixed(2) + 'px) rotateY(' + (x * 20).toFixed(2) + 'deg) rotateX(' + (-y * 15).toFixed(2) + 'deg)';
+    card.style.setProperty('--mx', (50 + x * 50).toFixed(1) + '%'); card.style.setProperty('--my', (50 + y * 50).toFixed(1) + '%');
+    for (var i = 0; i < digits.length; i++) digits[i].style.transform = 'translate3d(' + (-x * 14).toFixed(1) + 'px,' + (-y * 10).toFixed(1) + 'px,0)';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
 /* the black veil (if any) is lifted once the page is there */
 addEventListener('load', function () { var w = document.getElementById('vfx-white'); if (!w) return; setTimeout(function () { w.style.transition = 'opacity .45s cubic-bezier(.4,0,.2,1)'; w.style.opacity = '0'; setTimeout(function () { w.remove(); }, 500); try { sessionStorage.removeItem('vfx-white'); } catch (e) {} }, 60); });
 </script>

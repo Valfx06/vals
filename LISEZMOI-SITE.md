@@ -61,7 +61,11 @@ Après un clic sur une carte, la flèche retour du navigateur ramène la page Pr
 Les projets du booster et des avis viennent de la liste cachée `#vh-list`, en bas du fichier : pour chacun, sa page, son numéro, son nom, son image et l'image au survol. L'entrée qui porte `data-all` est la carte « See all ».
 L'animation d'arrivée de la photo et des textes est un petit script placé juste après la page. Il reprend exactement les durées et les mouvements de Framer. Les noms `data-framer-name` (Hero, Top, Services, Place Your Logo Here, About) sont gardés exprès, car les scripts s'en servent pour trouver les blocs.
 
-**La page 404** (`404.html`) reste en anglais dans les deux langues, comme avant ; seuls la barre du haut et le pied de page changent de langue. Ses textes (« 404 Error », « Back To Home », « #404 », « © 2026 ») sont directement dans le fichier, et sa photo dans la balise `<img>`. Sur téléphone, le titre devient « 404 » et l'année est cachée. Tous ses chemins commencent par `/`, parce qu'elle peut s'afficher à n'importe quelle profondeur d'adresse.
+**La page 404** (`404.html`) a sa propre idée : « cette page est hors-jeu ». En grand, on lit 4 [carte] 4 : le zéro est une carte de la collection, celle qui manque. Elle penche vers la souris, son reflet holographique suit, et elle se retourne au clic. Sur téléphone, elle flotte toute seule et se retourne au toucher. Tout est dans le fichier :
+- les textes anglais sont entre les balises, et le français dans `data-fr="…"` juste à côté, comme sur Contact ;
+- la photo de la carte est dans la balise `<img class="c4-photo">` ;
+- les tailles se règlent en haut du style : `--F` pour les 4, `--ch` pour la hauteur de la carte.
+Sur téléphone, les deux 4 vont dans deux coins, avec la carte au milieu. Tous les chemins de la page commencent par `/`, parce qu'elle peut s'afficher à n'importe quelle profondeur d'adresse. L'ancienne version est dans les archives (`pages-remplacees/404.html`).
 
 Les messages qui apparaissent après un clic (« Copied ✓ », les erreurs, « Sending… ») sont traduits dans `scripts/lang.js`. La mise en forme est dans la balise `<style>` en haut de la page.
 
