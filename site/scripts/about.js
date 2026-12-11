@@ -1,4 +1,4 @@
-/* VAL FX "About" page, rebuilt below its hero (prototype).
+/* VAL FX "About" page: everything it shows is built here (the page itself, about.html, only gives the place, #va-root).
    A short statement that fills in, the story in four chapters scrolling sideways, a 3D map of France with the places of
    my studies and jobs (click a point to open its card), the clients' logos scrolling and the FAQ. Texts kept short.
    Mounted when /about is on screen, taken down when leaving it (the site changes pages in place). */
@@ -142,15 +142,22 @@
   }
 
   function mount() {
-    // the page's early hiding (site.js) is lifted for the time of this measure only (same frame, nothing shows)
-    const H = document.documentElement, had = H.classList.contains('vfx-on-about'); H.classList.remove('vfx-on-about');
-    const all = [...document.querySelectorAll('#main section')].filter(e => e.offsetHeight > 0);
-    if (had) H.classList.add('vfx-on-about');
-    const hero = all.find(e => e.getAttribute('data-framer-name') === 'Hero');
-    const about = all.find(e => e.getAttribute('data-framer-name') === 'About');
-    if (!hero || !about || !window.THREE) return null;
+    if (!window.THREE) return null;
+    // the page written by hand (about.html) gives the place to fill: #va-root. The old Framer page (in case a browser still
+    // has it) is filled after its "About" part, and its own parts are hidden
+    const root = document.getElementById('va-root');
+    let hero = null, about = null;
+    if (!root) {
+      // the page's early hiding (site.js) is lifted for the time of this measure only (same frame, nothing shows)
+      const H = document.documentElement, had = H.classList.contains('vfx-on-about'); H.classList.remove('vfx-on-about');
+      const all = [...document.querySelectorAll('#main section')].filter(e => e.offsetHeight > 0);
+      if (had) H.classList.add('vfx-on-about');
+      hero = all.find(e => e.getAttribute('data-framer-name') === 'Hero');
+      about = all.find(e => e.getAttribute('data-framer-name') === 'About');
+      if (!hero || !about) return null;
+    }
     const life = { on: true, offs: [], listen(t, ev, f, o) { t.addEventListener(ev, f, o); this.offs.push(() => t.removeEventListener(ev, f, o)); } };
-    const font = getComputedStyle(about.querySelector('p,h1,h2,h3') || about).fontFamily;
+    const font = getComputedStyle(root || about.querySelector('p,h1,h2,h3') || about).fontFamily;
     css(font);
     if (window.VFXTail) window.VFXTail.css(font);
 
@@ -168,7 +175,7 @@
       <div class="card off"><div class="top"><span class="n"></span><span class="w"></span></div><div class="lg"></div><h3></h3><h4></h4><p></p><div class="nav"><button type="button" data-d="-1">←</button><button type="button" data-d="1">→</button></div></div></div>`;
     // (the "They trusted me" logos are gone from this page)
     // the About section keeps its shell (the hero's transition hangs on it); only its long text goes
-    [...about.children].forEach(c => { if (/^(Bottom|Phone)$/.test(c.getAttribute('data-framer-name') || '')) c.style.display = 'none'; });
+    if (about) [...about.children].forEach(c => { if (/^(Bottom|Phone)$/.test(c.getAttribute('data-framer-name') || '')) c.style.display = 'none'; });
     // room of the right colour before each slanted cut
     const room = (c, h) => { const d = document.createElement('div'); d.className = 'va ' + c; d.style.height = h; return d; };
     // after the map: what I do ("What I bring to the game", moved here from the home page)
@@ -176,14 +183,17 @@
     const services = window.VFXTail && window.VFXTail.makeServices ? window.VFXTail.makeServices(life, '02', true) : null;
     if (services) services.style.paddingBottom = '6vh';                    // no white gap before the black footer
     const blocks = [map, room('dark', '8vh'), services].filter(Boolean);   // (no stats)   // the FAQ comes from faq.js
-    let at = about; blocks.forEach(b => { at.after(b); at = b; });
-    const heroWas = hero.style.display; hero.style.display = 'none';      // no photo header: the page opens on its white part
-    const aboutWas = about.style.display; about.style.display = 'none';   // nor its big title: straight to the sentence
-    const hidden = [];
-    // every other part of the old page goes (its "Recap" strip of visuals included), and stays gone: the site can swap in
-    // another version of a part when the window changes size, so this looks again now and then
-    const hideRest = () => [...document.querySelectorAll('#main section')].forEach(e => { if (e.dataset.vaHid || e === hero || hero.contains(e) || e === about || about.contains(e) || e.closest('footer') || blocks.some(b => b === e || b.contains(e))) return; e.dataset.vaHid = '1'; e.style.setProperty('display', 'none', 'important'); hidden.push(e); });
-    hideRest(); const hideT = setInterval(hideRest, 400); life.offs.push(() => clearInterval(hideT));
+    const hidden = []; let heroWas = '', aboutWas = '';
+    if (root) root.append(...blocks);
+    else {
+      let at = about; blocks.forEach(b => { at.after(b); at = b; });
+      heroWas = hero.style.display; hero.style.display = 'none';      // no photo header: the page opens on its white part
+      aboutWas = about.style.display; about.style.display = 'none';   // nor its big title: straight to the sentence
+      // every other part of the old page goes (its "Recap" strip of visuals included), and stays gone: the site can swap in
+      // another version of a part when the window changes size, so this looks again now and then
+      const hideRest = () => [...document.querySelectorAll('#main section')].forEach(e => { if (e.dataset.vaHid || e === hero || hero.contains(e) || e === about || about.contains(e) || e.closest('footer') || blocks.some(b => b === e || b.contains(e))) return; e.dataset.vaHid = '1'; e.style.setProperty('display', 'none', 'important'); hidden.push(e); });
+      hideRest(); const hideT = setInterval(hideRest, 400); life.offs.push(() => clearInterval(hideT));
+    }
 
 
     const mapper = makeMap(map, life);
@@ -196,8 +206,8 @@
       if (mr.bottom > 0 && mr.top < H) mapper.frame(clamp(-mr.top / (mr.height - H)));
     })();
 
-    const un = () => { hero.style.display = heroWas; about.style.display = aboutWas; life.on = false; life.offs.forEach(f => f()); blocks.forEach(b => b.remove()); [...about.children].forEach(c => (c.style.display = '')); hidden.forEach(e => { e.style.display = ''; delete e.dataset.vaHid; }); mapper.dispose(); };
-    un.alive = () => map.isConnected && hero.isConnected;
+    const un = () => { if (hero) { hero.style.display = heroWas; about.style.display = aboutWas; } life.on = false; life.offs.forEach(f => f()); blocks.forEach(b => b.remove()); if (about) [...about.children].forEach(c => (c.style.display = '')); hidden.forEach(e => { e.style.display = ''; delete e.dataset.vaHid; }); mapper.dispose(); };
+    un.alive = () => map.isConnected && (root || hero).isConnected;
     return un;
   }
 

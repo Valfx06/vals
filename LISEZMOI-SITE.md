@@ -18,7 +18,7 @@ Ce dossier contient tout le site. Framer n'est plus utilisé, et il n'y a **rien
 | Fichier / dossier | Adresse | Contenu |
 |---|---|---|
 | `index.html` | `/` | L'accueil, avec l'intro 3D |
-| `about.html` | `/about` | À propos |
+| `about.html` | `/about` | À propos, écrite à la main (voir plus bas) |
 | `contact.html` | `/contact` | Contact, écrite à la main (voir plus bas) |
 | `404.html` | toute autre adresse | Page introuvable, écrite à la main |
 | `work/portfolio.html` | `/work/portfolio` | La liste des projets |
@@ -38,11 +38,17 @@ Ce dossier contient tout le site. Framer n'est plus utilisé, et il n'y a **rien
 
 **Ajouter une page** : crée le fichier `.html` à l'endroit de son adresse. Par exemple, `site/work/portfolio/nouveau.html` sera affiché à l'adresse `/work/portfolio/nouveau`.
 
-**Pages écrites à la main et pages Framer.** Les pages projets, la page Contact et la page 404 sont écrites à la main : tout ce qu'elles montrent est dans leur fichier `.html`, ce qui les rend faciles à modifier.
+**Pages écrites à la main et pages Framer.** Les pages projets, Contact, À propos et 404 sont écrites à la main : tout ce qu'elles montrent est dans leur fichier `.html`, ce qui les rend faciles à modifier.
 
-Les pages `index.html`, `about.html` et `work/portfolio.html` viennent encore de l'export Framer. Elles contiennent beaucoup d'anciens blocs cachés, et ce qu'elles montrent est construit par les scripts. Elles seront réécrites une par une, sans changement visible. Chaque ancienne version va dans les archives (`pages-framer/`).
+Les pages `index.html` et `work/portfolio.html` viennent encore de l'export Framer. Elles contiennent beaucoup d'anciens blocs cachés, et ce qu'elles montrent est construit par les scripts. Elles seront réécrites une par une, sans changement visible. Chaque ancienne version va dans les archives (`pages-framer/`).
 
 **Modifier un texte de la page Contact** : dans `contact.html`, le texte anglais est entre les balises. La version française est dans `data-fr="…"`, juste à côté. Pour le texte gris d'un champ vide, l'anglais est dans `placeholder="…"` et le français dans `data-fr-ph="…"`.
+
+**La page À propos** (`about.html`) ne contient presque rien : elle donne seulement la place (`#va-root`), et ce sont deux scripts qui construisent ce qu'on voit. Pour modifier un texte :
+- la carte du parcours, ses étapes (Angoulême, Bordeaux, Paris, Grenoble) et la liste des pays du globe sont dans `scripts/about.js`, en haut du fichier (`STOPS` et `COUNTRIES`) ;
+- les trois offres (« Three offers, one standard ») sont dans `scripts/tail.js`, dans `makeServices`, en anglais puis en français ;
+- les autres petites traductions passent par `lang.js`.
+La page reste noire tant que la carte n'est pas prête, puis elle apparaît d'un coup (au plus tard après 6 secondes).
 
 **La page 404** (`404.html`) reste en anglais dans les deux langues, comme avant ; seuls la barre du haut et le pied de page changent de langue. Ses textes (« 404 Error », « Back To Home », « #404 », « © 2026 ») sont directement dans le fichier, et sa photo dans la balise `<img>`. Sur téléphone, le titre devient « 404 » et l'année est cachée. Tous ses chemins commencent par `/`, parce qu'elle peut s'afficher à n'importe quelle profondeur d'adresse.
 
@@ -111,4 +117,5 @@ Compare deux versions du site, image par image, sur ordinateur, tablette et tél
 - **Le formulaire de contact** passe par Web3Forms. La boutique Etsy est lue depuis son flux public, par les fonctions du dossier `api/`.
 - **La police sur les pages principales** est déclarée avec une seule graisse, comme le faisait Framer : tous les textes y sont dessinés avec la même épaisseur. Sur les pages projets, en revanche, chaque graisse est la vraie. Les pages Contact et 404 réécrites gardent la règle Framer pour ne rien changer à l'écran.
 - **Le cadre `#main{overflow:clip}`** des pages réécrites coupe le biseau animé du pied de page (`nav.js`). Sans lui, la page s'allonge de 350 à 530 px en haut de page, et cet espace disparaît en arrivant en bas.
+- **`scripts/logo-noir.js`** met en noir le logo d'un client (sur la fiche de la carte, page À propos). C'est la même fonction que dans `site3d.js`, qui la garde pour l'accueil et la page Projets. Quand ces pages seront réécrites, elles pourront utiliser ce fichier, et la copie de `site3d.js` pourra partir.
 - **`scripts/contact.js`** ne sert plus qu'à l'ancienne page Contact Framer, au cas où un navigateur l'aurait encore en mémoire. On pourra le ranger dans les archives quand toutes les pages seront réécrites.
