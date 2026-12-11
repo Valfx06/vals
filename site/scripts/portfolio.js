@@ -1,5 +1,5 @@
-/* VAL FX "Projects" page (/work/portfolio), rebuilt below its hero (prototype). The hero and its move to white stay,
-   the footer stays; in between, after landonorris.com/off-track, in VAL's way:
+/* VAL FX "Projects" page (/work/portfolio): everything it shows below its white top is built here (the page itself,
+   work/portfolio.html, only gives the place, #vp-root, and the list of project pages, #vp-list). The footer stays; in between, after landonorris.com/off-track, in VAL's way:
    1. A giant PROJECTS across the page, in the home page's title type, its letters rising in; a line
       of facts; a big visual overlapping the title; a short text; my clients' logos running by (faster while the page
       moves).
@@ -351,28 +351,36 @@
   }
 
   function mount() {
-    const all = [...document.querySelectorAll('#main section')].filter(e => e.offsetHeight > 0);
-    const hero = all.find(e => e.getAttribute('data-framer-name') === 'Hero'), work = all.find(e => e.getAttribute('data-framer-name') === 'Work');
-    if (!hero || !work) return null;
-    const img = (e, name) => { const i = e.querySelector(`[data-framer-name="${name}"] img`) || e.querySelector('img'); if (!i || !i.getAttribute('src')) return ''; const u = new URL(i.getAttribute('src'), location.href); u.search = '?scale-down-to=2048'; return u.href; };
-    const projects = [...work.querySelectorAll('a')].filter(a => /portfolio\//.test(a.getAttribute('href') || '')).map(a => {
-      const t = [...a.querySelectorAll('p,h1,h2,h3,h4,h5,h6')].map(x => x.textContent.trim()).filter(Boolean);
-      const main = t.find(x => !/^\(\d+\)$/.test(x) && !/©/.test(x)) || a.textContent || '';   // (their cards start with a number)
-      const [name, sub] = main.split(/\s+-\s+/);
-      return { href: a.getAttribute('href'), name: (name || '').trim(), sub: (sub || '').trim(), cat: t.find(x => x !== main && !/^\(\d+\)$/.test(x) && !/©/.test(x)) || '', bg: img(a, 'BG Image') };
-    }).filter((p, i, arr) => p.href && arr.findIndex(q => q.href === p.href) === i);
+    // the page written by hand (work/portfolio.html) gives the place to fill (#vp-root) and the list of the project pages
+    // (#vp-list). The old Framer page (in case a browser still has it) gives them in its "Work" part, whose words change
+    const root = document.getElementById('vp-root');
+    let hero = null, work = null, projects;
+    if (root) {
+      projects = [...document.querySelectorAll('#vp-list [data-href]')].map(e => ({ href: e.dataset.href, name: e.textContent.trim(), sub: e.dataset.sub || '', cat: e.dataset.cat || '', bg: e.dataset.bg ? new URL(e.dataset.bg, location.href).href : '' }));
+    } else {
+      const all = [...document.querySelectorAll('#main section')].filter(e => e.offsetHeight > 0);
+      hero = all.find(e => e.getAttribute('data-framer-name') === 'Hero'); work = all.find(e => e.getAttribute('data-framer-name') === 'Work');
+      if (!hero || !work) return null;
+      const img = (e, name) => { const i = e.querySelector(`[data-framer-name="${name}"] img`) || e.querySelector('img'); if (!i || !i.getAttribute('src')) return ''; const u = new URL(i.getAttribute('src'), location.href); u.search = '?scale-down-to=2048'; return u.href; };
+      projects = [...work.querySelectorAll('a')].filter(a => /portfolio\//.test(a.getAttribute('href') || '')).map(a => {
+        const t = [...a.querySelectorAll('p,h1,h2,h3,h4,h5,h6')].map(x => x.textContent.trim()).filter(Boolean);
+        const main = t.find(x => !/^\(\d+\)$/.test(x) && !/©/.test(x)) || a.textContent || '';   // (their cards start with a number)
+        const [name, sub] = main.split(/\s+-\s+/);
+        return { href: a.getAttribute('href'), name: (name || '').trim(), sub: (sub || '').trim(), cat: t.find(x => x !== main && !/^\(\d+\)$/.test(x) && !/©/.test(x)) || '', bg: img(a, 'BG Image') };
+      }).filter((p, i, arr) => p.href && arr.findIndex(q => q.href === p.href) === i);
+    }
     if (!projects.length) return null;
     const N = window.VFXBooster && window.VFXBooster.PROJ ? window.VFXBooster.PROJ.filter(P => !P.soon).length : projects.length;   // every project card, not only the site's own list
     const offs = [], ctx = {
       listen(t, ev, f, o) { t.addEventListener(ev, f, o); offs.push(() => t.removeEventListener(ev, f, o)); },
       go: href => (window.VFXGo || (h => (location.href = h)))(href)
     };
-    css(getComputedStyle(work.querySelector('p,h1,h2,h3') || work).fontFamily);
+    css(getComputedStyle(root || work.querySelector('p,h1,h2,h3') || work).fontFamily);
 
     // the page's own words: "Projects" (the portfolio is the whole site), and the real number of projects
     const renamed = [];
-    const rename = () => [hero, work].forEach(root => {
-      const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const rename = () => [hero, work].filter(Boolean).forEach(part => {
+      const tw = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
       for (let n = tw.nextNode(); n; n = tw.nextNode()) {
         const v = n.nodeValue, nv = v.replace(/\bPortfolio\b/g, 'Projects').replace(/^\(0?7\)$/, `(${pad2(N)})`);
         if (nv !== v) { renamed.push([n, v]); n.nodeValue = nv; }
@@ -385,12 +393,15 @@
     parts.push(buildCollection(ctx, () => parts[2].inst()));
     parts.forEach(p => sec.appendChild(p.el));
 
-    // in the page: the section after the hero stays (the hero's transition hangs on it), white, only its grid goes
-    [...work.children].forEach(c => { if (c.getAttribute('data-framer-name') === 'Container') c.style.display = 'none'; });
-    work.after(sec);
-    const heroWas = hero.style.display; hero.style.display = 'none';      // no photo header: the page opens on its white part
-    const hidden = [];
-    [...document.querySelectorAll('#main section')].forEach(e => { if (e === hero || hero.contains(e) || e === work || work.contains(e) || e.closest('footer') || e === sec || sec.contains(e)) return; e.style.display = 'none'; hidden.push(e); });
+    const hidden = []; let heroWas = '';
+    if (root) root.append(sec);
+    else {
+      // in the page: the section after the hero stays (the hero's transition hangs on it), white, only its grid goes
+      [...work.children].forEach(c => { if (c.getAttribute('data-framer-name') === 'Container') c.style.display = 'none'; });
+      work.after(sec);
+      heroWas = hero.style.display; hero.style.display = 'none';      // no photo header: the page opens on its white part
+      [...document.querySelectorAll('#main section')].forEach(e => { if (e === hero || hero.contains(e) || e === work || work.contains(e) || e.closest('footer') || e === sec || sec.contains(e)) return; e.style.display = 'none'; hidden.push(e); });
+    }
 
     // the visual that travels from the opening to the middle of the statement, where it flicks through my visuals
     const tv = document.createElement('div'); tv.className = 'ot-tv';
@@ -427,11 +438,11 @@
     requestAnimationFrame(frame);
 
     const un = () => {
-      hero.style.display = heroWas; on = false; clearTimeout(t1); clearTimeout(t2); offs.forEach(f => f()); parts.forEach(p => p.destroy && p.destroy()); sec.remove();
-      [...work.children].forEach(c => (c.style.display = '')); hidden.forEach(e => (e.style.display = ''));
+      if (hero) hero.style.display = heroWas; on = false; clearTimeout(t1); clearTimeout(t2); offs.forEach(f => f()); parts.forEach(p => p.destroy && p.destroy()); sec.remove();
+      if (work) [...work.children].forEach(c => (c.style.display = '')); hidden.forEach(e => (e.style.display = ''));
       renamed.forEach(([n, v]) => { if (n.isConnected) n.nodeValue = v; });
     };
-    un.alive = () => sec.isConnected && hero.isConnected;
+    un.alive = () => sec.isConnected && (root || hero).isConnected;
     un.rename = rename;
     return un;
   }
@@ -451,12 +462,14 @@
     if (!r || Date.now() - r.t > 36e5 || !nv || nv.type !== 'back_forward' || r.y < 50) return;
     const t0 = performance.now();
     (function jump() {                                                    // the cards come in after the page: once the page is long enough, it goes there
-      const max = document.documentElement.scrollHeight - innerHeight;
-      if (window.VFXLenis) window.VFXLenis.scrollTo(Math.min(r.y, max), { immediate: true, force: true }); else scrollTo(0, Math.min(r.y, max));
-      if (max < r.y && performance.now() - t0 < 3000) setTimeout(jump, 150);
+      const max = document.documentElement.scrollHeight - innerHeight, y = Math.min(r.y, max);
+      if (window.VFXLenis) { window.VFXLenis.resize(); window.VFXLenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y);   // (the smooth scrolling learns the new length first, or it stops short)
+      if ((max < r.y || Math.abs(scrollY - y) > 2) && performance.now() - t0 < 3000) setTimeout(jump, 150);
     })();
   };
   const start = () => { route(); setInterval(route, 150); if (/^\/work\/portfolio\/?$/.test(location.pathname)) setTimeout(backSpot, 200); };
-  // once the site's React has taken the page over (changing it earlier makes React rebuild the whole page)
-  if (document.readyState === 'complete') setTimeout(start, 600); else addEventListener('load', () => setTimeout(start, 600), { once: true });
+  // once the site's React has taken the page over (changing it earlier makes React rebuild the whole page); the page
+  // written by hand has no React: it starts as soon as it is loaded
+  const wait = document.getElementById('vp-root') ? 0 : 600;
+  if (document.readyState === 'complete') setTimeout(start, wait); else addEventListener('load', () => setTimeout(start, wait), { once: true });
 })();
