@@ -47,7 +47,7 @@
 
   // ---------- smooth scroll, one loop for everything ----------
   const sheet = $('#sheet'), hero = $('#hero');
-  const lenis = window.Lenis ? new Lenis({ lerp: .085, smoothWheel: true }) : null;
+  const lenis = window.VFX_LITE ? window.VFXLenis : window.Lenis ? new Lenis({ lerp: .085, smoothWheel: true }) : null;
   if (lenis) window.VFXLenis = lenis;
   const frames = [];
   (function loop(t) {
@@ -119,7 +119,7 @@
     const bez = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
     const SIZE = 420, FILL = .95;
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(SIZE, SIZE);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, window.VFX_LITE ? 1.1 : 2)); renderer.setSize(SIZE, SIZE);
     renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.physicallyCorrectLights = true;
     const el = renderer.domElement; el.className = 'flyer'; el.style.opacity = 0; document.body.appendChild(el);
     const scene = new THREE.Scene();

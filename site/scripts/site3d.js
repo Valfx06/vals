@@ -310,15 +310,15 @@
       const shown = we > .001 && lift < 1;
       media.style.visibility = shown ? 'visible' : 'hidden';
       if (shown) {
-        media.style.clipPath = `inset(${it.toFixed(1)}px ${ir.toFixed(1)}px ${ib.toFixed(1)}px ${il.toFixed(1)}px round ${(12 * (1 - g)).toFixed(1)}px)`;
+        media.style.clipPath = `inset(${it.toFixed(1)}px ${ir.toFixed(1)}px ${ib.toFixed(1)}px ${il.toFixed(1)}px round ${(window.VFX_LITE ? 0 : 12 * (1 - g)).toFixed(1)}px)`;
         media.style.opacity = Math.min(1, we * 1.5).toFixed(3);
         // the columns run up and down in turn, a little faster while scrolling; grey in the window, colour once open
         wallT = Po * 520;                                                   // they move only with the scroll
         if (!loopH) loopH = trs[0].scrollHeight / 2;
         if (loopH) trs.forEach((t, c) => { const v = (((wallT * (1 + (c % 3) * .18) + c * 137) % loopH) + loopH) % loopH; t.style.transform = `translate3d(0,${(c % 2 ? v - loopH : -v).toFixed(1)}px,0)`; });
         wall.style.transform = `translate3d(0,${(-lift * 12).toFixed(2)}%,0) scale(${(1.18 - .18 * g).toFixed(4)})`;
-        wall.style.filter = g < .999 ? `grayscale(${(1 - g).toFixed(3)})` : '';
-        shade.style.opacity = (.38 * (1 - g)).toFixed(3);
+        wall.style.filter = g < .999 && !window.VFX_LITE ? `grayscale(${(1 - g).toFixed(3)})` : '';
+        shade.style.opacity = ((window.VFX_LITE ? .5 : .38) * (1 - g)).toFixed(3);
         cue.style.opacity = (ease(clamp((g - .6) / .4)) * (1 - ease(clamp(lift / .35)))).toFixed(3);   // once the wall is open, until the curtain goes
         // the mark: in the middle of the window, then it grows through the camera
         const mh = bh * sc * .58, mw = mh * 512 / 474, cx = (bx + bw / 2) * (1 - g) + sr.width / 2 * g, cy = (by + bh / 2) * (1 - g) + sr.height / 2 * g;
@@ -337,7 +337,7 @@
       bgw.style.letterSpacing = `${(-.02 - .04 * bk).toFixed(4)}em`;
       const out = range(P, TL.textOut[0], TL.textOut[1]);
       copy.style.opacity = (cin * (1 - out)).toFixed(3);
-      copy.style.filter = cin < .99 ? `blur(${((1 - cin) * 10).toFixed(1)}px)` : '';
+      copy.style.filter = cin < .99 && !window.VFX_LITE ? `blur(${((1 - cin) * 10).toFixed(1)}px)` : '';
       copy.style.transform = `translate(-50%, calc(-50% - ${(out * 12).toFixed(2)}vh)) scale(${(.86 + .14 * cin).toFixed(4)})`;
       items.forEach(it => {
         const t = (P - it.start) / it.dur, w = it.el.offsetWidth, h = it.el.offsetHeight;
@@ -410,7 +410,7 @@
     stage.appendChild(pickT);
     let pickOn = false;
     let booster = null, dead = false;
-    if (window.VFXBooster) window.VFXWall().then(() => dead ? new Promise(() => {}) : window.VFXBooster.mount(bhost, { projects, go: h => (window.VFXGo || (u => (location.href = u)))(h) }))   // (after the wall's visuals)
+    if (window.VFXBooster) window.VFXWall().then(() => window.VFXQuiet ? window.VFXQuiet(4000) : 0).then(() => dead ? new Promise(() => {}) : window.VFXBooster.mount(bhost, { projects, go: h => (window.VFXGo || (u => (location.href = u)))(h) }))   // (after the wall's visuals)
       .then(b => { if (dead) b.destroy(); else booster = b; }).catch(e => console.warn('booster', e));
     // into a project from a booster, then back (the browser's arrow): the boosters again, not the top of the page
     const keepSpot = () => { if (booster && /^(opening|leaving|page)$/.test(booster.state())) try { sessionStorage.setItem('vfx-ret', JSON.stringify({ rel: scrollY - (story.getBoundingClientRect().top + scrollY), t: Date.now() })); } catch (e) {} };

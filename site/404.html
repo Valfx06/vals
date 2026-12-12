@@ -148,7 +148,7 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
 <script>try{var v=JSON.parse(sessionStorage.getItem('vfx-white')||'null');if(v&&Date.now()-v.t<8000){var w=document.createElement('div');w.id='vfx-white';w.dataset.to=v.to;w.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#000;pointer-events:none';document.documentElement.appendChild(w);setTimeout(function(){if(w.isConnected){w.style.transition='opacity .4s';w.style.opacity='0';setTimeout(function(){w.remove()},450);try{sessionStorage.removeItem('vfx-white')}catch(e){}}},5000)}}catch(e){}</script>
 <!-- pictures can't be saved by right click or dragged -->
 <script>document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('img,video,canvas'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('img,video,canvas'))e.preventDefault()});</script>
-<script src="/scripts/lang.js"></script>
+<script src="/scripts/lang.js?v=20261215"></script>
 </head>
 <body>
 <div id="main">
@@ -305,7 +305,7 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
 addEventListener('load', function () { var w = document.getElementById('vfx-white'); if (!w) return; setTimeout(function () { w.style.transition = 'opacity .45s cubic-bezier(.4,0,.2,1)'; w.style.opacity = '0'; setTimeout(function () { w.remove(); }, 500); try { sessionStorage.removeItem('vfx-white'); } catch (e) {} }, 60); });
 </script>
 <script src="/scripts/cursor.js"></script>
-<script src="/scripts/nav.js?v=20261210"></script>
+<script src="/scripts/nav.js?v=20261215"></script>
 <script src="/scripts/footer.js"></script>
 </body>
 </html>

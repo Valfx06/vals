@@ -47,7 +47,7 @@
 
   // ---------- smooth scroll, one loop for everything ----------
   const sheet = $('#sheet'), hero = $('#hero');
-  const lenis = window.Lenis ? new Lenis({ lerp: .085, smoothWheel: true }) : null;
+  const lenis = window.VFX_LITE ? window.VFXLenis : window.Lenis ? new Lenis({ lerp: .085, smoothWheel: true }) : null;
   if (lenis) window.VFXLenis = lenis;
   const frames = [];
   (function loop(t) {

@@ -104,6 +104,29 @@
     [...bar.querySelectorAll('nav a'), ...mn.querySelectorAll('a')].forEach(a => a.classList.toggle('cur', norm(a.getAttribute('href')) === here || (here.startsWith('/work/') && a.getAttribute('href') === '/work/portfolio')));
   }, 300);
 
+  // light mode (lang.js): the bar is not a "negative" of the page any more, so its colour is chosen: black over light, white over dark
+  (function tone() {
+    const logo = bar.querySelector('.logo'), burger = bar.querySelector('.burger');
+    const lum = c => { const m = /rgba?\(([^)]+)\)/.exec(c); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[,/ ]+/).filter(Boolean).map(Number); return a < .5 ? null : (r * .3 + g * .59 + b * .11) / 255; };
+    const light = x => {
+      const y = 38, inside = e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom > y && r.left <= x && r.right > x; };
+      if (mn.classList.contains('on')) return false;
+      const vb = document.querySelector('#vfx-story .vb-bg'); if (vb && inside(vb) && +vb.style.opacity > .5 && getComputedStyle(vb).visibility !== 'hidden') return false;
+      const media = document.querySelector('#vfx-story .vs-media');       // the wall of visuals (it lets the pointer through, so it is looked up by its frame)
+      if (media && media.style.visibility !== 'hidden' && inside(media)) { const m = /inset\(([\d.-]+)px ([\d.-]+)px ([\d.-]+)px ([\d.-]+)px/.exec(media.style.clipPath), r = media.getBoundingClientRect(); if (m && y > r.top + +m[1] && y < r.bottom - m[3] && x > r.left + +m[4] && x < r.right - m[2]) return false; }
+      let c = null;                                                        // the slanted top of a section, over the one before
+      document.querySelectorAll('.vx-edge').forEach(e => { if (e.parentElement.getBoundingClientRect().top > y && inside(e)) { const r = e.getBoundingClientRect(), w = innerWidth, at = r.top + (r.width > w ? (1 - x / w) * Math.tan(7 * Math.PI / 180) * w * Math.min(1, (innerHeight - e.parentElement.getBoundingClientRect().top) / (innerHeight * 1.38)) : 0); if (y > at) c = lum(e.style.background || getComputedStyle(e).backgroundColor); } });
+      if (c !== null) return c > .5;
+      for (const e of document.elementsFromPoint(x, y)) {
+        if (bar.contains(e) || mn.contains(e)) continue;
+        if (/^(IMG|VIDEO|CANVAS)$/.test(e.tagName)) return false;
+        const s = getComputedStyle(e), l = +s.opacity < .5 ? null : lum(s.backgroundColor); if (l !== null) return l > .5;
+      }
+      return false;
+    };
+    setInterval(() => { if (!window.VFX_LITE || window.VFX_INTRO_PENDING || document.hidden) return; logo.classList.toggle('dk', light(34)); burger.classList.toggle('dk', light(innerWidth - 34)); }, 120);
+  })();
+
   // smooth scrolling (the wheel glides instead of jumping: every scroll-linked animation gets fluid). Touch keeps the
   // phone's own scrolling. Pages changing in place keep it.
   // stops on the way: a page registers a point (the boosters: the heart of the portfolio) where a fast scroll halts for a
@@ -125,6 +148,7 @@
       // held at least 0.75 s, and as long as the wheel's momentum keeps coming (up to 2.2 s): a new scroll then goes on
       const swallow = e => { const now = performance.now(); if (now < until) { e.preventDefault(); e.stopPropagation(); until = Math.max(until, Math.min(since + 2200, now + 220)); } };
       ['wheel', 'touchmove'].forEach(ev => addEventListener(ev, swallow, { capture: true, passive: false }));
+      addEventListener('vfx-lite', () => { ['wheel', 'touchmove'].forEach(ev => removeEventListener(ev, swallow, { capture: true })); holds.clear(); });   // (light mode: nothing between the finger and the page)
       addEventListener('keydown', e => { if (performance.now() < until && [' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); } }, true);
       lenis.on('scroll', l => {
         const y = l.animatedScroll, H = document.documentElement.clientHeight, now = performance.now();

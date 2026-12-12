@@ -3,6 +3,42 @@
    appears (the site's own texts and ours), and our scripts ask VFXT(text) for the sentences they cut into words or
    letters. The choice is kept in the browser (localStorage). An "EN / FR" switch sits in the top bar and on the intro.
    During the intro the page switches in place; once in the site, switching reloads the page in the other language. */
+// ---------- the light mode: Android phones with a modest graphics chip (Redmi Note 11 Pro and the like) ----------
+// Same site, same content, without what such a chip cannot redraw at each frame: full-screen filters and blurs, the
+// "negative" menu bar, sharp 3D. Known from the name of the chip, or measured by the intro (intro.js) when it is not fluid.
+// Kept in the browser. ?lite=1 / ?lite=0 to try it anywhere. iPhones, iPads and computers never get it.
+// window.VFX_LITE + the class vfx-lite on <html> + the event "vfx-lite" when it comes on late.
+(() => {
+  if ('VFX_LITE' in window) return;
+  window.VFX_LITE = false;
+  const html = document.documentElement, asked = (/[?&]lite=([01])/.exec(location.search) || [])[1], store = v => { try { localStorage.setItem('vfx-lite', v); } catch (e) {} };
+  // the phone's own scrolling, which follows the finger even when the page is busy; same calls as the smooth scrolling (Lenis)
+  const native = { lite: true, stop() { html.style.overflow = 'hidden'; }, start() { html.style.overflow = ''; }, resize() {}, on() {}, raf() {}, destroy() {},
+    scrollTo(to, o = {}) { const el = typeof to === 'string' ? document.querySelector(to) : to; const y = typeof to === 'number' ? to : el && el.getBoundingClientRect ? el.getBoundingClientRect().top + scrollY + (o.offset || 0) : 0; scrollTo({ top: y, behavior: o.immediate ? 'auto' : 'smooth' }); } };
+  window.VFXLite = () => {
+    if (window.VFX_LITE) return; window.VFX_LITE = true; html.classList.add('vfx-lite'); store('1');
+    const old = window.VFXLenis; if (old && old.destroy) try { old.destroy(); } catch (e) {}
+    window.VFXLenis = native; dispatchEvent(new Event('vfx-lite'));
+  };
+  const s = document.createElement('style');
+  s.textContent = `html.vfx-lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+    html.vfx-lite #vn{mix-blend-mode:normal} html.vfx-lite #vn .logo.dk img{filter:invert(1)} html.vfx-lite #vn .burger.dk i{background:#000}
+    html.vfx-lite .h-gap,html.vfx-lite .h-plus i{mix-blend-mode:normal!important}
+    html.vfx-lite #vfx-story .vs-player{filter:none!important} html.vfx-lite #vt-reviews .glare,html.vfx-lite #vt-services .sv-c .h,html.vfx-lite .cl-c .h{display:none}`;
+  (document.head || html).appendChild(s);
+  // the heavy parts are built when the visitor is not scrolling (at the latest after `max` ms); elsewhere at once
+  let touched = -1e9; ['touchstart', 'touchmove', 'scroll'].forEach(ev => addEventListener(ev, () => { touched = performance.now(); }, { passive: true, capture: true }));
+  window.VFXQuiet = (max = 3000) => !window.VFX_LITE ? Promise.resolve() : new Promise(ok => { const t0 = performance.now(); (function look() { const n = performance.now(); if (n - t0 > max || n - touched > 350) return ok(); setTimeout(look, 80); })(); });
+  if (asked === '0') { try { localStorage.removeItem('vfx-lite'); } catch (e) {} return; }
+  if (asked === '1') return window.VFXLite();
+  if (!/Android/.test(navigator.userAgent)) return;
+  let kept = null; try { kept = localStorage.getItem('vfx-lite'); } catch (e) {}
+  if (kept === '1') return window.VFXLite();
+  if (kept === '0') return;                                                // (a good chip, seen before; the intro can still change that)
+  let gpu = ''; try { const g = document.createElement('canvas').getContext('webgl'), x = g.getExtension('WEBGL_debug_renderer_info'); gpu = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER)); const l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); } catch (e) {}
+  const weak = /Mali-(4\d\d|T\d+|G3\d|G5\d|G7[126]\b)|Adreno \(TM\) ([1-5]\d\d|6[01]\d)\b|PowerVR|SwiftShader/i.test(gpu) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+  if (weak) window.VFXLite(); else store('0');
+})();
 (() => {
   if (window.VFXT) return;
   const KEY = 'vfx-lang';

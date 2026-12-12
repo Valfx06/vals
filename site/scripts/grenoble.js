@@ -42,7 +42,7 @@
 
   // ---------- smooth scroll, one loop for everything ----------
   const sheet = $('#sheet'), hero = $('#hero');
-  const lenis = window.Lenis ? new Lenis({ lerp: .085, smoothWheel: true }) : null;
+  const lenis = window.VFX_LITE ? window.VFXLenis : window.Lenis ? new Lenis({ lerp: .085, smoothWheel: true }) : null;
   if (lenis) window.VFXLenis = lenis;
   const frames = [];
   (function loop(t) {
@@ -212,7 +212,7 @@
     const JM = { d: 0 };
     const stage = (el, opt = {}) => {
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(devicePixelRatio, window.VFX_LITE ? 1.1 : 2));
       renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = opt.exposure || .92; renderer.physicallyCorrectLights = true;
       if (opt.size) renderer.setSize(opt.size, opt.size); else el.appendChild(renderer.domElement);
       const scene = new THREE.Scene();

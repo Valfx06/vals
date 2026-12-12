@@ -241,7 +241,7 @@
     const focusEl = wrap.querySelector('.vb-focus'), glowEl = wrap.querySelector('.vb-glow'), bg = wrap.querySelector('.vb-bg'), flashEl = wrap.querySelector('.vb-flash'), dot = wrap.querySelector('.vb-dot'), hint = wrap.querySelector('.vb-hint'), cap = wrap.querySelector('.vb-cap'), nav = wrap.querySelector('.vb-nav'), count = wrap.querySelector('.vb-count');
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, window.VFX_LITE ? 1.1 : 1.75));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
@@ -267,7 +267,10 @@
     const rim = new THREE.DirectionalLight(0xffffff, 1.4); rim.position.set(4, 2, -4); scene.add(rim);
     const flash = new THREE.PointLight(0xffffff, 0, 6, 2); scene.add(flash);
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
-    const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.anisotropy = Math.min(8, maxAniso); if (srgb) t.encoding = THREE.sRGBEncoding; return t; };
+    const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.anisotropy = Math.min(window.VFX_LITE ? 1 : 8, maxAniso); if (srgb) t.encoding = THREE.sRGBEncoding; return t; };
+
+    // light mode (lang.js): the same prints and metals, without the varnish layer and the fine relief, the costliest part of each pixel
+    const plain = m => { if (window.VFX_LITE) { m.clearcoat = 0; m.bumpMap = null; } return m; };
 
     // =============== the pack ===============
     const PW = 1.75, PH = 2.5, CR = .07, BUL = .16, CUT = PH / 2 - CR - .1;   // width, height, thin seals, how puffed up, tear line
@@ -601,10 +604,10 @@
       });
       return t;
     };
-    const foil = t => (t = lean(t), new THREE.MeshPhysicalMaterial({ map: t.map, roughnessMap: t.rm, metalnessMap: t.rm, bumpMap: t.bump, bumpScale: .01, roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: 1.4 }));
+    const foil = t => (t = lean(t), plain(new THREE.MeshPhysicalMaterial({ map: t.map, roughnessMap: t.rm, metalnessMap: t.rm, bumpMap: t.bump, bumpScale: .01, roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: 1.4 })));
     const palMats = {};
     const makePal = k => palMats[k] || (palMats[k] = { front: foil(packFace(true, PALS[k])), back: foil(packFace(false, PALS[k])),
-      mark: new THREE.MeshPhysicalMaterial({ color: PALS[k].mark, metalness: 1, roughness: .05, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.6 }),
+      mark: plain(new THREE.MeshPhysicalMaterial({ color: PALS[k].mark, metalness: 1, roughness: .05, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.6 })),
       inner: new THREE.MeshStandardMaterial({ color: PALS[k].inner, metalness: 1, roughness: .22, side: THREE.BackSide }) });
     makePal('silver');
     const projMats = {};
@@ -615,7 +618,7 @@
       const T = P.pal;
       const face = (fr, L) => { const mt = foil(STYLE ? packFace3(fr, P, L, STYLE) : packFace2(fr, P, L)); if (STYLE) { mt.clearcoat = STYLE_COAT[STYLE][0]; mt.clearcoatRoughness = STYLE_COAT[STYLE][1]; } return mt; };
       return projMats[P.key] = { front: face(true, logos), back: face(false, null),
-        mark: new THREE.MeshPhysicalMaterial({ color: T.mark, metalness: 1, roughness: .05, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.6 }),
+        mark: plain(new THREE.MeshPhysicalMaterial({ color: T.mark, metalness: 1, roughness: .05, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.6 })),
         inner: new THREE.MeshStandardMaterial({ color: T.inner, metalness: 1, roughness: .22, side: THREE.BackSide }) };
     }
     const matsFor = P => projMats[P.key] || makePal(P.finish);
@@ -808,7 +811,7 @@
       ink(g => { g.textAlign = 'center'; g.font = `900 46px ${FONT}`; spacing(g, '-1px'); g.fillText('VAL FX', CPW / 2, CPH - 150); g.font = `600 17px ${FONT}`; spacing(g, '6px'); g.fillText('PROJECT CARD  ·  SERIES 01', CPW / 2, CPH - 110); });
       return backTexes[k] = { map: tex(cc, true), rm: tex(cm) };
     }
-    const backCardMat = new THREE.MeshPhysicalMaterial({ map: backFace('silver').map, roughnessMap: backFace('silver').rm, metalnessMap: backFace('silver').rm, roughness: 1, metalness: 1, clearcoat: .6, clearcoatRoughness: .15 });
+    const backCardMat = plain(new THREE.MeshPhysicalMaterial({ map: backFace('silver').map, roughnessMap: backFace('silver').rm, metalnessMap: backFace('silver').rm, roughness: 1, metalness: 1, clearcoat: .6, clearcoatRoughness: .15 }));
 
     // holo foil: a rainbow that slides over the chrome parts of the card as it turns
     const holoTex = (() => { const [c, g] = canvas(512, 64); const gr = g.createLinearGradient(0, 0, 512, 0);
@@ -912,7 +915,7 @@
 
     const cards = items.map((p, i) => {
       const g = new THREE.Group(); g.visible = false; scene.add(g);
-      const front = new THREE.Mesh(faceGeo, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 1, metalness: 1, clearcoat: .8, clearcoatRoughness: .12, emissive: 0xffffff, emissiveIntensity: 0 }));
+      const front = new THREE.Mesh(faceGeo, plain(new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 1, metalness: 1, clearcoat: .8, clearcoatRoughness: .12, emissive: 0xffffff, emissiveIntensity: 0 })));
       front.position.z = .0072; g.add(front);
       const holo = new THREE.Mesh(faceGeo, holoShader()); holo.position.z = .0082; g.add(holo);
       const back = new THREE.Mesh(faceGeo, backCardMat); back.rotation.y = Math.PI; back.position.z = -.0072; g.add(back);
@@ -1073,7 +1076,7 @@
         h.rotation.set(0, a + spin, 0); h.scale.setScalar(Math.max(.0001, ss));
         h.visible = ss > .002;
         d.mh.position.copy(h.position);                                     // (mirrorRoot flips it under the floor)
-        d.mh.rotation.copy(h.rotation); d.mh.scale.copy(h.scale); d.mh.visible = h.visible && !DBG.nomir && grow > .97 && !(picked2 === d && d.g.parent !== h);
+        d.mh.rotation.copy(h.rotation); d.mh.scale.copy(h.scale); d.mh.visible = h.visible && !DBG.nomir && !window.VFX_LITE && grow > .97 && !(picked2 === d && d.g.parent !== h);
         d.p = front;
         if (d.dressed !== 2) dressDeck(d);
       });
@@ -1503,6 +1506,7 @@
     function frame(now) {
       if (!live) return;
       requestAnimationFrame(frame);
+      if (window.VFX_LITE && now - last < 30 && !drag) return;               // (light mode: 30 pictures a second are enough for the ring; every one of them while it is held)
       const dt = Math.min(.05, (now - last) / 1000); last = now;
       if (!onScreen || grow <= .001 || state === 'page') return;
       if (dbgApi) window.__vb = dbgApi;                                    // (preview tool: the pack on screen)
@@ -1522,7 +1526,7 @@
       const ps = packScale();
       const ringOn = state === 'swarm' || state === 'choose' || state === 'picking';
       bg.style.opacity = clamp(grow * 1.4).toFixed(3); wrap.classList.toggle('ring', ringOn);
-      { const want = Math.min(devicePixelRatio, ringOn || state === "idle" ? 1.3 : 1.75); if (Math.abs(renderer.getPixelRatio() - want) > .01) { renderer.setPixelRatio(want); size(); } }   // (the ring: a little lighter on the GPU, the close-up: full sharpness)
+      { const want = Math.min(devicePixelRatio, ringOn || state === "idle" ? (window.VFX_LITE ? 1 : 1.3) : window.VFX_LITE ? 1.3 : 1.75); if (Math.abs(renderer.getPixelRatio() - want) > .01) { renderer.setPixelRatio(want); size(); } }   // (the ring: a little lighter on the GPU, the close-up: full sharpness)
       { const co = clamp((grow - .28) / .32); if (co !== lastCo) { renderer.domElement.style.opacity = co < 1 ? co.toFixed(3) : ''; lastCo = co; } }
       cam.position.y = (1 - smooth(clamp(grow * 1.1))) * visH * .5;        // it all rises in with the scroll, and sinks back out
 
@@ -1750,7 +1754,7 @@
     // ...then the ring is dressed and drawn once off screen, so its textures and shaders are on the GPU before it is ever seen
     const warmRT = new THREE.WebGLRenderTarget(8, 8);
     const projQueue = PROJ.slice();
-    const nextProj = () => { const P = projQueue.shift(); if (!P) return; idle(() => makeProj(P).then(() => nextProj())); };
+    const nextProj = () => { const P = projQueue.shift(); if (!P) return; (window.VFXQuiet ? window.VFXQuiet(1500) : Promise.resolve()).then(() => idle(() => makeProj(P).then(() => nextProj()))); };
     idle(() => { makePal('black'); nextProj(); idle(() => { idle(() => {
       if (!live || state !== 'idle') return;
       deck.forEach(d => dressDeck(d)); poseDeck(DP.T);

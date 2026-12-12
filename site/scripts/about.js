@@ -220,7 +220,7 @@
   function makeMap(section, life) {
     const stage = section.querySelector('.stage'), pins = [...section.querySelectorAll('.pin')], card = section.querySelector('.card'), steps = [...section.querySelectorAll('.steps button')];
     const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.outputEncoding = THREE.sRGBEncoding; renderer.setClearColor(0x000000, 1);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, window.VFX_LITE ? 1.1 : 1.5)); renderer.outputEncoding = THREE.sRGBEncoding; renderer.setClearColor(0x000000, 1);
     stage.prepend(renderer.domElement);
     const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x000000, 4.5, 10);
     const cam = new THREE.PerspectiveCamera(36, 1, .05, 50);

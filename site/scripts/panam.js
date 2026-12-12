@@ -83,7 +83,7 @@
 
   // ---------- smooth scroll, one loop for everything ----------
   const sheet = $('#sheet'), hero = $('#hero');
-  const lenis = window.Lenis ? new Lenis({ lerp: .085, smoothWheel: true }) : null;
+  const lenis = window.VFX_LITE ? window.VFXLenis : window.Lenis ? new Lenis({ lerp: .085, smoothWheel: true }) : null;
   if (lenis) window.VFXLenis = lenis;
   const frames = [];
   (function loop(t) {
@@ -317,7 +317,7 @@
   (() => {
     const sec = $('#live'), pin = $('.pin', sec); if (!window.THREE) return;
     const R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1;
+    R.setPixelRatio(Math.min(devicePixelRatio, window.VFX_LITE ? 1.1 : 2)); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1;
     R.domElement.className = 'mac'; pin.prepend(R.domElement);
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
     if (THREE.RoomEnvironment) scene.environment = new THREE.PMREMGenerator(R).fromScene(new THREE.RoomEnvironment(), .04).texture;

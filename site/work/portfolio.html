@@ -69,7 +69,7 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
 <script>try{var v=JSON.parse(sessionStorage.getItem('vfx-white')||'null');if(v&&Date.now()-v.t<8000){var w=document.createElement('div');w.id='vfx-white';w.dataset.to=v.to;w.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#000;pointer-events:none';document.documentElement.appendChild(w);setTimeout(function(){if(w.isConnected){w.style.transition='opacity .4s';w.style.opacity='0';setTimeout(function(){w.remove()},450);try{sessionStorage.removeItem('vfx-white')}catch(e){}}},5000)}}catch(e){}</script>
 <!-- pictures can't be saved by right click or dragged -->
 <script>document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('img,video,canvas'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('img,video,canvas'))e.preventDefault()});</script>
-<script src="/scripts/lang.js"></script>
+<script src="/scripts/lang.js?v=20261215"></script>
 </head>
 <body>
 <h1 class="vfx-sr">Les projets de VAL FX, graphiste sportif</h1>
@@ -92,10 +92,10 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
 </ul>
 
 <script src="/scripts/cursor.js"></script>
-<script src="/scripts/nav.js?v=20261210"></script>
+<script src="/scripts/nav.js?v=20261215"></script>
 <script src="/scripts/logo-noir.js"></script>
 <script src="/scripts/footer.js"></script>
-<script src="/scripts/booster.js?v=20261210"></script>
+<script src="/scripts/booster.js?v=20261215"></script>
 <script src="/scripts/portfolio.js?v=20261211"></script>
 </body>
 </html>

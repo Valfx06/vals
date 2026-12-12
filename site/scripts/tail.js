@@ -415,7 +415,7 @@
   function makePlanet(section, life, pics) {
     const stage = section.querySelector('.stage'), nm = section.querySelector('.country .nm'), no = section.querySelector('.country .no');
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, window.VFX_LITE ? 1.1 : 1.5));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.setClearColor(0x000000, 1);
     stage.prepend(renderer.domElement);
@@ -525,13 +525,15 @@
       renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
     }
     // ready before it is seen: its shaders and pictures are prepared while the page is idle, so it does not freeze the scroll when it comes in
-    const warm = () => { if (!life.on) return; try { size(); renderer.compile(scene, cam); renderer.render(scene, cam); } catch (e) {} };
+    const warm = () => window.VFX_LITE ? window.VFXQuiet(6000).then(warmNow) : warmNow();   // (light mode: not while the visitor scrolls)
+    const warmNow = () => { if (!life.on) return; try { size(); renderer.compile(scene, cam); renderer.render(scene, cam); } catch (e) {} };
     (window.requestIdleCallback || (f => setTimeout(f, 1200)))(warm, { timeout: 2500 });
     setTimeout(warm, 4000);                                              // (again, once its pictures have arrived)
     return {
       sleep() { awake = false; },
       dispose() { renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) {} },
       frame(p, enter) {
+        if (window.VFX_LITE && awake && performance.now() - last < 30) return;   // (light mode: 30 pictures a second)
         size();
         const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; awake = true;
         // scroll: the camera comes from far and high to a close, low, wide angle; the planet and the ring turn

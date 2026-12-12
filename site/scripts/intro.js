@@ -128,10 +128,23 @@
   function build() {
     if (done) return;
     THREE.RectAreaLightUniformsLib.init();
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: !window.VFX_LITE, alpha: true });
     cleanup = () => { renderer.dispose(); renderer.forceContextLoss(); };   // if the intro ends before its scene is ready (start() replaces it)
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    // how finely the 3D is drawn: full, or less in the light mode (lang.js). On Android it is also measured as it plays (pace):
+    // if the pictures do not follow, it goes down a step, and the rest of the site gets the light mode too
+    const STEPS = [1.5, 1, .75]; let step = window.VFX_LITE ? 1 : 0; const ratio = () => Math.min(devicePixelRatio, STEPS[step]);
+    let paceN = 0, paceT = 0, slow = 0;
+    const pace = () => {
+      if (step >= STEPS.length - 1 || !(window.VFX_LITE || /Android/.test(navigator.userAgent))) return;
+      const n = performance.now(); if (!paceN++) { paceT = n; return; }
+      if (paceN <= 22) return;
+      const ms = (n - paceT) / 22; paceN = 0;
+      slow = ms > 25 && ms < 400 ? slow + 1 : 0;
+      if (slow >= (window.VFX_LITE ? 1 : 2)) { slow = 0; step++;                // (twice in a row: not for one hiccup)
+        if (window.VFXLite) window.VFXLite(); renderer.setPixelRatio(ratio()); composer.setPixelRatio(ratio()); renderer.setSize(VW(), VH(), false); composer.setSize(VW(), VH()); }
+    };
+    renderer.setPixelRatio(ratio());
     renderer.setSize(VW(), VH(), false);
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -150,12 +163,13 @@
     // high-precision buffers so the dark gradients do not band
     const rt = new THREE.WebGLRenderTarget(VW(), VH(), { type: THREE.HalfFloatType });
     const composer = new THREE.EffectComposer(renderer, rt);
-    composer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    composer.setPixelRatio(ratio());
     composer.setSize(VW(), VH());
     composer.addPass(new THREE.RenderPass(scene, cam));
     const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(VW(), VH()), .32, .5, .72);
     // the glow too works in high precision, otherwise it shows rings around the screens
     [bloom.renderTargetBright, ...bloom.renderTargetsHorizontal, ...bloom.renderTargetsVertical].forEach(t => { t.texture.type = THREE.HalfFloatType; t.dispose(); });
+    { const full = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => { const k = window.VFX_LITE ? .5 : 1; full(Math.round(w * k), Math.round(h * k)); }; }   // (light mode: the glow at half size)
     composer.addPass(bloom);
     // the glow adds light but must not fill the see-through centre display
     Object.assign(bloom.materialCopy, { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
@@ -582,6 +596,10 @@
         spill.position.copy(s.centre).addScaledVector(s.normal, 1.1).add(new THREE.Vector3(0, -.5, 0));
         scene.add(spill);
       });
+      // light mode: the three screens light the room, without the small reflections and the doubled side lights (hardly seen, costly)
+      const lighter = () => { const all = []; scene.traverse(o => { if (o.isPointLight) o.visible = false; if (o.isRectAreaLight) all.push(o); }); all.sort((a, b) => b.intensity * b.width * b.height - a.intensity * a.width * a.height).forEach((l, i) => { if (i > 2) l.visible = false; });
+        scene.traverse(o => { if (o.isMesh && o.material.clearcoat) { o.material.clearcoat = 0; o.material.needsUpdate = true; } }); };
+      if (window.VFX_LITE) lighter(); else addEventListener('vfx-lite', lighter, { once: true });
       clearTimeout(timeout);
       try { if (!/[?&]introAt=/.test(qs)) frame(0); } catch (e) {}          // its first picture is drawn now, behind the preloader: no hitch when it starts
       part.scene = 1; onLoaded = start;
@@ -653,10 +671,15 @@
       draw(t, 0);
     }
     // t: time since the start (for the opening blur), k: 0..1 landing in the centre screen (glow, grain and vignette go)
+    const still = { p: new THREE.Vector3(), q: new THREE.Quaternion(), n: 0 };
     function draw(t, k) {
-      syncSize(); atTop();
+      if (window.VFX_LITE && mode === 'choose') {                            // light mode: nothing is drawn again while nothing moves
+        if (cam.position.distanceToSquared(still.p) < 1e-6 && Math.abs(still.q.dot(cam.quaternion)) > 1 - 1e-8 && VW() === lastW && VH() === lastH) { if (++still.n > 20 && still.n % 40) return; } else still.n = 0;
+        still.p.copy(cam.position); still.q.copy(cam.quaternion);
+      }
+      syncSize(); atTop(); pace();
       // out of focus behind the chair, sharpening slowly as the camera rises
-      const r = Math.min(1, t / 2.4);
+      const r = window.VFX_LITE ? 1 : Math.min(1, t / 2.4);                  // (light mode: no blur, it would be redrawn over the whole screen at each frame)
       canvas.style.filter = r < 1 ? `blur(${(12 * Math.pow(1 - r, 1.5)).toFixed(2)}px)` : '';
       if (holder) holder.style.filter = canvas.style.filter;
       grade.uniforms.time.value = performance.now() / 1000 % 100;
@@ -784,7 +807,7 @@
         const tp = focusPose(focus);
         spring(pose.p, pose.v, tp.p, 7, dt); spring(pose.l, pose.w, tp.l, 8, dt);
         par.x += (par.tx - par.x) * (1 - Math.exp(-dt * 3)); par.y += (par.ty - par.y) * (1 - Math.exp(-dt * 3));
-        const breathe = Math.sin((now - chooseT) / 1600) * .05;               // never quite still
+        const breathe = window.VFX_LITE ? 0 : Math.sin((now - chooseT) / 1600) * .05;               // never quite still
         cam.position.copy(pose.p).add(V(par.x * .4, par.y * .22 + breathe, 0));
         cam.lookAt(pose.l.clone().add(V(par.x * .12, par.y * .08, 0)));
         pick(); placeLabels(); draw(99, 0);

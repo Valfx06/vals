@@ -70,7 +70,7 @@ html:not(.vfx-about-in) #main{opacity:0!important}
 <!-- pictures can't be saved by right click or dragged -->
 <script>document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('img,video,canvas'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('img,video,canvas'))e.preventDefault()});</script>
 <script>setTimeout(function(){document.documentElement.classList.add('vfx-about-in')},6000)</script>
-<script src="/scripts/lang.js"></script>
+<script src="/scripts/lang.js?v=20261215"></script>
 </head>
 <body>
 <h1 class="vfx-sr">À propos de Valentin Michaut (VAL FX), graphiste sportif</h1>
@@ -127,11 +127,11 @@ html:not(.vfx-about-in) #main{opacity:0!important}
 addEventListener('load', function () { var w = document.getElementById('vfx-white'); if (!w) return; setTimeout(function () { w.style.transition = 'opacity .45s cubic-bezier(.4,0,.2,1)'; w.style.opacity = '0'; setTimeout(function () { w.remove(); }, 500); try { sessionStorage.removeItem('vfx-white'); } catch (e) {} }, 60); });
 </script>
 <script src="/scripts/cursor.js"></script>
-<script src="/scripts/nav.js?v=20261210"></script>
+<script src="/scripts/nav.js?v=20261215"></script>
 <script src="/vendor/three/build/three.min.js"></script>
 <script src="/scripts/logo-noir.js"></script>
-<script src="/scripts/tail.js?v=20261212"></script>
+<script src="/scripts/tail.js?v=20261215"></script>
 <script src="/scripts/footer.js"></script>
-<script src="/scripts/about.js?v=20261211"></script>
+<script src="/scripts/about.js?v=20261215"></script>
 </body>
 </html>
