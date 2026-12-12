@@ -66,53 +66,26 @@
   let onSkip = () => finish();
   skip.addEventListener('click', () => onSkip());
 
-  // ---------- the preloader: VAL [a visual] FX, the visuals follow one another in the middle while the number counts to 100 % ----------
+  // ---------- the preloader: the VAL logo in the centre, a small number under it that counts to 100 % ----------
   // The number follows what really loads: the 3D's scripts, the desk (by its bytes), the scene itself, and the page's wall of
   // visuals (site3d.js). PRE.min = it always stays that long, PRE.wall = after that the wall is no longer waited for,
-  // PRE.max = the 3D is still not ready, straight to the site, PRE.beat = how long each visual stays.
-  // At 100 % the visual closes, VAL and FX part like a curtain and the 3D is behind.
-  const PRE = { min: 2500, wall: 5000, max: 8000, beat: 340 };
-  const SHOTS = [21, 14, 20, 10, 3, 16, 8, 13, 2, 11];                      // (assets/wall/sm: colours that contrast from one to the next)
+  // PRE.max = the 3D is still not ready, straight to the site.
+  const PRE = { min: 2500, wall: 5000, max: 8000 };
   const part = { deps: 0, desk: 0, scene: 0 };                              // (each from 0 to 1)
   const pre = document.createElement('div'); pre.setAttribute('aria-hidden', 'true');
-  // the letters of the VAL FX logotype (the same as scripts/cards/valfx-*.png), drawn: sharp at any size, there at once.
-  // Everything is measured in --u, the logotype's own unit (its letters are 436 high).
   pre.innerHTML = `<style>
-      .vpl{--u:min((100vw - 80px)/2919,.078vh);--g:calc(var(--u)*44);position:absolute;inset:0;z-index:5;background:#000;color:#fff;overflow:hidden;display:grid;place-content:center;
-        grid-template-columns:calc(var(--u)*1300) calc(var(--u)*696) calc(var(--u)*835);gap:var(--g);align-items:end;transition:background .7s ease .15s;font-family:"BDO Grotesk Variable","BDO Grotesk",Inter,sans-serif}
-      .vpl svg{display:block;width:100%;height:calc(var(--u)*436);overflow:hidden;fill:#fff}
-      .vpl .w{transition:transform .95s cubic-bezier(.75,0,.2,1)}
-      .vpl path{transform:translateY(470px);transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d)} .vpl.in path{transform:none}
-      .vpl .sh{position:relative;height:calc(var(--u)*870);overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)} .vpl.on .sh{clip-path:inset(0)}
-      .vpl .sh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
-      .vpl .nb{grid-column:3;grid-row:1;align-self:start;justify-self:end;overflow:hidden;font-weight:1000;font-size:calc(var(--u)*210);line-height:.76;letter-spacing:-.045em;padding:.09em .045em 0 .1em;margin-right:-.02em;white-space:nowrap}
-      .vpl .nb b{display:block;font-weight:inherit;transform:translateY(115%);transition:transform .7s cubic-bezier(.2,.8,.2,1) .3s} .vpl.in .nb b{transform:none}
-      .vpl .v{grid-column:1;grid-row:1} .vpl .sh{grid-column:2;grid-row:1} .vpl .f{grid-column:3;grid-row:1}
-      @media (max-aspect-ratio:1/1){.vpl{--u:min((100vw - 40px)/1300,.0325vh);grid-template-columns:calc(var(--u)*835) calc(var(--u)*421)}
-        .vpl .v{grid-column:1/3;grid-row:1} .vpl .sh{grid-column:1/3;grid-row:2;height:calc(var(--u)*1400)} .vpl .f{grid-column:1;grid-row:3} .vpl .nb{grid-column:2;grid-row:3;align-self:end;font-size:calc(var(--u)*168);margin-bottom:-.03em}}
-      @supports (height:1svh){@media (max-aspect-ratio:1/1){.vpl{--u:min((100vw - 40px)/1300,.0375svh)}}}
-      .vpl.out{background:transparent} .vpl.out .sh{clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
-      .vpl.out .v{transform:translateX(-100vw)} .vpl.out .f{transform:translateX(100vw)}
-      .vpl.out .nb b{transform:translateY(-115%);transition:transform .45s cubic-bezier(.7,0,.3,1)}
-    </style>
-    <div class="w v"><svg viewBox="0 0 1300 436"><path style="--d:0ms" d="M2 0H143L240.5 313L337 0H473L313 436H165Z"/><path style="--d:60ms" fill-rule="evenodd" d="M603 0H750L912 436H771L751 364H597L577 436H440ZM675 114L723 270H626Z"/><path style="--d:120ms" d="M956 0H1090V328H1300V436H956Z"/></svg></div>
-    <div class="sh"></div>
-    <div class="w f"><svg viewBox="1565 0 835 436"><path style="--d:180ms" d="M1565 0H1897V94H1700V170H1869V258H1700V436H1565Z"/><path style="--d:240ms" d="M1940 0H2089L2165 134L2240 0H2387L2253 209L2400 436H2247L2162 296L2078 436H1926L2076 209Z"/></svg></div>
-    <div class="nb"><b>0%</b></div>`;
+      .vpl{position:absolute;inset:0;z-index:5;background:#000;color:#fff;transition:background .7s ease;font-family:"BDO Grotesk Variable","BDO Grotesk",Inter,sans-serif}
+      .vpl img{position:absolute;left:50%;top:50%;width:clamp(84px,7vw,120px);height:auto;transform:translate(-50%,-50%);opacity:0;transition:opacity .6s ease}
+      .vpl .nb{position:absolute;left:0;right:0;top:calc(50% + clamp(84px,7vw,120px)*.463 + 24px);text-align:center;font-weight:1000;font-size:16px;line-height:1;letter-spacing:-.02em;opacity:0;transition:opacity .4s ease}
+      .vpl.in img,.vpl.in .nb{opacity:1}
+      .vpl.out{background:transparent;transition-delay:.28s} .vpl.out img,.vpl.out .nb{opacity:0;transition:opacity .28s ease}      /* (gone before the chair's own logo shows) */
+    </style><img src="${BASE}val-logo.png" alt="" width="512" height="474"><div class="nb">0%</div>`;
   pre.className = 'vpl'; overlay.appendChild(pre);
   const preT = performance.now(); let onLoaded = null;
   requestAnimationFrame(() => requestAnimationFrame(() => pre.classList.add('in')));
   {
-    const num = pre.querySelector('.nb b'), box = pre.querySelector('.sh'), shots = [];
-    let shown = 0, last = preT, txt = -1, turn = 0, at = -1e9;
-    // the visuals come one after the other, so that they never hold back the 3D; each is shown once it is decoded
-    SHOTS.reduce((p, k) => p.then(() => { if (done || !pre.isConnected || pre.classList.contains('out')) return; const i = new Image(); i.alt = ''; if (k === SHOTS[0] || k === SHOTS[1]) i.fetchPriority = 'high'; i.src = `/assets/wall/sm/w${String(k).padStart(2, '0')}.webp`; return i.decode().then(() => { shots.push(i); }, () => {}); }), Promise.resolve());
-    const next = now => {
-      if (now - at < PRE.beat || !shots.length || (shots.length < 2 && turn)) return;
-      const i = shots[turn % shots.length]; at = now; box.appendChild(i);     // (on top of the one before)
-      if (turn++) i.animate([{ clipPath: 'inset(100% 0 0 0)', transform: 'scale(1.12)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: PRE.beat * .85, easing: 'cubic-bezier(.6,0,.1,1)' });
-      else { pre.classList.add('on'); at = now + 260; }                        // (the first one: the time the frame takes to open)
-    };
+    const num = pre.querySelector('.nb');
+    let shown = 0, last = preT, txt = -1;
     (function tick(now) {
       if (done || !pre.isConnected) return;
       const age = now - preT, wall = window.VFXWallDone ? window.VFXWallDone() : 0, full = onLoaded && (wall >= 1 || age > PRE.wall);
@@ -121,10 +94,9 @@
       const dt = Math.min(.05, Math.max(0, now - last) / 1000); last = now;
       shown = Math.max(shown, Math.min(to, shown + Math.max((to - shown) * (1 - Math.exp(-dt * 9)), full ? dt * .5 : 0)));
       const n = Math.round(shown * 100); if (n !== txt) num.textContent = (txt = n) + '%';
-      if (!full || shown < .88) next(now);                                     // (the last visual stays for the 100 %)
-      if (full && shown >= .999 && age > PRE.min - 180) return void setTimeout(() => {       // a beat on 100 %, then the curtain opens on the 3D
+      if (full && shown >= .999 && age > PRE.min - 180) return void setTimeout(() => {       // a beat on 100 %, then the 3D comes in behind
         if (done) return;
-        corner.forEach(e => { e.style.visibility = ''; }); pre.classList.add('out'); setTimeout(() => pre.remove(), 1050); onLoaded();
+        corner.forEach(e => { e.style.visibility = ''; }); pre.classList.add('out'); setTimeout(() => pre.remove(), 1020); onLoaded();
       }, 180);
       requestAnimationFrame(tick);
     })(preT);
