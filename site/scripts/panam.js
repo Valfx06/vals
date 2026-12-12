@@ -9,9 +9,9 @@
   const smooth = t => t * t * (3 - 2 * t);
   const IMG = n => '/assets/panam/' + n + '.jpg';
 
-  // ---------- French: the texts written for it in the page (data-fr) replace the English ones ----------
-  if (FR) {
-    $$('[data-fr]').forEach(el => { el.innerHTML = el.dataset.fr; });
+  // ---------- the page is written in French; in English the texts kept in data-en replace them ----------
+  if (!FR) $$('[data-en]').forEach(el => { el.innerHTML = el.dataset.en; });
+  else {
     $$('[data-fr-suf]').forEach(el => { el.dataset.suf = el.dataset.frSuf; });
     document.documentElement.lang = 'fr';
   }

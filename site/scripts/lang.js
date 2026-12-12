@@ -1,5 +1,5 @@
 /* VAL FX: French / English (prototype).
-   The site is written in English but opens in French by default (what Google reads); English only when chosen. In French, every text of the page that has a translation below is swapped as it
+   The site opens in French by default (what Google reads); English only when chosen. In French, every text of the page that has a translation below is swapped as it
    appears (the site's own texts and ours), and our scripts ask VFXT(text) for the sentences they cut into words or
    letters. The choice is kept in the browser (localStorage). An "EN / FR" switch sits in the top bar and on the intro.
    During the intro the page switches in place; once in the site, switching reloads the page in the other language. */
@@ -283,6 +283,10 @@
     try { localStorage.setItem(KEY, l); } catch (e) {}
     if (!live) { try { sessionStorage.setItem('vfx-intro-seen', '1'); } catch (e) {} location.reload(); return; }
     lang = l; window.VFX_LANG = l; document.documentElement.lang = l;
+    // texts written in French in the page itself, their English in data-en
+    busy = true;
+    document.querySelectorAll('[data-en]').forEach(el => { if (el._fr == null && l === 'en') el._fr = el.innerHTML; const h = l === 'en' ? el.dataset.en : el._fr; if (h != null) el.innerHTML = h; });
+    busy = false;
     if (l === 'fr') apply(document.documentElement);
     else { busy = true; orig.forEach((v, n) => { if (typeof v === 'string') n.nodeValue = v; else n.setAttribute(v.attr, v.v); }); orig.clear(); busy = false; }
     document.querySelectorAll('.vfx-lang').forEach(paint);

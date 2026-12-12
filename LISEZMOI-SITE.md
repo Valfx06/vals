@@ -40,7 +40,7 @@ Ce dossier contient tout le site. Framer n'est plus utilisé, et il n'y a **rien
 
 **Toutes les pages sont écrites à la main.** Il ne reste plus rien de l'export Framer. Pour les pages projets, Contact et 404, tout ce qu'elles montrent est dans leur fichier `.html`, ce qui les rend faciles à modifier. Les pages À propos et Projets donnent seulement la place, et des scripts construisent ce qu'on voit. L'accueil est entre les deux (voir plus bas). Les anciennes pages Framer sont dans les archives (`pages-framer/`).
 
-**Modifier un texte de la page Contact** : dans `contact.html`, le texte anglais est entre les balises. La version française est dans `data-fr="…"`, juste à côté. Pour le texte gris d'un champ vide, l'anglais est dans `placeholder="…"` et le français dans `data-fr-ph="…"`.
+**Modifier un texte de la page Contact** : dans `contact.html`, le texte français est entre les balises. La version anglaise est dans `data-en="…"`, juste à côté. Pour le texte gris d'un champ vide, le français est dans `placeholder="…"` et l'anglais dans `data-en-ph="…"`.
 
 **La page À propos** (`about.html`) ne contient presque rien : elle donne seulement la place (`#va-root`), et ce sont deux scripts qui construisent ce qu'on voit. Pour modifier un texte :
 - la carte du parcours, ses étapes (Angoulême, Bordeaux, Paris, Grenoble) et la liste des pays du globe sont dans `scripts/about.js`, en haut du fichier (`STOPS` et `COUNTRIES`) ;
@@ -54,15 +54,15 @@ La page reste noire tant que la carte n'est pas prête, puis elle apparaît d'un
 La liste cachée `#vp-list` donne l'adresse de la page des projets qui n'ont pas de `page` dans `PROJ` (RB Leipzig, Panam All Starz, Palms Bet, Matchday). Pour ajouter un projet, le plus simple est de lui donner un `page` dans `PROJ`.
 Après un clic sur une carte, la flèche retour du navigateur ramène la page Projets à l'endroit où on l'avait quittée.
 
-**La page d'accueil** (`index.html`) contient le haut de la page : la photo, « Sports Graphic Designer », « Explore Now », les petits textes du bas, le grand « VAL FX » (une image), les croix, et le début du bloc blanc « (About Us) ». Les textes anglais sont dans le fichier ; leur traduction est dans `lang.js`, comme avant. Les scripts construisent le reste :
-- `scripts/site3d.js` fait apparaître les lettres de « VAL FX » à l'arrivée, puis montre le bloc du haut. Il construit aussi toute la suite de la page sous « (About Us) », avec le booster ;
+**La page d'accueil** (`index.html`) contient le haut de la page : la photo, « Graphiste sportif », « Découvrir », les petits textes du bas, le grand « VAL FX » (une image), les croix, et le début du bloc blanc « (À propos) ». Les textes français sont dans le fichier, l'anglais dans `data-en="…"` juste à côté. Les scripts construisent le reste :
+- `scripts/site3d.js` fait apparaître les lettres de « VAL FX » à l'arrivée, puis montre le bloc du haut. Il construit aussi toute la suite de la page sous « (À propos) », avec le booster ;
 - `scripts/tail.js` ajoute les avis et la scène 360 ;
 - `scripts/intro.js` fait l'intro 3D, qui montre l'accueil dans l'écran du milieu.
 Les projets du booster et des avis viennent de la liste cachée `#vh-list`, en bas du fichier : pour chacun, sa page, son numéro, son nom, son image et l'image au survol. L'entrée qui porte `data-all` est la carte « See all ».
 L'animation d'arrivée de la photo et des textes est un petit script placé juste après la page. Il reprend exactement les durées et les mouvements de Framer. Les noms `data-framer-name` (Hero, Top, Services, Place Your Logo Here, About) sont gardés exprès, car les scripts s'en servent pour trouver les blocs.
 
 **La page 404** (`404.html`) a sa propre idée : « cette page est hors-jeu ». En grand, on lit 4 [carte] 4 : le zéro est une carte de la collection, celle qui manque. Elle est dessinée comme les cartes de la collection, avec le même dessin que `booster.js` en finition argent : la photo de l'accueil, VAL à la place du logo du club, le numéro 404/06, le panneau vitré avec les mots, le cadre argent, et au dos l'argent avec la marque VAL (sans les cercles du booster). Elle penche vers la souris avec les mêmes angles et les mêmes lumières que les cartes de la page Projets, et elle se retourne au clic. Sur téléphone, elle flotte toute seule et se retourne au toucher. Le script cache lui-même la face qui n'est pas tournée vers l'écran, parce que Safari montrait la face avant à l'envers au lieu du dos. La page est volontairement légère : sous la carte, il n'y a que « Back to home », au milieu ; le titre « Page not found » est seulement pour les lecteurs d'écran et les moteurs de recherche (`h1.p4-sr`). Tout est dans le fichier :
-- les textes anglais sont entre les balises, et le français dans `data-fr="…"` juste à côté, comme sur Contact ;
+- les textes français sont entre les balises, et l'anglais dans `data-en="…"` juste à côté, comme sur Contact ;
 - les mots écrits sur la carte, ainsi que la photo (`PHOTO`), son cadrage (`ZOOM`, `PHOTO_Y`), la taille de la marque et de la ligne du dos (`MARK_W`, `BACK_PX`), sont en haut du premier script de la carte ;
 - les tailles se règlent en haut du style : `--F` pour les 4, `--ch` pour la hauteur de la carte.
 Sur téléphone, les deux 4 vont dans deux coins, avec la carte au milieu. Tous les chemins de la page commencent par `/`, parce qu'elle peut s'afficher à n'importe quelle profondeur d'adresse. L'ancienne version est dans les archives (`pages-remplacees/404.html`).
@@ -138,6 +138,8 @@ Compare deux versions du site, image par image, sur ordinateur, tablette et tél
 ## Référencement (SEO) et icônes
 
 - **Langue :** le site s'ouvre en **français par défaut** (c'est ce que Google lit). L'anglais ne s'affiche que si le visiteur clique sur EN, et ce choix est gardé dans son navigateur. Réglage dans `scripts/lang.js` (`let lang = 'fr'`).
+- **Textes lisibles sans script :** le français est écrit directement dans les pages. Dans `about.html`, les textes de la carte, des pays et des offres (dessinés par `about.js` et `tail.js`) sont recopiés dans un bloc non visible pour Google et les lecteurs d'écran : si tu changes un de ces textes dans les scripts, change-le aussi là.
+- **Vidéos :** 8 vidéos ont été allégées ; les originales sont dans `_archives-site-valfx/videos-avant-allegement/`.
 - **En-tête de chaque page** (`<title>`, description, canonical, aperçus Open Graph/Twitter, icônes) : tout est entre `<title>` et la fin du bloc `<!-- seo: ... -->`. Les textes sont en français et reprennent « Valentin Michaut », « VAL FX » et « graphiste sportif ».
 - **Fiche d'identité Google (JSON-LD)** : sur l'accueil (WebSite + Person avec Instagram et LinkedIn en `sameAs`), sur À propos (ProfilePage) et sur chaque projet (CreativeWork + fil d'Ariane). Un nouveau réseau social se rajoute dans `sameAs`.
 - **Titres cachés** (`h1.vfx-sr`) : sur l'accueil, À propos et Projets, qui n'avaient pas de titre principal. Ils sont lus par Google et les lecteurs d'écran, pas affichés.

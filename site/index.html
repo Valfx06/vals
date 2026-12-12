@@ -193,13 +193,13 @@ html.vfx-arr section[data-framer-name="Hero"] [data-framer-appear-id]{transform:
   <div class="h-spacer"></div>
   <div class="h-top" data-framer-name="Top">
     <div class="h-desc">
-      <div class="t h-line" data-framer-appear-id="1kj30u2" style="opacity:0.001;transform:translateY(10px)"><p>Crafting the Future of Sports </p></div>
-      <div class="t h-line" data-framer-appear-id="1sey6sg" style="opacity:0.001;transform:translateY(10px)"><p>Design. <span>Valentin Michaut   </span></p></div>
+      <div class="t h-line" data-framer-appear-id="1kj30u2" style="opacity:0.001;transform:translateY(10px)"><p data-en="Sports Graphic Designer ">Graphiste sportif </p></div>
+      <div class="t h-line" data-framer-appear-id="1sey6sg" style="opacity:0.001;transform:translateY(10px)"><p> <span>Valentin Michaut   </span></p></div>
     </div>
     <div class="h-more" data-framer-appear-id="sg0uxd" style="opacity:0.001;transform:none">
       <a class="h-explore" href="./about" style="opacity:1">
         <div class="h-explore-row">
-          <div class="t" style="transform:none"><p>Explore Now </p></div>
+          <div class="t" style="transform:none"><p data-en="Explore Now ">Découvrir </p></div>
           <div class="h-icon"><div class="h-icons" style="transform:rotate(45deg)"><div class="h-arrow" style="transform:rotate(-45deg)"></div><div class="h-arrow" style="transform:rotate(-45deg)"></div></div></div>
         </div>
         <div class="h-explore-line"></div>
@@ -208,9 +208,9 @@ html.vfx-arr section[data-framer-name="Hero"] [data-framer-appear-id]{transform:
   </div>
   <div class="h-bottom" style="opacity:1;transform:none">
     <div class="h-services" data-framer-name="Services">
-      <div class="t" data-framer-appear-id="ymtnev" style="opacity:0.001;transform:translateY(10px)"><p><span>01/</span> Sport</p></div>
-      <div class="t" data-framer-appear-id="1500qjj" style="opacity:0.001;transform:translateY(8px)"><p>Graphic</p></div>
-      <div class="t" data-framer-appear-id="10p4pga" style="opacity:0.001;transform:translateY(6px)"><p>Designer</p></div>
+      <div class="t" data-framer-appear-id="ymtnev" style="opacity:0.001;transform:translateY(10px)"><p data-en="&lt;span&gt;01/&lt;/span&gt; Sport"><span>01/</span> Graphiste</p></div>
+      <div class="t" data-framer-appear-id="1500qjj" style="opacity:0.001;transform:translateY(8px)"><p data-en="Graphic">du</p></div>
+      <div class="t" data-framer-appear-id="10p4pga" style="opacity:0.001;transform:translateY(6px)"><p data-en="Designer">sport</p></div>
     </div>
     <div class="h-details">
       <div class="h-year" data-framer-appear-id="1jqz5fp" style="opacity:0.001;transform:none">
@@ -238,7 +238,7 @@ html.vfx-arr section[data-framer-name="Hero"] [data-framer-appear-id]{transform:
         <div class="h-bar-line"></div>
         <div class="h-bar-row">
           <div class="h-roll"><div class="h-dot" style="transform:rotate(-45deg)"></div><div class="t" style="transform:none"><p>(01)</p></div></div>
-          <div class="h-bar-det"><div class="t" style="transform:none"><p>(About Us)</p></div><div class="t" style="transform:none"><p>© 2026</p></div></div>
+          <div class="h-bar-det"><div class="t" style="transform:none"><p data-en="(About Us)">(À propos)</p></div><div class="t" style="transform:none"><p>© 2026</p></div></div>
         </div>
       </div>
     </div>
@@ -251,6 +251,9 @@ html.vfx-arr section[data-framer-name="Hero"] [data-framer-appear-id]{transform:
 <div class="hm-foot"><footer hidden></footer></div>
 </div>
 </div>
+
+<!-- the page is written in French; in English the texts kept in data-en replace them -->
+<script>if (window.VFX_LANG !== 'fr') document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.dataset.en; });</script>
 
 <!-- the arrival of the first screen, as the Framer site played it: each element with a data-framer-appear-id goes from
      its style="" to its place, with the same delays and curves; the springs (stiffness 300, damping 60) are sampled every

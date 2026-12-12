@@ -9,7 +9,7 @@
   const pad2 = n => String(n).padStart(2, '0');
 
   // ---------- French: the texts written for it in the page (data-fr) replace the English ones ----------
-  if (FR) { $$('[data-fr]').forEach(el => { el.innerHTML = el.dataset.fr; }); document.documentElement.lang = 'fr'; }
+  if (!FR) $$('[data-en]').forEach(el => { el.innerHTML = el.dataset.en; });   // the page is written in French; data-en holds the English
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   // ---------- the grain, drawn once ----------

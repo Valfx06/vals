@@ -35,7 +35,7 @@
 <link rel="preload" href="/medias/fichiers/FcybOZJ2ipUdK2dQmwN3gFVAvuk.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- VAL FX, the Contact page, written by hand (it used to be an export of the Framer site).
-     Texts are in English; data-fr holds the French text, data-fr-ph the French hint of a field. -->
+     Texts are in French; data-en holds the English text, data-en-ph the English hint of a field. -->
 <style>
 /* the font, declared as on the other main pages: one weight only, so every text is drawn in the same weight */
 @font-face{font-family:"BDO Grotesk Variable";src:url("/medias/fichiers/FcybOZJ2ipUdK2dQmwN3gFVAvuk.woff2");font-style:normal;font-weight:1000}
@@ -95,7 +95,7 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
 
 <section id="vc">
   <div class="l">
-    <h1 data-fr="Parlons<br>projet.">Let’s<br>talk.</h1>
+    <h1 data-en="Let’s<br>talk.">Parlons<br>projet.</h1>
     <button type="button" class="mail cp">valfxmail@icloud.com</button>
     <div class="links"><a href="https://www.instagram.com/_val_fx/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.linkedin.com/in/valentin-michaut-0623522bb" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://youtu.be/7QeLB8heX9k" target="_blank" rel="noopener">YouTube ↗</a></div>
   </div>
@@ -103,16 +103,16 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
   <div>
     <!-- a sentence to fill in instead of a form; the fields grow with what is typed -->
     <form novalidate>
-      <span data-fr="Salut Val, je suis">Hi Val, I’m</span> <span class="in"><input name="first" placeholder="first name" data-fr-ph="prénom" autocomplete="given-name" size="8"></span> <span class="in"><input name="last" placeholder="last name" data-fr-ph="nom" autocomplete="family-name" size="7"></span>
-      <span data-fr="de">from</span> <span class="in"><input name="org" placeholder="club, brand, team" data-fr-ph="club, marque, équipe" size="15"></span>.
-      <span data-fr="J’ai besoin de">I need</span><span class="chips" data-k="need"><button type="button" data-v="Matchday visuals" data-fr="Visuels matchday">Matchday visuals</button><button type="button" data-v="Branding">Branding</button><button type="button" data-v="Social media campaign" data-fr="Campagne réseaux sociaux">Social media campaign</button><button type="button" data-v="Something else" data-fr="Autre chose">Something else</button></span>
-      <span data-fr="Mon e-mail :">Reach me at</span> <span class="in"><input name="email" type="email" placeholder="you@email.com" data-fr-ph="vous@email.com" autocomplete="email" size="11"></span>.
-      <textarea name="more" placeholder="A few words about the project (optional)" data-fr-ph="Quelques mots sur le projet (facultatif)"></textarea>
+      <span data-en="Hi Val, I’m">Salut Val, je suis</span> <span class="in"><input name="first" placeholder="prénom" data-en-ph="first name" autocomplete="given-name" size="8"></span> <span class="in"><input name="last" placeholder="nom" data-en-ph="last name" autocomplete="family-name" size="7"></span>
+      <span data-en="from">de</span> <span class="in"><input name="org" placeholder="club, marque, équipe" data-en-ph="club, brand, team" size="15"></span>.
+      <span data-en="I need">J’ai besoin de</span><span class="chips" data-k="need"><button type="button" data-v="Matchday visuals" data-en="Matchday visuals">Visuels matchday</button><button type="button" data-v="Branding">Branding</button><button type="button" data-v="Social media campaign" data-en="Social media campaign">Campagne réseaux sociaux</button><button type="button" data-v="Something else" data-en="Something else">Autre chose</button></span>
+      <span data-en="Reach me at">Mon e-mail :</span> <span class="in"><input name="email" type="email" placeholder="vous@email.com" data-en-ph="you@email.com" autocomplete="email" size="11"></span>.
+      <textarea name="more" placeholder="Quelques mots sur le projet (facultatif)" data-en-ph="A few words about the project (optional)"></textarea>
       <span class="err"></span>
-      <button class="send" type="submit"><em>↗</em><span data-fr="Envoyer">Send</span></button>
+      <button class="send" type="submit"><em>↗</em><span data-en="Send">Envoyer</span></button>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     </form>
-    <div class="done"><span data-fr="Message<br>envoyé ✓">Message<br>sent ✓</span><br><small data-fr="Merci, je vous réponds très vite.">Thanks, I’ll get back to you soon.</small></div>
+    <div class="done"><span data-en="Message<br>sent ✓">Message<br>envoyé ✓</span><br><small data-en="Thanks, I’ll get back to you soon.">Merci, je vous réponds très vite.</small></div>
   </div>
 </section>
 
@@ -121,11 +121,10 @@ img,video,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:non
 </div>
 
 <script>
-/* French: the texts written for it in the page replace the English ones */
-if (window.VFX_LANG === 'fr') {
-  document.querySelectorAll('[data-fr]').forEach(el => { el.innerHTML = el.dataset.fr; });
-  document.querySelectorAll('[data-fr-ph]').forEach(el => { el.placeholder = el.dataset.frPh; });
-  document.documentElement.lang = 'fr';
+/* the page is written in French; in English the texts kept in data-en replace them */
+if (window.VFX_LANG !== 'fr') {
+  document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.dataset.en; });
+  document.querySelectorAll('[data-en-ph]').forEach(el => { el.placeholder = el.dataset.enPh; });
 }
 
 /* the contact block: the e-mail to copy, the choices to tap, the message sent by Web3Forms to Val's mailbox */

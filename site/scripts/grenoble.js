@@ -11,7 +11,7 @@
   const pad2 = n => String(n).padStart(2, '0');
   const A = '/assets/grenoble/';
 
-  if (FR) { $$('[data-fr]').forEach(el => { el.innerHTML = el.dataset.fr; }); document.documentElement.lang = 'fr'; }
+  if (!FR) $$('[data-en]').forEach(el => { el.innerHTML = el.dataset.en; });   // the page is written in French; data-en holds the English
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   document.addEventListener('contextmenu', e => { if (e.target.closest('img, canvas, video')) e.preventDefault(); });
   document.addEventListener('dragstart', e => { if (e.target.closest('img, canvas')) e.preventDefault(); });
