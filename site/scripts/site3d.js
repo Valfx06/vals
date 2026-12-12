@@ -3,6 +3,22 @@
    open by hand; the projects come out as cards (click one to open the project). It replaced the football.
    Loads three.js itself if needed. */
 (() => {
+  // ---------- the wall of visuals, ready before it is seen ----------
+  // The first visuals under the hero. They are asked for before everything further down the page (the packs, the planet wait
+  // for VFXWall), during the intro when it plays, and decoded, so the wall opens complete. Phones and tablets get the light
+  // versions (assets/wall/sm, players/sm: the size they take on screen).
+  const LIGHT = Math.min(innerWidth, screen.width || innerWidth) <= 1024;
+  // my selection (assets/wall, w21 = Kevin Durant), clients mixed so no two of the same one sit together
+  const WALL = [6, 10, 1, 21, 16, 2, 8, 17, 3, 9, 5, 13, 14, 11, 20, 15, 12, 19, 4, 7, 18].map(i => `/assets/wall/${LIGHT ? 'sm/' : ''}w${String(i).padStart(2, '0')}.${LIGHT ? 'webp' : 'jpg'}`);
+  const playerSrc = f => LIGHT ? '/players/sm/' + f.replace(/\.\w+$/, '.webp') : '/players/' + f;
+  const kept = []; let wallP = null;                                       // (kept: the browser holds on to the decoded pictures)
+  const grab = (u, high) => { const i = new Image(); if (high) i.fetchPriority = 'high'; i.src = u; kept.push(i); return (i.decode ? i.decode() : Promise.resolve()).catch(() => {}); };
+  window.VFXWall = () => wallP || (wallP = Promise.race([Promise.all(WALL.map(u => grab(u, true))), new Promise(r => setTimeout(r, 8000))]));   // (never holds the rest back more than 8 s)
+  if ((location.pathname.replace(/\/$/, '') || '/') === '/') {
+    const early = () => window.VFXWall().then(() => { if (window.VFX_INTRO_PENDING) Promise.all(PLAYERS.map(([, f]) => grab(playerSrc(f)))).then(() => fetch('/scripts/pack-open.bin', { priority: 'low' }).catch(() => {})); });   // (then the opening of the packs, the heaviest file)
+    if (window.VFX_INTRO_PENDING) { addEventListener('vfx-intro-loaded', () => early(), { once: true }); setTimeout(() => early(), 6000); }   // the intro's own files first
+    else setTimeout(() => early(), 0);
+  }
   // the first screen: no "01/ Sport Graphic Designer" any more (the line at the top already says it)
   { const s = document.createElement('style'); s.textContent = 'section[data-framer-name="Hero"] [data-framer-name="Services"]{visibility:hidden!important}'; (document.head || document.documentElement).appendChild(s); }
   // ---------- arriving on the home page: VAL FX comes in letter by letter, each letter rising out of its own mask, the same
@@ -111,8 +127,7 @@
     fr: [['+3 ans sur le terrain,', 'création de visuels sportifs,', 'discipline et ambition', 'créative®.'],
       ['+3 ans', 'sur le terrain,', 'création de', 'visuels sportifs,', 'discipline et', 'ambition', 'créative®.']] };
   // the window under the title: a wall of my posters moving in columns (in black & white, in colour once open)
-  // my selection (assets/wall, w21 = Kevin Durant), clients mixed so no two of the same one sit together
-  const WALL = [6, 10, 1, 21, 16, 2, 8, 17, 3, 9, 5, 13, 14, 11, 20, 15, 12, 19, 4, 7, 18].map(i => `/assets/wall/w${String(i).padStart(2, '0')}.jpg`);
+  // (WALL, its pictures: at the top of this file)
   const STATEMENT = 'The emotion of the pitch, turned into visuals that clubs, brands and athletes trust. From matchday posters to full campaigns.';
   const PLAYERS = [
     ['Brajan Gruda', 'brajan-gruda.jpg'], ['Holger Rune', 'holger-rune.jpg'], ['Moussa Diaby', 'moussa-diaby.jpg'], ['Castello Lukeba', 'castello-lukeba.webp'],
@@ -186,7 +201,7 @@
       #vfx-story .vs-wall{position:absolute;left:-1vw;right:-1vw;top:-10vh;bottom:-10vh;display:flex;gap:1.2vw;will-change:transform,filter}
       #vfx-story .vs-wall .col{flex:1;position:relative;overflow:visible}
       #vfx-story .vs-wall .tr{display:flex;flex-direction:column;gap:1.2vw;will-change:transform}
-      #vfx-story .vs-wall img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+      #vfx-story .vs-wall img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:#141414}   /* (a dark card, not a hole, if one is still on its way) */
       /* "keep scrolling": shown on the open wall */
       #vfx-story .vs-cue{position:absolute;left:50%;bottom:calc(5vh + 64px);z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;font:500 13px "BDO Grotesk Variable","BDO Grotesk",Inter,sans-serif;letter-spacing:-.02em;pointer-events:none;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
       #vfx-story .vs-cue i{display:block;width:1px;height:54px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
@@ -218,12 +233,12 @@
 
     const story = document.createElement('section'); story.id = 'vfx-story';
     const words = (window.VFXT || (x => x))(STATEMENT).split(' ').map(w => `<span>${w}</span>`).join(' ');
-    const players = PLAYERS.map(([n, f], i) => `<figure class="vs-item vs-player"><div class="ph"><img src="/players/${f}" alt="${n}" draggable="false"></div><figcaption><span>${n}</span><i>(${String(i + 1).padStart(2, '0')})</i></figcaption></figure>`).join('');
+    const players = PLAYERS.map(([n, f], i) => `<figure class="vs-item vs-player"><div class="ph"><img src="${playerSrc(f)}" alt="${n}" draggable="false"></div><figcaption><span>${n}</span><i>(${String(i + 1).padStart(2, '0')})</i></figcaption></figure>`).join('');
     const logos = '';
     const narrowT = document.documentElement.clientWidth < 760, tlines = TITLES[window.VFX_LANG === 'fr' ? 'fr' : 'en'][narrowT ? 1 : 0];   // the language chosen by then (also on the intro)
     const nCol = document.documentElement.clientWidth < 760 ? 3 : 4, per = Math.ceil(WALL.length / nCol);   // every column as full as the others (the last ones borrow from the start), so no hole
-    const cols = Array.from({ length: nCol }, (_, c) => { const list = Array.from({ length: per }, (_, k) => WALL[(c * per + k) % WALL.length]); return `<div class="col"><div class="tr">${[...list, ...list].map(u => `<img src="${u}" alt="" draggable="false">`).join('')}</div></div>`; }).join('');
-    const title = `<div class="vs-media"><div class="vs-wall">${cols}</div><div class="vs-shade"></div><div class="vs-cue"><span>Scroll to continue</span><i></i></div><img class="mk" src="/scripts/val-logo.png" alt="" draggable="false"></div>
+    const cols = Array.from({ length: nCol }, (_, c) => { const list = Array.from({ length: per }, (_, k) => WALL[(c * per + k) % WALL.length]); return `<div class="col"><div class="tr">${[...list, ...list].map(u => `<img src="${u}" alt="" decoding="sync" draggable="false">`).join('')}</div></div>`; }).join('');
+    const title = `<div class="vs-media"><div class="vs-wall">${cols}</div><div class="vs-shade"></div><div class="vs-cue"><span>${(window.VFXT || (x => x))('Scroll to continue')}</span><i></i></div><img class="mk" src="/scripts/val-logo.png" alt="" draggable="false"></div>
       <div class="vs-open"><h2 class="vs-title">${tlines.map(l => `<span class="ln"><span class="in">${l}</span></span>`).join('')}</h2><div class="vs-win"></div></div>`;
     story.innerHTML = `<div class="vs-stage"><div class="vs-bg">Projects</div>${title}<p class="vs-copy">${words}</p>${players}${logos}</div>`;
     story.style.height = (430 + OPEN * 100) + 'vh';   // room to open the pack and look at the cards
@@ -394,7 +409,7 @@
     stage.appendChild(pickT);
     let pickOn = false;
     let booster = null, dead = false;
-    if (window.VFXBooster) window.VFXBooster.mount(bhost, { projects, go: h => (window.VFXGo || (u => (location.href = u)))(h) })
+    if (window.VFXBooster) window.VFXWall().then(() => dead ? new Promise(() => {}) : window.VFXBooster.mount(bhost, { projects, go: h => (window.VFXGo || (u => (location.href = u)))(h) }))   // (after the wall's visuals)
       .then(b => { if (dead) b.destroy(); else booster = b; }).catch(e => console.warn('booster', e));
     // into a project from a booster, then back (the browser's arrow): the boosters again, not the top of the page
     const keepSpot = () => { if (booster && /^(opening|leaving|page)$/.test(booster.state())) try { sessionStorage.setItem('vfx-ret', JSON.stringify({ rel: scrollY - (story.getBoundingClientRect().top + scrollY), t: Date.now() })); } catch (e) {} };

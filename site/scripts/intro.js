@@ -77,7 +77,7 @@
   // pictures (the scripts still run one after the other below), the desk included, so that the scene is ready as soon as possible
   deps.forEach(d => { if (have(d)) return; const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.fetchPriority = 'high'; l.href = T + d; document.head.appendChild(l); });
   let deskData = fetch(ROOT + 'models/desk.glb', { priority: 'high' }).then(r => { if (!r.ok) throw new Error('desk.glb ' + r.status); return r.arrayBuffer(); });
-  deskData.catch(() => {});
+  deskData.catch(() => {}).then(() => dispatchEvent(new Event('vfx-intro-loaded')));   // (site3d.js then starts on the page's first visuals)
   const ready = deps.reduce((p, d) => p.then(() => have(d) ? null : load(T + d)), Promise.resolve());
 
   // never keep a visitor waiting too long: if the scene is not ready in 12 s, go straight to the site (until then the

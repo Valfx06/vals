@@ -458,7 +458,9 @@
       const dot = document.createElement('canvas'); dot.width = dot.height = 32; const dg = dot.getContext('2d'); dg.fillStyle = '#fff'; dg.beginPath(); dg.arc(16, 16, 14, 0, 7); dg.fill();
       globe.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: .016, map: new THREE.CanvasTexture(dot), transparent: true, alphaTest: .3, color: 0xd8d8d8, sizeAttenuation: true })));
     };
-    mask.src = '/assets/earth-mask.jpg';
+    // the planet is far down the page: its pictures wait for the wall of visuals at the top (site3d.js)
+    const later = f => (window.VFXWall ? window.VFXWall() : Promise.resolve()).then(() => { if (life.on) f(); });
+    later(() => { mask.src = '/assets/earth-mask.jpg'; });
 
     // places: a pin of light and a pulse ring
     const pins = PLACES.map(([lat, lon], i) => {
@@ -471,7 +473,6 @@
     });
 
     // visuals on a wide, tilted orbit, facing out: they sweep in front of the camera and behind the planet
-    const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
     const orbit = new THREE.Group(); world.add(orbit); orbit.rotation.x = .3; orbit.position.y = .34;                        // a little higher: the visuals ride above the middle of the planet
     const A = '/assets/';
     const srcs = ['AFCON_1_AFCON_4X5.jpg', 'World_Cup_-_2026_Selection_Germany_Raum_Assa_4x5.jpg', 'Recap_XAVER_SCHLAGER_100_Matchs_2026_02_06_Xaver_Schlager_100_RBL_Matches_4x5.jpg',
@@ -479,6 +480,7 @@
       'World_Cup_-_2026_Selection_Ivory_Coast_4x5_v2.jpg', 'World_Cup_-_2026_Qualification_Austria_Round_of_16_4x5_austria_Round_of_16.jpg', 'Recap_CHRISTOPH_BAUGARTNER_100_matchs_4x5.jpg',
       'World_Cup_-_2026_Selection_Norway_Nusa_4x5.jpg', 'World_Cup_-_2026_Qualification_Germany_Round_of_16_4x5_Germany_Round_of_16.jpg', 'World_Cup_-_2026_Selection_Austria_4x5_Austria.jpg',
       'World_Cup_-_2026_Qualification_Ivory_Coast_Round_of_16_4x5_Ivory_Coast_Round_of_16.jpg', 'World_Cup_-_2026_Selection_Belgium_Maarten_4x5.jpg'].map(f => A + f);   // my visuals, in colour
+    let got = 0;
     const N = Math.min(8, srcs.length), cards = [];                     // a few, well spaced: the planet breathes
     // (phones and tablets, touch without a mouse) each visual at the size it can take on screen, a fifth of its height
     // at most: the same picture in a tenth of the memory, so the phone's browser keeps the page open
@@ -491,7 +493,12 @@
       t.image = c; t.needsUpdate = true;
     };
     for (let i = 0; i < N; i++) {
-      const tex = loader.load(srcs[i], lowMem ? fitScreen : undefined); tex.encoding = THREE.sRGBEncoding;
+      const tex = new THREE.Texture(); tex.encoding = THREE.sRGBEncoding;
+      later(() => {
+        const im = new Image(); im.crossOrigin = 'anonymous';
+        im.onload = () => { tex.image = im; if (lowMem) fitScreen(tex); tex.needsUpdate = true; if (++got === N) warm(); };
+        im.src = lowMem ? srcs[i].replace('/assets/', '/assets/planet/').replace(/\.jpg$/, '.webp') : srcs[i];
+      });
       const m = new THREE.Mesh(new THREE.PlaneGeometry(.42, .54), new THREE.ShaderMaterial({
         uniforms: { map: { value: tex }, fade: { value: 1 } }, side: THREE.DoubleSide, transparent: true,
         vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',

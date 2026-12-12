@@ -145,3 +145,7 @@ Compare deux versions du site, image par image, sur ordinateur, tablette et tél
 - **Titres cachés** (`h1.vfx-sr`) : sur l'accueil, À propos et Projets, qui n'avaient pas de titre principal. Ils sont lus par Google et les lecteurs d'écran, pas affichés.
 - **Icônes** : le logo VAL vectoriel, noir sur les onglets clairs et blanc sur les onglets sombres (`icons/favicon.svg` s'adapte tout seul ; `favicon-96.png`, `favicon-96-dark.png` et `favicon.ico` pour les navigateurs qui ne lisent pas le SVG), blanc sur fond noir pour l'iPhone et Android (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`). Le logo seul en vectoriel est dans `icons/logo-val.svg`, retracé d'après `scripts/val-logo.png`. L'ancienne icône est dans `_archives-site-valfx/favicon-avant-seo/`.
 - **`sitemap.xml` et `robots.txt`** : la 404 n'est plus dans le plan du site et elle est en `noindex`. Un nouveau projet = une ligne de plus dans `sitemap.xml`.
+
+## Chargement de l'accueil
+
+Le mur de visuels est chargé en premier (pendant l'intro quand elle joue) ; les boosters et la planète attendent qu'il soit prêt (`VFXWall`, en haut de `scripts/site3d.js`). Les téléphones et tablettes reçoivent des versions légères : `assets/wall/sm/`, `players/sm/` et `assets/planet/`. **Si tu remplaces un de ces visuels, il faut aussi refaire sa version légère**, sinon l'ancien reste affiché sur téléphone.
