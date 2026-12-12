@@ -41,6 +41,7 @@
   overlay.append(stage, skip);                          // "skip" only skips the camera flight: it lands on the choice of screens
   // the language, chosen on the way in (lang.js): the intro and the page under it switch in place
   if (window.VFXLangUI) { const lg = window.VFXLangUI({ live: () => !!overlay.isConnected }); lg.style.cssText = 'position:absolute;left:24px;bottom:30px;z-index:3;font-size:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)'; overlay.appendChild(lg); }
+  const corner = [...overlay.children].filter(e => e !== stage); corner.forEach(e => { e.style.visibility = 'hidden'; });   // (skip, language: with the 3D, after the preloader)
   document.documentElement.appendChild(overlay);
   // keep the page exactly as it will be after the intro (scrollbar included, so nothing shifts at the end): block scrolling instead
   // the page under the intro must stay at its top (its first screen is what the centre display shows): a reload must not
@@ -65,6 +66,47 @@
   let onSkip = () => finish();
   skip.addEventListener('click', () => onSkip());
 
+  // ---------- the preloader: the VAL logo fills up from its foot while a big number counts to 100 % ----------
+  // It follows what really loads: the 3D's scripts, the desk (by its bytes), the scene itself, and the page's wall of visuals
+  // (site3d.js). Short on purpose: PRE.min so it does not flash by, PRE.wall = after that the wall is no longer waited for,
+  // PRE.max = the 3D is still not ready, straight to the site.
+  const PRE = { min: 1500, wall: 5000, max: 8000 };
+  const part = { deps: 0, desk: 0, scene: 0 };                              // (each from 0 to 1)
+  const pre = document.createElement('div'); pre.setAttribute('aria-hidden', 'true');
+  pre.innerHTML = `<style>
+      .vpl{position:absolute;inset:0;z-index:5;background:#000;color:#fff;overflow:hidden;font-family:"BDO Grotesk Variable","BDO Grotesk",Inter,sans-serif;transition:background .6s ease}
+      .vpl .lg{position:absolute;left:50%;top:46%;width:clamp(92px,9vw,150px);aspect-ratio:512/474;transform:translate(-50%,-50%);transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .45s ease}
+      .vpl .lg img{position:absolute;inset:0;width:100%;height:100%;display:block} .vpl .lg img:first-child{opacity:.16}
+      .vpl .lg img:last-child{clip-path:inset(100% 0 0 0);will-change:clip-path}
+      .vpl .nb{position:absolute;right:clamp(14px,2.4vw,40px);bottom:clamp(14px,2.4vw,36px);overflow:hidden;font-weight:1000;font-size:clamp(96px,21vw,340px);line-height:.8;letter-spacing:-.06em;padding:.04em .06em .02em 0;margin-right:-.06em}
+      .vpl .nb b{display:block;font-weight:inherit;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.8,.2,1)} .vpl.in .nb b{transform:none}
+      .vpl .ln{position:absolute;left:0;right:0;bottom:0;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:opacity .4s ease}
+      .vpl.out{background:transparent} .vpl.out .nb b{transform:translateY(-115%);transition:transform .6s cubic-bezier(.7,0,.3,1)}
+      .vpl.out .lg{transform:translate(-50%,-50%) scale(1.5);opacity:0} .vpl.out .ln{opacity:0}
+    </style><div class="lg"><img src="${BASE}val-logo.png" alt=""><img src="${BASE}val-logo.png" alt=""></div><div class="nb"><b>0%</b></div><div class="ln"></div>`;
+  pre.className = 'vpl'; overlay.appendChild(pre);
+  const preT = performance.now(); let onLoaded = null;
+  (document.fonts ? Promise.race([document.fonts.load('1000 20px "BDO Grotesk Variable"').catch(() => {}), new Promise(ok => setTimeout(ok, 700))]) : Promise.resolve()).then(() => pre.classList.add('in'));
+  {
+    const fill = pre.querySelector('.lg img:last-child'), num = pre.querySelector('.nb b'), line = pre.querySelector('.ln');
+    let shown = 0, last = preT, txt = -1;
+    (function tick(now) {
+      if (done || !pre.isConnected) return;
+      const age = now - preT, wall = window.VFXWallDone ? window.VFXWallDone() : 0, full = onLoaded && (wall >= 1 || age > PRE.wall) && age > PRE.min - 500;
+      const real = part.deps * .25 + part.desk * .4 + part.scene * .1 + wall * .25;
+      const to = full ? 1 : Math.min(.97, Math.max(real, Math.min(.12, age / 5000)));   // (never quite still at the start, never 100 % before it is true)
+      const dt = Math.min(.05, Math.max(0, now - last) / 1000); last = now;
+      shown = Math.max(shown, Math.min(to, shown + Math.max((to - shown) * (1 - Math.exp(-dt * 6)), full ? dt * .5 : 0)));
+      const n = Math.round(shown * 100); if (n !== txt) num.textContent = (txt = n) + '%';
+      fill.style.clipPath = `inset(${((1 - shown) * 100).toFixed(2)}% 0 0 0)`; line.style.transform = `scaleX(${shown.toFixed(4)})`;
+      if (full && shown >= .999 && age > PRE.min) return void setTimeout(() => {       // a beat on 100 %, then the 3D comes in behind
+        if (done) return;
+        corner.forEach(e => { e.style.visibility = ''; }); pre.classList.add('out'); setTimeout(() => pre.remove(), 750); onLoaded();
+      }, 180);
+      requestAnimationFrame(tick);
+    })(preT);
+  }
+
   // ---------- load three.js + helpers ----------
   const T = '/vendor/three/';
   const deps = ['build/three.min.js', 'examples/js/loaders/GLTFLoader.js', 'examples/js/shaders/CopyShader.js',
@@ -73,16 +115,19 @@
     'examples/js/postprocessing/UnrealBloomPass.js', 'examples/js/lights/RectAreaLightUniformsLib.js', 'examples/js/geometries/RoundedBoxGeometry.js', 'examples/js/geometries/DecalGeometry.js'];
   const load = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
   const have = d => (d === 'build/three.min.js' && window.THREE) || (d.includes('GLTFLoader') && window.THREE && THREE.GLTFLoader);
-  // there is no loading screen any more: everything the scene needs is asked for at once and before the page's own
+  // everything the scene needs is asked for at once and before the page's own
   // pictures (the scripts still run one after the other below), the desk included, so that the scene is ready as soon as possible
   deps.forEach(d => { if (have(d)) return; const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.fetchPriority = 'high'; l.href = T + d; document.head.appendChild(l); });
-  let deskData = fetch(ROOT + 'models/desk.glb', { priority: 'high' }).then(r => { if (!r.ok) throw new Error('desk.glb ' + r.status); return r.arrayBuffer(); });
+  let deskData = fetch(ROOT + 'models/desk.glb', { priority: 'high' }).then(r => { if (!r.ok) throw new Error('desk.glb ' + r.status); 
+    if (!r.body || !r.body.getReader) return r.arrayBuffer();
+    const size = 2600128, rd = r.body.getReader(), bits = []; let got = 0;   // (read piece by piece, for the preloader; the size once unpacked)
+    return (function next() { return rd.read().then(({ done: end, value }) => { if (!end) { bits.push(value); got += value.length; part.desk = Math.min(1, got / size); return next(); } const all = new Uint8Array(got); let o = 0; bits.forEach(b => { all.set(b, o); o += b.length; }); return all.buffer; }); })(); })
+    .then(b => { part.desk = 1; return b; });
   deskData.catch(() => {}).then(() => dispatchEvent(new Event('vfx-intro-loaded')));   // (site3d.js then starts on the page's first visuals)
-  const ready = deps.reduce((p, d) => p.then(() => have(d) ? null : load(T + d)), Promise.resolve());
+  const ready = deps.reduce((p, d) => p.then(() => have(d) ? null : load(T + d)).then(() => { part.deps += 1 / deps.length; }), Promise.resolve());
 
-  // never keep a visitor waiting too long: if the scene is not ready in 12 s, go straight to the site (until then the
-  // screen stays black, with its Skip button)
-  const timeout = setTimeout(finish, 12000);
+  // never keep a visitor waiting too long: if the scene is not ready by then, go straight to the site
+  const timeout = setTimeout(() => finish(.4), PRE.max);
   ready.then(build).catch(finish);
 
   function build() {
@@ -543,7 +588,8 @@
         scene.add(spill);
       });
       clearTimeout(timeout);
-      start();
+      try { if (!/[?&]introAt=/.test(qs)) frame(0); } catch (e) {}          // its first picture is drawn now, behind the preloader: no hitch when it starts
+      part.scene = 1; onLoaded = start;
     }, finish)).catch(finish);
 
     // ---------- camera ----------

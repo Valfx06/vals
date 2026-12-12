@@ -13,7 +13,8 @@
   const playerSrc = f => LIGHT ? '/players/sm/' + f.replace(/\.\w+$/, '.webp') : '/players/' + f;
   const kept = []; let wallP = null;                                       // (kept: the browser holds on to the decoded pictures)
   const grab = (u, high) => { const i = new Image(); if (high) i.fetchPriority = 'high'; i.src = u; kept.push(i); return (i.decode ? i.decode() : Promise.resolve()).catch(() => {}); };
-  window.VFXWall = () => wallP || (wallP = Promise.race([Promise.all(WALL.map(u => grab(u, true))), new Promise(r => setTimeout(r, 8000))]));   // (never holds the rest back more than 8 s)
+  let wallN = 0; window.VFXWallDone = () => wallN / WALL.length;           // (how much of it is in: the intro's preloader)
+  window.VFXWall = () => wallP || (wallP = Promise.race([Promise.all(WALL.map(u => grab(u, true).then(() => { wallN++; }))), new Promise(r => setTimeout(r, 8000))]));   // (never holds the rest back more than 8 s)
   if ((location.pathname.replace(/\/$/, '') || '/') === '/') {
     const early = () => window.VFXWall().then(() => { if (window.VFX_INTRO_PENDING) Promise.all(PLAYERS.map(([, f]) => grab(playerSrc(f)))).then(() => fetch('/scripts/pack-open.bin', { priority: 'low' }).catch(() => {})); });   // (then the opening of the packs, the heaviest file)
     if (window.VFX_INTRO_PENDING) { addEventListener('vfx-intro-loaded', () => early(), { once: true }); setTimeout(() => early(), 6000); }   // the intro's own files first
